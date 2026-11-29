@@ -117,7 +117,7 @@ function AssignmentCell({ item, holder, departmentHead }: { item: EmployeeRecord
 
 function historyEventTone(event: string) {
   if (event === 'Issued' || event === 'Returned') return 'bg-emerald-50 text-emerald-700'
-  if (event === 'Pending Approval' || event === 'Return Pending Approval') return 'bg-blue-50 text-blue-700'
+  if (event === 'Pending Approval' || event === 'Return Pending Approval') return 'bg-[#eef0fd] text-[#182f74]'
   if (['Rejected', 'Expired', 'Email Failed', 'Return Rejected', 'Return Expired', 'Return Email Failed'].includes(event)) return 'bg-rose-50 text-rose-700'
   return 'bg-amber-50 text-amber-700'
 }
@@ -642,14 +642,14 @@ export default function EmployeeMasterData() {
   return (
     <GsoPageFrame activePage="Employees & Requesters" searchPlaceholder="Search employees...">
       {/* HEADER SECTION */}
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative">
-        <span className="inline-flex rounded-full border border-blue-200/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> 
           People Directory Workspace
         </span>
         <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Employees &amp; Requesters</h1>
-        <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-blue-100">
+        <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#e0e4fa]">
           Manage profiles, assignments, and custody history. GSO-approved requesters appear here.
         </p>
         </div>
@@ -657,17 +657,17 @@ export default function EmployeeMasterData() {
 
       <section aria-label="Employee summary" className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4 lg:gap-4">
         {summaryTiles.map((tile) => (
-          <article key={tile.label} className="flex flex-col justify-between rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-blue-100/75 via-blue-50/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-blue-300 hover:shadow-lg hover:shadow-blue-950/15 sm:p-4">
+          <article key={tile.label} className="flex flex-col justify-between rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-[#e0e4fa]/75 via-[#eef0fd]/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-[#a9b3e8] hover:shadow-lg hover:shadow-[#152866]/15 sm:p-4">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-[0.65rem] font-bold text-slate-500 sm:text-xs">{tile.label}</p>
                 <p className="mt-1 text-xl font-black tracking-tight text-slate-900 sm:mt-2 sm:text-3xl">{tile.value.toLocaleString('en-PH')}</p>
               </div>
-              <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-blue-100 bg-white text-blue-700 shadow-sm shadow-blue-900/5 sm:h-10 sm:w-10">
+              <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[#e0e4fa] bg-white text-[#182f74] shadow-sm shadow-[#152866]/5 sm:h-10 sm:w-10">
                 <svg className="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{tile.icon}</svg>
               </span>
             </div>
-            <p className="mt-2 border-t border-blue-200/50 pt-2 text-[0.62rem] font-medium text-slate-500 sm:mt-4 sm:pt-3 sm:text-[0.68rem]">{tile.hint}</p>
+            <p className="mt-2 border-t border-[#c3c8f0]/50 pt-2 text-[0.62rem] font-medium text-slate-500 sm:mt-4 sm:pt-3 sm:text-[0.68rem]">{tile.hint}</p>
           </article>
         ))}
       </section>
@@ -684,7 +684,7 @@ export default function EmployeeMasterData() {
           <section role="dialog" aria-modal="true" aria-labelledby="people-master-data-title" className="flex max-h-[94vh] min-h-0 w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-white shadow-2xl shadow-slate-950/30">
             <header className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-7">
               <div>
-                <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Employee master data</p>
+                <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Employee master data</p>
                 <h2 id="people-master-data-title" className="mt-1 text-base font-black text-slate-900 sm:text-lg">Manage Departments, Offices &amp; Positions</h2>
                 <p className="mt-1 text-xs leading-relaxed text-slate-500">Keep the choices in employee profiles clear, current, and consistent.</p>
               </div>
@@ -708,7 +708,7 @@ export default function EmployeeMasterData() {
                 role="tab"
                 aria-selected={masterDataTab === 'departments'}
                 onClick={() => { setMasterDataTab('departments'); setEditingMasterEntry(null); setMasterDataError(''); setMasterDataNotice('') }}
-                className={masterDataTab === 'departments' ? 'rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition' : 'rounded-xl px-4 py-2.5 text-xs font-extrabold text-slate-600 transition hover:bg-white hover:text-blue-700'}
+                className={masterDataTab === 'departments' ? 'rounded-xl bg-[#1e3a8a] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition' : 'rounded-xl px-4 py-2.5 text-xs font-extrabold text-slate-600 transition hover:bg-white hover:text-[#182f74]'}
               >
                 Departments
               </button>
@@ -717,7 +717,7 @@ export default function EmployeeMasterData() {
                 role="tab"
                 aria-selected={masterDataTab === 'positions'}
                 onClick={() => { setMasterDataTab('positions'); setEditingMasterEntry(null); setMasterDataError(''); setMasterDataNotice('') }}
-                className={masterDataTab === 'positions' ? 'rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition' : 'rounded-xl px-4 py-2.5 text-xs font-extrabold text-slate-600 transition hover:bg-white hover:text-blue-700'}
+                className={masterDataTab === 'positions' ? 'rounded-xl bg-[#1e3a8a] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition' : 'rounded-xl px-4 py-2.5 text-xs font-extrabold text-slate-600 transition hover:bg-white hover:text-[#182f74]'}
               >
                 Positions
               </button>
@@ -743,10 +743,10 @@ export default function EmployeeMasterData() {
                           else setNewPositionName(event.target.value)
                         }}
                         placeholder={masterDataTab === 'departments' ? 'e.g. Guidance & Counseling' : 'e.g. Administrative Assistant'}
-                        className="h-11 w-full rounded-xl border-2 border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:font-medium placeholder:text-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                        className="h-11 w-full rounded-xl border-2 border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:font-medium placeholder:text-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]"
                       />
                     </label>
-                    <button type="submit" disabled={isSavingMasterData || isLoadingMasterData} className="h-11 rounded-xl bg-blue-600 px-5 text-sm font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:cursor-wait disabled:opacity-60">
+                    <button type="submit" disabled={isSavingMasterData || isLoadingMasterData} className="h-11 rounded-xl bg-[#1e3a8a] px-5 text-sm font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:cursor-wait disabled:opacity-60">
                       {isSavingMasterData ? 'Saving...' : 'Add ' + (masterDataTab === 'departments' ? 'department' : 'position')}
                     </button>
                   </form>
@@ -774,15 +774,15 @@ export default function EmployeeMasterData() {
                             {editing && editingMasterEntry ? <form onSubmit={handleRenameMasterEntry} className="space-y-3">
                               <label className="block">
                                 <span className="mb-1.5 block text-xs font-extrabold uppercase tracking-wide text-slate-700">Updated {editingMasterEntry.kind} name</span>
-                                <input type="text" required maxLength={120} value={editingMasterEntry.name} onChange={(event) => setEditingMasterEntry((current) => current ? { ...current, name: event.target.value } : current)} className="h-11 w-full rounded-xl border-2 border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 shadow-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100" />
+                                <input type="text" required maxLength={120} value={editingMasterEntry.name} onChange={(event) => setEditingMasterEntry((current) => current ? { ...current, name: event.target.value } : current)} className="h-11 w-full rounded-xl border-2 border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 shadow-sm outline-none transition focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]" />
                               </label>
                               <label className="block">
                                 <span className="mb-1.5 block text-xs font-extrabold uppercase tracking-wide text-slate-700">Reason for renaming</span>
-                                <textarea required maxLength={1000} value={editingMasterEntry.reason} onChange={(event) => setEditingMasterEntry((current) => current ? { ...current, reason: event.target.value } : current)} placeholder="Explain why this label needs to change." className="min-h-24 w-full rounded-xl border-2 border-slate-300 bg-white p-3.5 text-sm font-medium text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100" />
+                                <textarea required maxLength={1000} value={editingMasterEntry.reason} onChange={(event) => setEditingMasterEntry((current) => current ? { ...current, reason: event.target.value } : current)} placeholder="Explain why this label needs to change." className="min-h-24 w-full rounded-xl border-2 border-slate-300 bg-white p-3.5 text-sm font-medium text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]" />
                               </label>
                               <div className="flex flex-wrap justify-end gap-2">
                                 <button type="button" onClick={() => { setEditingMasterEntry(null); setMasterDataError('') }} disabled={isSavingMasterData} className="rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50">Cancel</button>
-                                <button type="submit" disabled={isSavingMasterData} className="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-blue-700 disabled:cursor-wait disabled:opacity-60">{isSavingMasterData ? 'Saving...' : 'Save name'}</button>
+                                <button type="submit" disabled={isSavingMasterData} className="rounded-xl bg-[#1e3a8a] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#182f74] disabled:cursor-wait disabled:opacity-60">{isSavingMasterData ? 'Saving...' : 'Save name'}</button>
                               </div>
                             </form> : <div className="flex flex-wrap items-center justify-between gap-3">
                               <div className="min-w-0">
@@ -790,7 +790,7 @@ export default function EmployeeMasterData() {
                                 <p className="mt-1 text-[0.68rem] font-semibold text-slate-500">{assignedEmployeeCount} employee profile{assignedEmployeeCount === 1 ? '' : 's'} using this {masterDataTab === 'departments' ? 'department' : 'position'}</p>
                               </div>
                               <div className="flex shrink-0 gap-2">
-                                <button type="button" onClick={() => beginRenameMasterEntry(masterDataTab === 'departments' ? 'department' : 'position', entry)} className="rounded-xl border border-blue-200 bg-white px-3.5 py-2 text-xs font-bold text-blue-800 transition hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100">Rename</button>
+                                <button type="button" onClick={() => beginRenameMasterEntry(masterDataTab === 'departments' ? 'department' : 'position', entry)} className="rounded-xl border border-[#c3c8f0] bg-white px-3.5 py-2 text-xs font-bold text-[#182f74] transition hover:bg-[#eef0fd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]">Rename</button>
                                 <button type="button" disabled={activeMasterEntries.length <= 1} onClick={() => beginDeleteMasterEntry(masterDataTab === 'departments' ? 'department' : 'position', entry)} className="rounded-xl border border-rose-200 bg-white px-3.5 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-100 disabled:cursor-not-allowed disabled:opacity-50">Remove</button>
                               </div>
                             </div>}
@@ -812,14 +812,14 @@ export default function EmployeeMasterData() {
             <p className="mt-1 text-sm leading-relaxed text-slate-600">Choose the replacement that should receive every employee profile using this {masterEntryToDelete.kind}.</p>
             <label className="mt-4 block">
               <span className="mb-1.5 block text-xs font-extrabold uppercase tracking-wide text-slate-700">Replacement {masterEntryToDelete.kind}</span>
-              <select required value={replacementEntryId} onChange={(event) => setReplacementEntryId(event.target.value)} className="h-11 w-full rounded-xl border-2 border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 shadow-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100">
+              <select required value={replacementEntryId} onChange={(event) => setReplacementEntryId(event.target.value)} className="h-11 w-full rounded-xl border-2 border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 shadow-sm outline-none transition focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]">
                 <option value="" disabled>Select replacement</option>
                 {replacementEntries.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}
               </select>
             </label>
             <label className="mt-4 block">
               <span className="mb-1.5 block text-xs font-extrabold uppercase tracking-wide text-slate-700">Reason for removing</span>
-              <textarea required maxLength={1000} value={deletionReason} onChange={(event) => setDeletionReason(event.target.value)} placeholder="Explain why this label needs to be removed." className="min-h-24 w-full rounded-xl border-2 border-slate-300 bg-white p-3.5 text-sm font-medium text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100" />
+              <textarea required maxLength={1000} value={deletionReason} onChange={(event) => setDeletionReason(event.target.value)} placeholder="Explain why this label needs to be removed." className="min-h-24 w-full rounded-xl border-2 border-slate-300 bg-white p-3.5 text-sm font-medium text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]" />
             </label>
             {masterDataError && <p role="alert" className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">{masterDataError}</p>}
             <div className="mt-5 flex flex-wrap justify-end gap-2">
@@ -840,7 +840,7 @@ export default function EmployeeMasterData() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-lg bg-blue-50 px-3 py-2 text-[0.65rem] font-extrabold text-blue-700">
+            <span className="rounded-lg bg-[#eef0fd] px-3 py-2 text-[0.65rem] font-extrabold text-[#182f74]">
               {isLoadingEmployees ? 'Loading employee directory…' : `${filteredEmployees.length} employee(s) found`}
             </span>
             <button
@@ -851,7 +851,7 @@ export default function EmployeeMasterData() {
                 setMasterDataNotice('')
                 setShowDepartmentModal(true)
               }}
-              className="inline-flex items-center justify-center rounded-xl border border-blue-200 bg-white px-3.5 py-2 text-xs font-extrabold text-blue-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+              className="inline-flex items-center justify-center rounded-xl border border-[#c3c8f0] bg-white px-3.5 py-2 text-xs font-extrabold text-[#182f74] shadow-sm transition hover:border-[#a9b3e8] hover:bg-[#eef0fd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
             >
               Manage departments and positions
             </button>
@@ -869,7 +869,7 @@ export default function EmployeeMasterData() {
               value={selectedDeptFilter}
               onChange={(e) => setSelectedDeptFilter(e.target.value)}
               aria-label="Filter employees by department"
-              className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+              className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]"
             >
               <option value="all">All Departments</option>
               {departments.map((dept) => (
@@ -890,7 +890,7 @@ export default function EmployeeMasterData() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search name, code, or email..."
               aria-label="Search employee name, code, or email"
-              className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-800 shadow-sm outline-none transition placeholder:font-medium placeholder:text-slate-500 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+              className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-800 shadow-sm outline-none transition placeholder:font-medium placeholder:text-slate-500 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]"
             />
           </label>
         </div>
@@ -901,7 +901,7 @@ export default function EmployeeMasterData() {
               {filteredEmployees.map((emp, index) => (
                 <article
                   key={emp.id}
-                  className="relative rounded-xl border border-slate-200 bg-white p-3 shadow-sm shadow-slate-900/5 transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
+                  className="relative rounded-xl border border-slate-200 bg-white p-3 shadow-sm shadow-slate-900/5 transition duration-200 hover:-translate-y-0.5 hover:border-[#c3c8f0] hover:shadow-md"
                 >
                   <div className="absolute right-2 top-2 z-10">
                     <button
@@ -909,7 +909,7 @@ export default function EmployeeMasterData() {
                       aria-label={`Actions for ${emp.firstName} ${emp.lastName}`}
                       aria-expanded={openEmployeeMenuId === emp.id}
                       onClick={() => setOpenEmployeeMenuId((current) => current === emp.id ? null : emp.id)}
-                      className="grid h-7 w-7 place-items-center rounded-lg text-lg leading-none text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                      className="grid h-7 w-7 place-items-center rounded-lg text-lg leading-none text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b98de]"
                     >
                       ⋮
                     </button>
@@ -922,7 +922,7 @@ export default function EmployeeMasterData() {
                             setOpenEmployeeMenuId(null)
                             handleOpenEmployeeProfile(emp)
                           }}
-                          className="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
+                          className="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-[#eef0fd] hover:text-[#182f74]"
                         >
                           View profile
                         </button>
@@ -933,7 +933,7 @@ export default function EmployeeMasterData() {
                             setOpenEmployeeMenuId(null)
                             beginEditSelectedEmployee(emp)
                           }}
-                          className="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
+                          className="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-[#eef0fd] hover:text-[#182f74]"
                         >
                           Edit information
                         </button>
@@ -948,7 +948,7 @@ export default function EmployeeMasterData() {
                       handleOpenEmployeeProfile(emp)
                     }}
                     aria-label={`Open ${emp.firstName} ${emp.lastName}'s employee profile`}
-                    className="w-full rounded-lg px-1 pb-1 pt-4 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="w-full rounded-lg px-1 pb-1 pt-4 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b98de]"
                   >
                     <span
                       className={`mx-auto grid h-16 w-16 place-items-center rounded-full border-2 text-xl font-semibold shadow-sm ${
@@ -1004,11 +1004,11 @@ export default function EmployeeMasterData() {
             {/* Modal Header */}
             <header className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-5 py-4 sm:px-8 sm:py-5">
               <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-blue-100 bg-blue-50 text-sm font-black text-blue-700 shadow-sm">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-[#e0e4fa] bg-[#eef0fd] text-sm font-black text-[#182f74] shadow-sm">
                   {selectedEmployee.initials}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Employee management</p>
+                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Employee management</p>
                   <h2 id="employee-details-title" className="mt-0.5 truncate text-base font-black text-slate-900 sm:text-lg">
                     {properCase(selectedEmployee.firstName)} {properCase(selectedEmployee.lastName)}
                   </h2>
@@ -1020,7 +1020,7 @@ export default function EmployeeMasterData() {
               <button
                 type="button"
                 onClick={() => setSelectedEmployee(null)}
-                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
               >
                 Close
               </button>
@@ -1036,7 +1036,7 @@ export default function EmployeeMasterData() {
                   </div>
                   <div className="rounded-2xl border-2 border-slate-300/80 bg-white p-4 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
                     <p className="text-xs font-semibold text-slate-500">Issued items</p>
-                    <p className="mt-1.5 text-sm font-bold text-blue-700">{selectedEmployee.assigned} active</p>
+                    <p className="mt-1.5 text-sm font-bold text-[#182f74]">{selectedEmployee.assigned} active</p>
                   </div>
                   <div className="rounded-2xl border-2 border-slate-300/80 bg-white p-4 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
                     <p className="text-xs font-semibold text-slate-500">Status</p>
@@ -1070,7 +1070,7 @@ export default function EmployeeMasterData() {
                       type="button"
                       aria-haspopup="dialog"
                       onClick={() => { setHistoryDialogTab('issuance'); setHistoryFilter('issued'); setShowEmployeeHistoryModal(true) }}
-                      className="rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-800 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+                      className="rounded-xl border border-[#c3c8f0] bg-[#eef0fd] px-3.5 py-2 text-xs font-bold text-[#182f74] transition hover:bg-[#e0e4fa] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
                     >
                       View all
                     </button>
@@ -1115,7 +1115,7 @@ export default function EmployeeMasterData() {
                         setHistoryFilter('issued')
                         setShowEmployeeHistoryModal(true)
                       }}
-                      className="shrink-0 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+                      className="shrink-0 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
                     >
                       View History
                     </button>
@@ -1130,7 +1130,7 @@ export default function EmployeeMasterData() {
                               log.event === 'Issued' || log.event === 'Returned'
                                 ? 'bg-emerald-50 text-emerald-700'
                                 : log.event === 'Pending Approval' || log.event === 'Return Pending Approval'
-                                  ? 'bg-blue-50 text-blue-700'
+                                  ? 'bg-[#eef0fd] text-[#182f74]'
                                   : log.event === 'Rejected' || log.event === 'Expired' || log.event === 'Email Failed' || log.event === 'Return Rejected' || log.event === 'Return Expired' || log.event === 'Return Email Failed'
                                     ? 'bg-rose-50 text-rose-700'
                                     : 'bg-amber-50 text-amber-700'
@@ -1181,7 +1181,7 @@ export default function EmployeeMasterData() {
                 <button
                   type="button"
                   onClick={() => beginEditSelectedEmployee()}
-                  className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-extrabold text-blue-800 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+                  className="rounded-xl border border-[#c3c8f0] bg-[#eef0fd] px-4 py-2.5 text-xs font-extrabold text-[#182f74] transition hover:bg-[#e0e4fa] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
                 >
                   Edit Profile
                 </button>
@@ -1189,7 +1189,7 @@ export default function EmployeeMasterData() {
               <button
                 type="button"
                 onClick={() => setSelectedEmployee(null)}
-                className="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 sm:min-w-24"
+                className="rounded-xl bg-[#1e3a8a] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#c3c8f0] sm:min-w-24"
               >
                 Done
               </button>
@@ -1209,7 +1209,7 @@ export default function EmployeeMasterData() {
           >
             <header className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4 sm:px-6">
               <div className="min-w-0">
-                <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-blue-600">Employee management</p>
+                <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-[#1e3a8a]">Employee management</p>
                 <h2 id="employee-history-dialog-title" className="mt-0.5 text-lg font-black text-slate-900">
                   Employee history
                 </h2>
@@ -1220,7 +1220,7 @@ export default function EmployeeMasterData() {
               <button
                 type="button"
                 onClick={() => setShowEmployeeHistoryModal(false)}
-                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
               >
                 Close
               </button>
@@ -1231,7 +1231,7 @@ export default function EmployeeMasterData() {
                 type="button"
                 aria-pressed={historyDialogTab === 'issuance'}
                 onClick={() => setHistoryDialogTab('issuance')}
-                className={`rounded-xl px-3.5 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 ${historyDialogTab === 'issuance' ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/20' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
+                className={`rounded-xl px-3.5 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] ${historyDialogTab === 'issuance' ? 'bg-[#1e3a8a] text-white shadow-sm shadow-[#1e3a8a]/20' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
               >
                 Issuance & returns
               </button>
@@ -1239,7 +1239,7 @@ export default function EmployeeMasterData() {
                 type="button"
                 aria-pressed={historyDialogTab === 'profile'}
                 onClick={() => setHistoryDialogTab('profile')}
-                className={`rounded-xl px-3.5 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 ${historyDialogTab === 'profile' ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/20' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
+                className={`rounded-xl px-3.5 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] ${historyDialogTab === 'profile' ? 'bg-[#1e3a8a] text-white shadow-sm shadow-[#1e3a8a]/20' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
               >
                 Profile changes
               </button>
@@ -1250,7 +1250,7 @@ export default function EmployeeMasterData() {
                 <>
                 <div role="tablist" aria-label="History view" className="mb-4 inline-flex rounded-xl border border-slate-200 bg-white p-1">
                   {([['issued', `Issued (${issuedHistoryRows.length})`], ['returned', `Returned (${returnedHistoryRows.length})`]] as const).map(([view, label]) => (
-                    <button key={view} type="button" role="tab" aria-selected={historyFilter === view} onClick={() => setHistoryFilter(view)} className={`rounded-lg px-3.5 py-2 text-xs font-bold transition ${historyFilter === view ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-700 hover:bg-blue-50 hover:text-blue-800'}`}>
+                    <button key={view} type="button" role="tab" aria-selected={historyFilter === view} onClick={() => setHistoryFilter(view)} className={`rounded-lg px-3.5 py-2 text-xs font-bold transition ${historyFilter === view ? 'bg-[#1e3a8a] text-white shadow-sm' : 'text-slate-700 hover:bg-[#eef0fd] hover:text-[#182f74]'}`}>
                       {label}
                     </button>
                   ))}
@@ -1269,10 +1269,10 @@ export default function EmployeeMasterData() {
                       </thead>
                       <tbody className="divide-y divide-slate-100">
                         {(historyFilter === 'issued' ? issuedHistoryRows : returnedHistoryRows).map((log, idx) => (
-                          <tr key={`${log.returnId || `${log.code}-${log.date}`}-${idx}`} className="bg-white align-top transition-colors hover:bg-blue-50/50">
+                          <tr key={`${log.returnId || `${log.code}-${log.date}`}-${idx}`} className="bg-white align-top transition-colors hover:bg-[#eef0fd]/50">
                             <td className="whitespace-nowrap px-4 py-3">
                               <p className="font-semibold text-slate-800">{log.code}</p>
-                              {log.assetTagCode && <p className="mt-0.5 font-mono text-[0.65rem] font-semibold text-blue-700">{log.assetTagCode}</p>}
+                              {log.assetTagCode && <p className="mt-0.5 font-mono text-[0.65rem] font-semibold text-[#182f74]">{log.assetTagCode}</p>}
                             </td>
                             <td className="min-w-44 px-4 py-3">
                               <p className="font-bold text-slate-900">{log.item}</p>
@@ -1285,7 +1285,7 @@ export default function EmployeeMasterData() {
                             <td className="px-4 py-3">
                               {(log.returnCondition || log.returnedByName || log.confirmationMethod || log.note) ? (
                                 <details className="text-xs">
-                                  <summary className="inline-flex cursor-pointer list-none items-center whitespace-nowrap rounded-full bg-blue-50 px-3 py-1 font-bold text-blue-700 transition hover:bg-blue-100">View details</summary>
+                                  <summary className="inline-flex cursor-pointer list-none items-center whitespace-nowrap rounded-full bg-[#eef0fd] px-3 py-1 font-bold text-[#182f74] transition hover:bg-[#e0e4fa]">View details</summary>
                                   <dl className="mt-2 space-y-2 rounded-xl bg-slate-50 p-3 text-xs">
                                     {log.returnCondition && <div><dt className="font-semibold text-slate-500">Condition</dt><dd className="mt-0.5 font-bold text-slate-800">{log.returnCondition}</dd></div>}
                                     {log.returnedByName && <div><dt className="font-semibold text-slate-500">Brought in by</dt><dd className="mt-0.5 font-bold text-slate-800">{log.returnedByName}</dd></div>}
@@ -1339,11 +1339,11 @@ export default function EmployeeMasterData() {
           >
             <header className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-5 py-4 sm:px-8 sm:py-5">
               <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-blue-100 bg-blue-50 text-sm font-black text-blue-700 shadow-sm">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-[#e0e4fa] bg-[#eef0fd] text-sm font-black text-[#182f74] shadow-sm">
                   {selectedEmployee.initials}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Employee management</p>
+                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Employee management</p>
                   <h2 id="edit-employee-profile-title" className="mt-0.5 text-base font-black text-slate-900 sm:text-lg">Edit Employee Profile</h2>
                   <p className="mt-1 truncate text-xs font-semibold text-slate-500">
                     {selectedEmployee.id} <span className="px-1 text-slate-300">/</span> {properCase(selectedEmployee.firstName)} {properCase(selectedEmployee.lastName)}
@@ -1356,7 +1356,7 @@ export default function EmployeeMasterData() {
                   setShowEmployeeEditModal(false)
                   setEmployeeEditError('')
                 }}
-                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
               >
                 Close
               </button>
@@ -1384,7 +1384,7 @@ export default function EmployeeMasterData() {
                         required
                         value={editEmployeeData.empCode}
                         onChange={handleEditEmployeeInputChange}
-                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]"
                       />
                     </label>
 
@@ -1394,7 +1394,7 @@ export default function EmployeeMasterData() {
                         name="department"
                         value={editEmployeeData.department}
                         onChange={handleEditEmployeeInputChange}
-                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]"
                       >
                         {departments.map((dept) => (
                           <option key={dept.id} value={dept.name}>
@@ -1412,7 +1412,7 @@ export default function EmployeeMasterData() {
                         required
                         value={editEmployeeData.firstName}
                         onChange={handleEditEmployeeInputChange}
-                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]"
                       />
                     </label>
 
@@ -1423,7 +1423,7 @@ export default function EmployeeMasterData() {
                         name="middleName"
                         value={editEmployeeData.middleName}
                         onChange={handleEditEmployeeInputChange}
-                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]"
                       />
                     </label>
 
@@ -1435,7 +1435,7 @@ export default function EmployeeMasterData() {
                         required
                         value={editEmployeeData.lastName}
                         onChange={handleEditEmployeeInputChange}
-                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]"
                       />
                     </label>
 
@@ -1447,7 +1447,7 @@ export default function EmployeeMasterData() {
                         value={editEmployeeData.suffix}
                         onChange={handleEditEmployeeInputChange}
                         placeholder="e.g. Jr., III"
-                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]"
                       />
                     </label>
 
@@ -1459,7 +1459,7 @@ export default function EmployeeMasterData() {
                         value={editEmployeeData.position}
                         onChange={handleEditEmployeeInputChange}
                         disabled={isLoadingMasterData || editablePositionOptions.length === 0}
-                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
                       >
                         <option value="" disabled>{isLoadingMasterData ? 'Loading positions...' : editablePositionOptions.length ? 'Select a position' : 'No managed positions available'}</option>
                         {editablePositionOptions.map((position) => <option key={position.id} value={position.name}>{position.name}{position.id.startsWith('legacy-') ? ' (current legacy value)' : ''}</option>)}
@@ -1484,7 +1484,7 @@ export default function EmployeeMasterData() {
                         onChange={handleEditEmployeeInputChange}
                         readOnly={selectedEmployee?.emailLocked}
                         aria-describedby="employee-email-help"
-                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 read-only:cursor-not-allowed read-only:border-slate-200 read-only:bg-slate-50 read-only:text-slate-500 read-only:hover:border-slate-200"
+                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa] read-only:cursor-not-allowed read-only:border-slate-200 read-only:bg-slate-50 read-only:text-slate-500 read-only:hover:border-slate-200"
                       />
                       <span id="employee-email-help" className="mt-1.5 block text-xs leading-relaxed text-slate-500">
                         {selectedEmployee?.emailLocked
@@ -1499,7 +1499,7 @@ export default function EmployeeMasterData() {
                         name="status"
                         value={editEmployeeData.status}
                         onChange={handleEditEmployeeInputChange}
-                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                        className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm outline-none transition hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]"
                       >
                         <option value="Active">Active</option>
                         <option value="Inactive">Inactive</option>
@@ -1522,7 +1522,7 @@ export default function EmployeeMasterData() {
                       value={editEmployeeData.reason}
                       onChange={handleEditEmployeeInputChange}
                       placeholder="For example: Employee transferred to another department."
-                      className="min-h-32 w-full rounded-xl border-2 border-amber-300 bg-white p-4 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-amber-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                      className="min-h-32 w-full rounded-xl border-2 border-amber-300 bg-white p-4 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-amber-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]"
                     />
                   </label>
                 </section>
@@ -1542,7 +1542,7 @@ export default function EmployeeMasterData() {
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"
+                className="rounded-xl bg-[#1e3a8a] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#c3c8f0]"
               >
                 Save Changes
               </button>

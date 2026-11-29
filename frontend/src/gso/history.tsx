@@ -53,7 +53,7 @@ type HistoryRow = { id: string; date: string | null; reference: string; detail: 
 
 // Service Operations job statuses, coloured the way the workboard cards are.
 const serviceStatusTone = (status: string) => {
-  if (status === 'In Progress') return 'bg-blue-50 text-blue-700'
+  if (status === 'In Progress') return 'bg-[#eef0fd] text-[#182f74]'
   if (status === 'Awaiting Requester Confirmation') return 'bg-violet-50 text-violet-700'
   if (['Closed', 'Completed'].includes(status)) return 'bg-emerald-50 text-emerald-700'
   if (['Rejected', 'Cancelled'].includes(status)) return 'bg-rose-50 text-rose-700'
@@ -142,7 +142,7 @@ const returnsStatusTone = (status: string) => {
   if (['Declined', 'Lost', 'Missing'].includes(status)) return 'bg-rose-50 text-rose-700'
   if (['Damaged', 'Pending'].includes(status)) return 'bg-amber-50 text-amber-700'
   if (['Returned', 'Verified'].includes(status)) return 'bg-emerald-50 text-emerald-700'
-  return 'bg-blue-50 text-blue-700'
+  return 'bg-[#eef0fd] text-[#182f74]'
 }
 const conditionTone = (condition: string) => ({
   New: 'bg-sky-50 text-sky-700',
@@ -507,7 +507,7 @@ const historyStatusStyle = (status: string) => ATTENTION_STATUSES.includes(statu
   ? 'background:#fff1f2;color:#be123c;'
   : ['Repaired', 'Settled', 'Done', 'Returned', 'Completed', 'Closed', 'Verified', 'Available'].includes(status)
     ? 'background:#ecfdf5;color:#047857;'
-    : status === 'Waived' ? 'background:#f1f5f9;color:#334155;' : 'background:#eff6ff;color:#1d4ed8;'
+    : status === 'Waived' ? 'background:#f1f5f9;color:#334155;' : 'background:#eff6ff;color:#182f74;'
 
 function historyReportParts({ title, note, generatedAt, headers, rows }: { title: string; note: string; generatedAt: string; headers: string[]; rows: string[][] }) {
   const statusIndex = headers.length - 1
@@ -685,7 +685,7 @@ export default function GsoHistory() {
         <div className="max-w-md">
           <p className="truncate text-xs font-bold text-slate-900" title={row.service.title}>{row.service.title || 'Service request'}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
-            <span className={`rounded-full px-2 py-0.5 text-[0.6rem] font-extrabold ${row.service.team === 'ITSS' ? 'bg-indigo-50 text-indigo-700' : 'bg-blue-50 text-blue-700'}`}>{row.service.team === 'ITSS' ? 'ITSS Support' : 'GSO Facilities'}</span>
+            <span className={`rounded-full px-2 py-0.5 text-[0.6rem] font-extrabold ${row.service.team === 'ITSS' ? 'bg-[#eef0fd] text-[#152866]' : 'bg-[#eef0fd] text-[#182f74]'}`}>{row.service.team === 'ITSS' ? 'ITSS Support' : 'GSO Facilities'}</span>
             <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[0.6rem] font-bold text-slate-600">{row.service.claimedBy ? `Claimed by ${row.service.claimedBy}` : 'Not claimed'}</span>
             {row.service.closedAt && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[0.6rem] font-bold text-slate-600">Closed {dateText(row.service.closedAt)}</span>}
           </div>
@@ -822,13 +822,13 @@ export default function GsoHistory() {
   ].filter((fact): fact is { label: string; value: string; wide?: boolean } => Boolean(fact))
   return <GsoPageFrame activePage="History" searchPlaceholder="Search history...">
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-200/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Records</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Records</span>
           <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">History</h1>
-          <p className="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-blue-100">Past activity for each module. Pick a module below.</p>
-          <nav className="mt-5 flex flex-wrap gap-2 border-t border-blue-300/20 pt-4" aria-label="History modules">
+          <p className="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-[#e0e4fa]">Past activity for each module. Pick a module below.</p>
+          <nav className="mt-5 flex flex-wrap gap-2 border-t border-[#a9b3e8]/20 pt-4" aria-label="History modules">
             {TABS.map((item) => {
               const isActive = item.key === tab
               return <button
@@ -836,7 +836,7 @@ export default function GsoHistory() {
                 type="button"
                 onClick={() => selectModule(item.key)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`rounded-xl border px-4 py-2 text-xs font-extrabold transition ${isActive ? 'border-white bg-white text-blue-950 shadow-md' : 'border-white/15 bg-white/5 text-blue-100 hover:bg-white/12'}`}
+                className={`rounded-xl border px-4 py-2 text-xs font-extrabold transition ${isActive ? 'border-white bg-white text-[#152866] shadow-md' : 'border-white/15 bg-white/5 text-[#e0e4fa] hover:bg-white/12'}`}
               >
                 {item.label}
               </button>
@@ -855,12 +855,12 @@ export default function GsoHistory() {
           <div>
             <h2 className="text-base font-black tracking-tight text-slate-900">{current.label} history</h2>
             <p className="mt-1 text-xs font-medium text-slate-500">Click on any row to open the full record and its audit trail. Generate CSV or Word exports what is shown.</p>
-            <span className="mt-2 inline-flex rounded-lg bg-blue-50 px-3 py-2 text-[0.65rem] font-extrabold text-blue-700">{loading ? 'Loading…' : `${visible.length} record(s) found`}</span>
+            <span className="mt-2 inline-flex rounded-lg bg-[#eef0fd] px-3 py-2 text-[0.65rem] font-extrabold text-[#182f74]">{loading ? 'Loading…' : `${visible.length} record(s) found`}</span>
           </div>
           <div className="flex flex-wrap items-end gap-2">
             <label className="block w-40">
               <span className="mb-1 block text-[0.58rem] font-extrabold uppercase tracking-wide text-slate-500">Filter by date</span>
-              <input type="date" value={dateFilter} onChange={(event) => setDateFilter(event.target.value)} aria-label={`Filter ${current.label} history by date`} className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100" />
+              <input type="date" value={dateFilter} onChange={(event) => setDateFilter(event.target.value)} aria-label={`Filter ${current.label} history by date`} className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]" />
             </label>
             {dateFilter && <button type="button" aria-label="Clear date filter" onClick={() => setDateFilter('')} className="mb-0.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-[0.65rem] font-bold text-slate-600 transition hover:bg-slate-100">Clear date</button>}
             <button type="button" onClick={exportCsv} disabled={loading || visible.length === 0} className="inline-flex min-h-9 min-w-40 items-center justify-center gap-1.5 rounded-lg bg-[#138548] px-4 py-2 text-[0.65rem] font-extrabold uppercase tracking-wide text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#0f7440] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0">
@@ -880,12 +880,12 @@ export default function GsoHistory() {
               <span className="mb-1.5 block text-[0.68rem] font-extrabold uppercase tracking-wide text-slate-700">Search</span>
               <div className="relative">
                 <svg aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="10.75" cy="10.75" r="5.75" /><path d="m15.1 15.1 4.15 4.15" /></svg>
-                <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Reference, detail, or person" className="h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 text-xs font-semibold text-slate-800 shadow-sm outline-none transition placeholder:font-medium placeholder:text-slate-500 focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Reference, detail, or person" className="h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 text-xs font-semibold text-slate-800 shadow-sm outline-none transition placeholder:font-medium placeholder:text-slate-500 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]" />
               </div>
             </label>
             <label className="block">
               <span className="mb-1.5 block text-[0.68rem] font-extrabold uppercase tracking-wide text-slate-700">{tab === 'returns' ? 'View' : 'Status'}</span>
-              <select value={tab === 'returns' ? returnsView : statusFilter} onChange={(event) => (tab === 'returns' ? setReturnsView(event.target.value as ReturnsView) : setStatusFilter(event.target.value))} className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+              <select value={tab === 'returns' ? returnsView : statusFilter} onChange={(event) => (tab === 'returns' ? setReturnsView(event.target.value as ReturnsView) : setStatusFilter(event.target.value))} className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]">
                 {tab === 'returns'
                   ? <><option value="all">All</option><option value="issued">Issued</option><option value="declined">Declined / Rejected</option><option value="returned">Returns</option></>
                   : <><option value="all">All statuses</option>{statusOptions.map((status) => <option key={status} value={status}>{status}</option>)}</>}
@@ -893,7 +893,7 @@ export default function GsoHistory() {
             </label>
             <label className="block">
               <span className="mb-1.5 block text-[0.68rem] font-extrabold uppercase tracking-wide text-slate-700">{tab === 'loss' ? 'Category' : 'Sort by'}</span>
-              <select value={tab === 'loss' ? lossCategory : sortKey} onChange={(event) => (tab === 'loss' ? changeLossCategory(event.target.value as LossView) : setSortKey(event.target.value as SortKey))} className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+              <select value={tab === 'loss' ? lossCategory : sortKey} onChange={(event) => (tab === 'loss' ? changeLossCategory(event.target.value as LossView) : setSortKey(event.target.value as SortKey))} className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]">
                 {tab === 'loss'
                   ? LOSS_CATEGORIES.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)
                   : SORT_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
@@ -914,7 +914,7 @@ export default function GsoHistory() {
               </tr>
             </thead>
             <tbody>
-              {visible.map((row, rowIndex) => <tr key={row.id} onClick={() => setDetailRow(row)} className="cursor-pointer border-t border-slate-100 transition hover:bg-blue-50/50">
+              {visible.map((row, rowIndex) => <tr key={row.id} onClick={() => setDetailRow(row)} className="cursor-pointer border-t border-slate-100 transition hover:bg-[#eef0fd]/50">
                 {columns.map((column, index) => <td key={column.label} className={`px-5 py-4 ${index === 0 || index === columns.length - 1 ? 'sm:px-6' : ''}`}>{column.render(row, rowIndex)}</td>)}
               </tr>)}
             </tbody>
@@ -929,7 +929,7 @@ export default function GsoHistory() {
                   {personName(detailRow).split(' ').filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase()}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-blue-600">{(detailRow.category && LOSS_CATEGORIES.find((option) => option.value === detailRow.category)?.label) || current.label}</p>
+                  <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-[#1e3a8a]">{(detailRow.category && LOSS_CATEGORIES.find((option) => option.value === detailRow.category)?.label) || current.label}</p>
                   <h2 id="history-detail-title" className="mt-0.5 truncate text-lg font-black text-slate-900">{detailRow.identity ? detailRow.person : detailRow.itemName || detailRow.detail || detailRow.reference}</h2>
                   {!detailRow.identity && <p className="mt-0.5 truncate text-xs font-semibold text-slate-500">{detailRow.reference}</p>}
                 </div>
@@ -953,9 +953,9 @@ export default function GsoHistory() {
                 </section>
 
                 <div className="space-y-4">
-                  {detailRow.identity && detailRow.status === 'Verified' && <section className="rounded-2xl border-2 border-blue-200 bg-blue-50/60 p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
-                    <span className="inline-flex rounded-full border border-blue-600 bg-blue-600 px-3 py-1 text-xs font-extrabold text-white">Verified</span>
-                    <p className="mt-3 text-sm font-black text-blue-950">Approved by {reviewerName(detailRow)}</p>
+                  {detailRow.identity && detailRow.status === 'Verified' && <section className="rounded-2xl border-2 border-[#c3c8f0] bg-[#eef0fd]/60 p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
+                    <span className="inline-flex rounded-full border border-[#1e3a8a] bg-[#1e3a8a] px-3 py-1 text-xs font-extrabold text-white">Verified</span>
+                    <p className="mt-3 text-sm font-black text-[#152866]">Approved by {reviewerName(detailRow)}</p>
                     <p className="mt-1 text-[0.68rem] leading-relaxed text-slate-700">{dateText(detailRow.date)}</p>
                   </section>}
                   {detailRow.identity && <EmployeePhoto key={detailRow.id} userId={detailRow.identity.userId} name={detailRow.person} />}
@@ -971,7 +971,7 @@ export default function GsoHistory() {
                           : <ol className="ml-2 space-y-4 border-l-2 border-slate-100">
                             {detailAudit.logs.map((log) => (
                               <li key={log.id} className="relative pl-6">
-                                <span aria-hidden="true" className="absolute -left-1.75 top-1 h-3 w-3 rounded-full border-2 border-white bg-blue-500 shadow" />
+                                <span aria-hidden="true" className="absolute -left-1.75 top-1 h-3 w-3 rounded-full border-2 border-white bg-[#24409a] shadow" />
                                 <p className="text-sm font-semibold leading-relaxed text-slate-800">{log.reason || log.action}</p>
                                 <p className="mt-1 text-xs text-slate-500">{log.changedBy || 'System'} · {dateText(log.changedAt)}</p>
                               </li>

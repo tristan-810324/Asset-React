@@ -17,15 +17,15 @@ function ServiceJobRow({ job, busy, onClaim }: { job: ServiceWorkOrder; busy: bo
   const buttonClass = 'inline-flex min-h-8 items-center rounded-lg px-2.5 py-1.5 text-[0.65rem] font-extrabold transition disabled:cursor-wait disabled:opacity-50'
   return (
     <li className="flex flex-wrap items-center gap-3 px-5 py-3 sm:px-6">
-      <span className={`h-2 w-2 shrink-0 rounded-full ${job.isOverdue ? 'bg-rose-500' : job.priority === 'Urgent' ? 'bg-amber-500' : 'bg-blue-500'}`} />
+      <span className={`h-2 w-2 shrink-0 rounded-full ${job.isOverdue ? 'bg-rose-500' : job.priority === 'Urgent' ? 'bg-amber-500' : 'bg-[#24409a]'}`} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-xs font-extrabold text-slate-800">{job.title || 'Service request'}</span>
         <span className="mt-0.5 block truncate text-[0.62rem] font-semibold text-slate-500">{job.referenceNo} · {job.location || 'Location not set'} · {job.deadlineLabel || (job.isOverdue ? 'Overdue' : 'Open')}</span>
       </span>
       <span className="flex shrink-0 flex-wrap gap-1.5">
-        <a href={`/gso/service-workboard?request=${encodeURIComponent(job.id)}`} className={`${buttonClass} border border-slate-300 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800`}>View job</a>
-        {!job.assignedStaffId && onClaim && <button type="button" disabled={busy} onClick={onClaim} className={`${buttonClass} bg-blue-600 text-white hover:bg-blue-700`}>{busy ? 'Saving...' : 'Claim job'}</button>}
-        {canStart && <a href={`/gso/service-workboard?request=${encodeURIComponent(job.id)}&action=start`} className={`${buttonClass} border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100`}>Start work</a>}
+        <a href={`/gso/service-workboard?request=${encodeURIComponent(job.id)}`} className={`${buttonClass} border border-slate-300 bg-white text-slate-700 hover:border-[#a9b3e8] hover:bg-[#eef0fd] hover:text-[#182f74]`}>View job</a>
+        {!job.assignedStaffId && onClaim && <button type="button" disabled={busy} onClick={onClaim} className={`${buttonClass} bg-[#1e3a8a] text-white hover:bg-[#182f74]`}>{busy ? 'Saving...' : 'Claim job'}</button>}
+        {canStart && <a href={`/gso/service-workboard?request=${encodeURIComponent(job.id)}&action=start`} className={`${buttonClass} border border-[#c3c8f0] bg-[#eef0fd] text-[#182f74] hover:bg-[#e0e4fa]`}>Start work</a>}
         {canComplete && <a href={`/gso/service-workboard?request=${encodeURIComponent(job.id)}&action=complete`} className={`${buttonClass} bg-emerald-600 text-white hover:bg-emerald-700`}>Mark completed</a>}
       </span>
     </li>
@@ -175,7 +175,7 @@ function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: str
   )
 }
 
-const departmentChartColors = ['#1e3a8a', '#1d4ed8', '#3b82f6', '#0ea5e9', '#64748b', '#8b5cf6']
+const departmentChartColors = ['#1e3a8a', '#182f74', '#3b82f6', '#0ea5e9', '#64748b', '#8b5cf6']
 
 const conditionGroups = [
   { condition: 'New / Good', values: new Set(['new', 'good']), tone: 'bg-emerald-50 text-emerald-700', color: '#10b981' },
@@ -430,7 +430,7 @@ export default function GsoDashboard() {
   }, [inventoryItems, inventorySummary.total])
 
   return (
-    <main className="min-h-screen bg-[#f4f7fb] font-['Plus_Jakarta_Sans'] text-slate-900 selection:bg-blue-200">
+    <main className="min-h-screen bg-[#f4f7fb] font-['Plus_Jakarta_Sans'] text-slate-900 selection:bg-[#c3c8f0]">
       <GsoNavbar
         currentPage={activePage}
         mobileMenuOpen={mobileMenuOpen}
@@ -452,15 +452,14 @@ export default function GsoDashboard() {
 
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-9">
           {/* DASHBOARD HERO BANNER */}
-          <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+          <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+            
             <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-white/8 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Overview
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Overview
                 </span>
                 <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">GSO Executive Overview</h1>
-                <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-blue-100">
+                <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#e0e4fa]">
                   System Command Center
                 </p>
               </div>
@@ -476,15 +475,15 @@ export default function GsoDashboard() {
               { label: 'Requisitions in queue', value: requisitionCounts.queue, note: 'New requests', href: '/gso/purchase-requisitions', icon: 'clipboard' as const },
               { label: 'Ready for Main Issuance', value: readyForIssuance.length, note: 'Ready to issue', href: '/gso/main-issuance', icon: 'cube' as const },
             ].map((card) => (
-              <a key={card.label} href={card.href} className="group flex flex-col justify-between rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-blue-100/75 via-blue-50/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-blue-300 hover:shadow-lg hover:shadow-blue-950/15 sm:p-4">
+              <a key={card.label} href={card.href} className="group flex flex-col justify-between rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-[#e0e4fa]/75 via-[#eef0fd]/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-[#a9b3e8] hover:shadow-lg hover:shadow-[#152866]/15 sm:p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-[0.65rem] font-bold text-slate-500 sm:text-xs">{card.label}</p>
                     <p className="mt-1 text-xl font-black tracking-tight text-slate-900 sm:mt-2 sm:text-3xl">{card.value}</p>
                   </div>
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-blue-100 bg-white text-blue-700 shadow-sm shadow-blue-900/5 sm:h-10 sm:w-10"><Icon name={card.icon} className="h-4 w-4 sm:h-5 sm:w-5" /></span>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[#e0e4fa] bg-white text-[#182f74] shadow-sm shadow-[#152866]/5 sm:h-10 sm:w-10"><Icon name={card.icon} className="h-4 w-4 sm:h-5 sm:w-5" /></span>
                 </div>
-                <p className="mt-2 border-t border-blue-200/50 pt-2 text-[0.62rem] font-medium text-slate-500 sm:mt-4 sm:pt-3 sm:text-[0.68rem]">{card.note}</p>
+                <p className="mt-2 border-t border-[#c3c8f0]/50 pt-2 text-[0.62rem] font-medium text-slate-500 sm:mt-4 sm:pt-3 sm:text-[0.68rem]">{card.note}</p>
               </a>
             ))}
           </section>
@@ -492,17 +491,17 @@ export default function GsoDashboard() {
           <section className="mt-6 overflow-hidden rounded-2xl border-2 border-slate-300/80 bg-white shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5" aria-labelledby="service-operations-title">
             <div className="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div className="flex items-center gap-3">
-                <span className="grid h-9 w-9 place-items-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700"><Icon name="tool" className="h-4 w-4" /></span>
+                <span className="grid h-9 w-9 place-items-center rounded-xl border border-[#e0e4fa] bg-[#eef0fd] text-[#182f74]"><Icon name="tool" className="h-4 w-4" /></span>
                 <div>
                   <h2 id="service-operations-title" className="text-sm font-black tracking-tight text-slate-900">Service Operations</h2>
                   <p className="mt-0.5 text-[0.68rem] font-medium text-slate-500">Facility jobs for GSO Staff. Claim, start, and finish them here.</p>
                 </div>
               </div>
-              <a href="/gso/service-workboard" className="inline-flex min-h-9 items-center justify-center gap-1.5 self-start rounded-xl border border-slate-300 bg-white px-3 py-2 text-[0.68rem] font-extrabold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 sm:self-auto">Open Service Operations <Icon name="arrow-right" className="h-3.5 w-3.5" /></a>
+              <a href="/gso/service-workboard" className="inline-flex min-h-9 items-center justify-center gap-1.5 self-start rounded-xl border border-slate-300 bg-white px-3 py-2 text-[0.68rem] font-extrabold text-slate-700 shadow-sm transition hover:border-[#a9b3e8] hover:bg-[#eef0fd] hover:text-[#182f74] sm:self-auto">Open Service Operations <Icon name="arrow-right" className="h-3.5 w-3.5" /></a>
             </div>
             <div className="grid divide-y divide-slate-100 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
               {[
-                { label: 'New', value: serviceSummary?.new ?? 0, tone: 'text-blue-700', queue: 'new' },
+                { label: 'New', value: serviceSummary?.new ?? 0, tone: 'text-[#182f74]', queue: 'new' },
                 { label: 'Due today', value: serviceSummary?.dueToday ?? 0, tone: 'text-amber-700', queue: 'due_today' },
                 { label: 'Overdue', value: serviceSummary?.overdue ?? 0, tone: 'text-rose-700', queue: 'overdue' },
                 { label: 'Awaiting confirmation', value: serviceSummary?.awaitingConfirmation ?? 0, tone: 'text-violet-700', queue: 'awaiting_confirmation' },
@@ -543,14 +542,14 @@ export default function GsoDashboard() {
                 { label: 'Signed PDFs to print', count: requisitionCounts.pdfToPrint, href: '/gso/procurement', hint: 'Endorsed requisitions not yet handed to Finance', icon: 'clipboard' as const },
               ].map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} className="group flex items-center gap-4 px-6 py-4 transition hover:bg-blue-50/50 sm:px-7">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-blue-100 bg-white text-blue-700 shadow-sm"><Icon name={item.icon} className="h-4 w-4" /></span>
+                  <a href={item.href} className="group flex items-center gap-4 px-6 py-4 transition hover:bg-[#eef0fd]/50 sm:px-7">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#e0e4fa] bg-white text-[#182f74] shadow-sm"><Icon name={item.icon} className="h-4 w-4" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-extrabold text-slate-800">{item.label}</span>
                       <span className="mt-0.5 block text-xs font-medium text-slate-500">{item.hint}</span>
                     </span>
                     <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-black tabular-nums ${item.count > 0 ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-500'}`}>{item.count}</span>
-                    <Icon name="arrow-right" className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-700" />
+                    <Icon name="arrow-right" className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#182f74]" />
                   </a>
                 </li>
               ))}
@@ -667,8 +666,8 @@ export default function GsoDashboard() {
 
       {/* NOTIFICATION TOAST */}
       {notice && (
-        <div role="status" className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-xl border border-blue-100 bg-white px-4 py-3 text-xs font-bold text-slate-700 shadow-xl shadow-slate-900/15">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-blue-600 text-white">
+        <div role="status" className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-xl border border-[#e0e4fa] bg-white px-4 py-3 text-xs font-bold text-slate-700 shadow-xl shadow-slate-900/15">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#1e3a8a] text-white">
             <Icon name="clipboard" className="h-3.5 w-3.5" />
           </span>
           <span>{notice}</span>

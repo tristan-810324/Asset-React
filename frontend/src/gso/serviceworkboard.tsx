@@ -106,11 +106,11 @@ const EMPTY_SUMMARY: ServiceWorkSummary = {
   total: 0,
 }
 
-const primaryButton = 'inline-flex min-h-9 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55'
-const quietButton = 'inline-flex min-h-9 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55'
+const primaryButton = 'inline-flex min-h-9 items-center justify-center gap-2 rounded-xl bg-[#1e3a8a] px-3.5 py-2 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a9b3e8] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55'
+const quietButton = 'inline-flex min-h-9 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-[#a9b3e8] hover:bg-[#eef0fd] hover:text-[#182f74] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a9b3e8] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55'
 const dangerButton = 'inline-flex min-h-9 items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-extrabold text-rose-700 transition hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55'
 const successButton = 'inline-flex min-h-9 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-extrabold text-emerald-700 transition hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55'
-const fieldClass = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
+const fieldClass = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]'
 const boxClass = 'rounded-2xl border-2 border-slate-300/80 bg-white shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5'
 
 const toneClass: Record<JobButton['tone'], string> = {
@@ -176,7 +176,7 @@ function priorityStyle(priority?: string | null) {
   switch ((priority || '').toLowerCase()) {
     case 'urgent': return 'bg-rose-50 text-rose-700 ring-1 ring-rose-100'
     case 'high': return 'bg-amber-50 text-amber-800 ring-1 ring-amber-100'
-    default: return 'bg-blue-50 text-blue-700 ring-1 ring-blue-100'
+    default: return 'bg-[#eef0fd] text-[#182f74] ring-1 ring-[#e0e4fa]'
   }
 }
 
@@ -184,7 +184,7 @@ function statusStyle(order: ServiceWorkOrder) {
   const status = statusKey(order.status)
   if (order.isOverdue) return { label: 'Overdue', tone: 'bg-rose-50 text-rose-700 ring-1 ring-rose-100' }
   if (status === 'awaiting requester confirmation') return { label: 'Awaiting your confirmation', tone: 'bg-violet-50 text-violet-700 ring-1 ring-violet-100' }
-  if (status === 'in progress') return { label: 'In progress', tone: 'bg-blue-50 text-blue-700 ring-1 ring-blue-100' }
+  if (status === 'in progress') return { label: 'In progress', tone: 'bg-[#eef0fd] text-[#182f74] ring-1 ring-[#e0e4fa]' }
   if (status === 'under review') return { label: 'Under review', tone: 'bg-amber-50 text-amber-800 ring-1 ring-amber-100' }
   if (status === 'needs information') return { label: 'Information needed', tone: 'bg-amber-50 text-amber-800 ring-1 ring-amber-100' }
   if (status === 'closed') return { label: 'Closed', tone: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200' }
@@ -258,22 +258,22 @@ function dialogCopy(kind: DialogKind, otherLabel: string) {
 // Same card as the GSO dashboard metrics: label and value on the left, icon on the right, a short note underneath.
 function MetricCard({ label, value, note, icon }: { label: string; value: number; note: string; icon: IconName }) {
   return (
-    <div className="group flex flex-col justify-between rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-blue-100/75 via-blue-50/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-4">
+    <div className="group flex flex-col justify-between rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-[#e0e4fa]/75 via-[#eef0fd]/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="text-[0.65rem] font-bold text-slate-500 sm:text-xs">{label}</p>
           <p className="mt-1 text-xl font-black leading-none tracking-tight tabular-nums text-slate-900 sm:mt-2 sm:text-3xl">{value}</p>
         </div>
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-blue-100 bg-white text-blue-700 shadow-sm shadow-blue-900/5 sm:h-10 sm:w-10"><Icon name={icon} className="h-4 w-4 sm:h-5 sm:w-5" /></span>
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[#e0e4fa] bg-white text-[#182f74] shadow-sm shadow-[#152866]/5 sm:h-10 sm:w-10"><Icon name={icon} className="h-4 w-4 sm:h-5 sm:w-5" /></span>
       </div>
-      <p className="mt-2 border-t border-blue-200/50 pt-2 text-[0.62rem] font-medium text-slate-500 sm:mt-4 sm:pt-3 sm:text-[0.68rem]">{note}</p>
+      <p className="mt-2 border-t border-[#c3c8f0]/50 pt-2 text-[0.62rem] font-medium text-slate-500 sm:mt-4 sm:pt-3 sm:text-[0.68rem]">{note}</p>
     </div>
   )
 }
 
 // Activity entries are read into a short Taglish title, a colour, and the reason or expected date when there is one.
 type ActivityView = { title: string; tone: 'blue' | 'amber' | 'emerald' | 'rose' | 'slate'; icon: IconName; reason?: string; expected?: string; detail?: string }
-const TONE_DOT: Record<ActivityView['tone'], string> = { blue: 'bg-blue-600', amber: 'bg-amber-500', emerald: 'bg-emerald-600', rose: 'bg-rose-600', slate: 'bg-slate-400' }
+const TONE_DOT: Record<ActivityView['tone'], string> = { blue: 'bg-[#1e3a8a]', amber: 'bg-amber-500', emerald: 'bg-emerald-600', rose: 'bg-rose-600', slate: 'bg-slate-400' }
 const STATUS_ACTIVITY: Record<string, ActivityView & { keepNote?: boolean }> = {
   Submitted: { title: 'Submitted by requester', tone: 'slate', icon: 'document' },
   'Under Review': { title: 'Under review by team', tone: 'blue', icon: 'document' },
@@ -330,7 +330,7 @@ function ActivityItem({ entry, latest }: { entry: WorkOrderHistoryItem; latest: 
   const view = activityOf(entry)
   return (
     <li className="relative flex gap-3">
-      <span className={`mt-3 h-3 w-3 shrink-0 rounded-full ring-4 ring-white ${latest ? 'bg-blue-600' : TONE_DOT[view.tone]}`} aria-hidden="true" />
+      <span className={`mt-3 h-3 w-3 shrink-0 rounded-full ring-4 ring-white ${latest ? 'bg-[#1e3a8a]' : TONE_DOT[view.tone]}`} aria-hidden="true" />
       <div className="min-w-0 flex-1 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2.5">
         <p className="flex items-center gap-1.5 text-xs font-extrabold text-slate-900"><Icon name={view.icon} className="h-3.5 w-3.5 text-slate-500" />{view.title}</p>
         {view.reason && <div className="mt-2 rounded-lg border border-amber-200 bg-white px-2.5 py-2"><p className="text-[0.56rem] font-extrabold uppercase tracking-widest text-amber-700">Reason</p><p className="mt-0.5 text-xs font-semibold text-slate-800">{view.reason}</p></div>}
@@ -356,11 +356,11 @@ function JobCard({ order, viewerId, otherLabel, busy, onOpen, onButton }: {
   const deadline = order.deadlineLabel || (order.targetDate ? dateText(order.targetDate) : 'No target date')
   const handler = assignedName(order)
   return (
-    <article className={`group flex min-w-0 flex-col p-4 transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-950/10 sm:p-4.5 ${boxClass}`}>
+    <article className={`group flex min-w-0 flex-col p-4 transition hover:-translate-y-0.5 hover:border-[#a9b3e8] hover:shadow-lg hover:shadow-[#152866]/10 sm:p-4.5 ${boxClass}`}>
       <div className="flex items-start justify-between gap-3">
-        <button type="button" onClick={onOpen} className="min-w-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2">
-          <p className="text-[0.62rem] font-extrabold uppercase tracking-widest text-blue-700">{order.referenceNo}</p>
-          <h2 className="mt-1 line-clamp-2 text-sm font-black leading-snug text-slate-900 transition group-hover:text-blue-800">{order.title || 'Service request'}</h2>
+        <button type="button" onClick={onOpen} className="min-w-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#8b98de] focus-visible:ring-offset-2">
+          <p className="text-[0.62rem] font-extrabold uppercase tracking-widest text-[#182f74]">{order.referenceNo}</p>
+          <h2 className="mt-1 line-clamp-2 text-sm font-black leading-snug text-slate-900 transition group-hover:text-[#182f74]">{order.title || 'Service request'}</h2>
         </button>
         <span className={`shrink-0 rounded-full px-2.5 py-1 text-[0.59rem] font-extrabold ${state.tone}`}>{state.label}</span>
       </div>
@@ -455,7 +455,7 @@ function ActionDialogPanel({
       <form onSubmit={submit} role="dialog" aria-modal="true" aria-labelledby="service-action-title" className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-6">
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
-            <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.13em] text-blue-700">{order.referenceNo}</p>
+            <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.13em] text-[#182f74]">{order.referenceNo}</p>
             <h2 id="service-action-title" className="mt-1 text-base font-black tracking-tight text-slate-900">{copy.heading}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">{copy.description}</p>
           </div>
@@ -465,7 +465,7 @@ function ActionDialogPanel({
         {isComplete && (
           <div role="radiogroup" aria-label="Is the job finished?" className="mt-4 grid grid-cols-2 gap-2">
             {[{ value: true, label: 'Finished' }, { value: false, label: 'Not finished yet' }].map((choice) => (
-              <button key={choice.label} type="button" role="radio" aria-checked={finished === choice.value} disabled={busy} onClick={() => setFinished(choice.value)} className={`rounded-xl border px-3 py-2.5 text-xs font-extrabold transition ${finished === choice.value ? (choice.value ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-amber-500 bg-amber-50 text-amber-800') : 'border-slate-300 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50'}`}>{choice.label}</button>
+              <button key={choice.label} type="button" role="radio" aria-checked={finished === choice.value} disabled={busy} onClick={() => setFinished(choice.value)} className={`rounded-xl border px-3 py-2.5 text-xs font-extrabold transition ${finished === choice.value ? (choice.value ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-amber-500 bg-amber-50 text-amber-800') : 'border-slate-300 bg-white text-slate-700 hover:border-[#a9b3e8] hover:bg-[#eef0fd]'}`}>{choice.label}</button>
             ))}
           </div>
         )}
@@ -727,13 +727,13 @@ export function ServiceWorkboard({ team }: { team: ServiceWorkTeam }) {
 
   return (
     <>
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-white/8 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> {copy.eyebrow}</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> {copy.eyebrow}</span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">{copy.title}</h1>
-            <p className="mt-2 max-w-2xl text-sm font-medium text-blue-100">{copy.subtitle}</p>
+            <p className="mt-2 max-w-2xl text-sm font-medium text-[#e0e4fa]">{copy.subtitle}</p>
           </div>
           <a href="#service-jobs" className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl border border-white/15 bg-white/10 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:self-auto"><Icon name="document" className="h-4 w-4" /> View jobs</a>
         </div>
@@ -749,11 +749,11 @@ export function ServiceWorkboard({ team }: { team: ServiceWorkTeam }) {
       <section id="service-jobs" className={`mt-6 overflow-hidden ${boxClass}`} aria-labelledby="service-jobs-title">
         <div className="flex flex-col gap-4 border-b border-slate-200 px-4 py-4 sm:px-6 sm:py-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <div className="flex items-center gap-2"><span className="grid h-8 w-8 place-items-center rounded-xl bg-blue-50 text-blue-700"><Icon name="tool" /></span><h2 id="service-jobs-title" className="text-base font-black tracking-tight text-slate-900">Jobs</h2></div>
+            <div className="flex items-center gap-2"><span className="grid h-8 w-8 place-items-center rounded-xl bg-[#eef0fd] text-[#182f74]"><Icon name="tool" /></span><h2 id="service-jobs-title" className="text-base font-black tracking-tight text-slate-900">Jobs</h2></div>
             <p className="mt-1 text-xs font-medium text-slate-500">Open a job to see its details. Claim it first to make it yours.</p>
           </div>
           <form onSubmit={submitSearch} className="flex w-full max-w-md gap-2">
-            <label className="relative min-w-0 flex-1"><span className="sr-only">Search jobs</span><Icon name="search" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input value={searchDraft} onChange={(event) => setSearchDraft(event.target.value)} placeholder="Search reference, requester, or location" className="h-10 w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs font-semibold text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100" /></label>
+            <label className="relative min-w-0 flex-1"><span className="sr-only">Search jobs</span><Icon name="search" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input value={searchDraft} onChange={(event) => setSearchDraft(event.target.value)} placeholder="Search reference, requester, or location" className="h-10 w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs font-semibold text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]" /></label>
             <button type="submit" className={quietButton}>Search</button>
           </form>
         </div>
@@ -763,20 +763,20 @@ export function ServiceWorkboard({ team }: { team: ServiceWorkTeam }) {
             {QUEUES.map((item) => {
               const active = queue === item.id
               const count = summary[item.count]
-              return <button key={item.id} type="button" role="tab" aria-selected={active} onClick={() => selectQueue(item.id)} className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-[0.68rem] font-extrabold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${active ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/20' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}><span>{item.label}</span><span className={`rounded-md px-1.5 py-0.5 text-[0.58rem] tabular-nums ${active ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-500'}`}>{count}</span></button>
+              return <button key={item.id} type="button" role="tab" aria-selected={active} onClick={() => selectQueue(item.id)} className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-[0.68rem] font-extrabold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b98de] ${active ? 'bg-[#1e3a8a] text-white shadow-sm shadow-[#1e3a8a]/20' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}><span>{item.label}</span><span className={`rounded-md px-1.5 py-0.5 text-[0.58rem] tabular-nums ${active ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-500'}`}>{count}</span></button>
             })}
           </div>
         </div>
 
         <div className="p-4 sm:p-5">
           {loadError && <div role="alert" className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700"><Icon name="warning" className="mt-0.5 h-4 w-4 shrink-0" /><span>{loadError}</span><button type="button" onClick={() => void reload()} className="ml-auto shrink-0 font-extrabold underline underline-offset-2">Try again</button></div>}
-          {loading && <div className="grid min-h-72 place-items-center"><div className="text-center"><span className="mx-auto block h-8 w-8 animate-spin rounded-full border-2 border-blue-100 border-t-blue-600" /><p className="mt-3 text-xs font-bold text-slate-400">Loading jobs...</p></div></div>}
+          {loading && <div className="grid min-h-72 place-items-center"><div className="text-center"><span className="mx-auto block h-8 w-8 animate-spin rounded-full border-2 border-[#e0e4fa] border-t-[#1e3a8a]" /><p className="mt-3 text-xs font-bold text-slate-400">Loading jobs...</p></div></div>}
           {!loading && !loadError && orders.length === 0 && <div className="grid min-h-72 place-items-center rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 px-6 text-center"><div><span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-white text-slate-400 shadow-sm"><Icon name="tool" className="h-5 w-5" /></span><h3 className="mt-3 text-sm font-black text-slate-800">No jobs here</h3><p className="mt-1 text-xs font-medium text-slate-500">{search ? 'Try a different search term.' : 'Nothing is waiting in this queue.'}</p></div></div>}
           {!loading && !loadError && orders.length > 0 && <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{orders.map((order) => <JobCard key={order.id} order={order} viewerId={viewerId} otherLabel={copy.otherLabel} busy={busyId === order.id} onOpen={() => { void openOrder(order) }} onButton={(button) => { void runButton(order, button) }} />)}</div>}
         </div>
       </section>
 
-      {notice && <div role="status" className="fixed bottom-5 right-5 z-70 flex max-w-[calc(100vw-2.5rem)] items-center gap-3 rounded-xl border border-blue-100 bg-white px-4 py-3 text-xs font-bold text-slate-700 shadow-xl shadow-slate-900/15"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-blue-600 text-white"><Icon name="check" className="h-3.5 w-3.5" /></span><span>{notice}</span><button type="button" onClick={() => setNotice('')} className="ml-1 grid h-6 w-6 shrink-0 place-items-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700" aria-label="Dismiss message"><Icon name="close" className="h-3.5 w-3.5" /></button></div>}
+      {notice && <div role="status" className="fixed bottom-5 right-5 z-70 flex max-w-[calc(100vw-2.5rem)] items-center gap-3 rounded-xl border border-[#e0e4fa] bg-white px-4 py-3 text-xs font-bold text-slate-700 shadow-xl shadow-slate-900/15"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#1e3a8a] text-white"><Icon name="check" className="h-3.5 w-3.5" /></span><span>{notice}</span><button type="button" onClick={() => setNotice('')} className="ml-1 grid h-6 w-6 shrink-0 place-items-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700" aria-label="Dismiss message"><Icon name="close" className="h-3.5 w-3.5" /></button></div>}
 
       {selected && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/55 p-3 backdrop-blur-sm sm:p-5" role="presentation">
@@ -785,7 +785,7 @@ export function ServiceWorkboard({ team }: { team: ServiceWorkTeam }) {
             <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/95 px-5 py-4 backdrop-blur sm:px-6">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.11em] text-blue-700">{selected.referenceNo}</p>
+                  <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.11em] text-[#182f74]">{selected.referenceNo}</p>
                   <h2 id="service-detail-title" className="mt-1 text-lg font-black tracking-tight text-slate-900">{selected.title || 'Service request'}</h2>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     <span className={`rounded-full px-2.5 py-1 text-[0.59rem] font-extrabold ${selectedStatus?.tone}`}>{selectedStatus?.label}</span>
@@ -833,7 +833,7 @@ export function ServiceWorkboard({ team }: { team: ServiceWorkTeam }) {
               {selected.transfers && selected.transfers.length > 0 && (
                 <section className={`${boxClass} p-4 shadow-slate-300/20`}>
                   <h3 className="text-sm font-black text-slate-900">Transfer history</h3>
-                  <ol className="mt-3 space-y-2.5">{selected.transfers.map((entry) => <li key={entry.id} className="flex gap-3 rounded-xl bg-slate-50 px-3 py-2.5"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white text-blue-700 shadow-sm"><Icon name="transfer" className="h-3.5 w-3.5" /></span><div className="min-w-0"><p className="text-xs font-bold text-slate-800">{entry.note}</p><p className="mt-0.5 text-[0.62rem] font-medium text-slate-400">{entry.actorName || entry.changedBy || 'System'} · {dateText(entry.changedAt, true)}</p></div></li>)}</ol>
+                  <ol className="mt-3 space-y-2.5">{selected.transfers.map((entry) => <li key={entry.id} className="flex gap-3 rounded-xl bg-slate-50 px-3 py-2.5"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white text-[#182f74] shadow-sm"><Icon name="transfer" className="h-3.5 w-3.5" /></span><div className="min-w-0"><p className="text-xs font-bold text-slate-800">{entry.note}</p><p className="mt-0.5 text-[0.62rem] font-medium text-slate-400">{entry.actorName || entry.changedBy || 'System'} · {dateText(entry.changedAt, true)}</p></div></li>)}</ol>
                 </section>
               )}
 

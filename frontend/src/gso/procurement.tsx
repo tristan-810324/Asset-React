@@ -86,8 +86,8 @@ function FinanceLines({ request }: { request: ServiceRequest }) {
         </div>
         <p className="shrink-0 text-sm font-black text-slate-900">{line.financeQuantity} <span className="text-xs font-bold text-slate-500">to buy</span></p>
       </div>
-      <div className="mt-2 rounded-xl border-2 border-blue-400 bg-blue-50 px-3 py-2 shadow-sm">
-        <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-blue-800">Specs the requester needs</p>
+      <div className="mt-2 rounded-xl border-2 border-[#8b98de] bg-[#eef0fd] px-3 py-2 shadow-sm">
+        <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-[#182f74]">Specs the requester needs</p>
         <p className="mt-0.5 whitespace-pre-wrap text-sm font-black leading-snug text-slate-900">{line.specifications || 'No specs written by the requester.'}</p>
       </div>
     </li>)}
@@ -115,7 +115,7 @@ function ConfirmDownloadDialog({ request, onCancel, onConfirm }: { request: Serv
         </div>
         <footer className="flex flex-wrap justify-end gap-2 border-t border-slate-200 bg-slate-50 p-4 sm:px-6">
           <button type="button" onClick={onCancel} className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:bg-slate-50">Cancel</button>
-          <button type="button" onClick={onConfirm} className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700">Yes, download and mark</button>
+          <button type="button" onClick={onConfirm} className="rounded-xl bg-[#1e3a8a] px-4 py-2 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74]">Yes, download and mark</button>
         </footer>
       </section>
     </div>,
@@ -168,7 +168,7 @@ function QueueCard({ request, onHandedOff, onReprint }: { request: ServiceReques
       </div>
       {handed
         ? <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-[0.6rem] font-extrabold text-emerald-700">Handed to Finance</span>
-        : <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-1 text-[0.6rem] font-extrabold text-indigo-700">Not yet printed</span>}
+        : <span className="shrink-0 rounded-full bg-[#eef0fd] px-2.5 py-1 text-[0.6rem] font-extrabold text-[#152866]">Not yet printed</span>}
     </div>
 
     <FinanceLines request={request} />
@@ -179,10 +179,10 @@ function QueueCard({ request, onHandedOff, onReprint }: { request: ServiceReques
         <p className="mt-0.5 text-[0.62rem] text-slate-400">{handed ? 'Reprinting asks for a reason and is recorded in the audit logs.' : 'Downloading marks this as handed to Finance.'}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => void view()} disabled={busy !== null} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-extrabold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:opacity-50"><Icon name="view" />{busy === 'view' ? 'Opening…' : 'View PDF'}</button>
+        <button type="button" onClick={() => void view()} disabled={busy !== null} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-extrabold text-slate-700 transition hover:border-[#c3c8f0] hover:bg-[#eef0fd] hover:text-[#182f74] disabled:opacity-50"><Icon name="view" />{busy === 'view' ? 'Opening…' : 'View PDF'}</button>
         {handed
           ? <button type="button" onClick={() => onReprint(request)} disabled={busy !== null} className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-800 transition hover:bg-amber-100 disabled:opacity-50"><Icon name="printer" />Reprint</button>
-          : <button type="button" onClick={() => setConfirming(true)} disabled={busy !== null} className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 disabled:opacity-50"><Icon name="download" />{busy === 'download' ? 'Preparing…' : 'Download'}</button>}
+          : <button type="button" onClick={() => setConfirming(true)} disabled={busy !== null} className="inline-flex items-center gap-1.5 rounded-xl bg-[#1e3a8a] px-3.5 py-2 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] disabled:opacity-50"><Icon name="download" />{busy === 'download' ? 'Preparing…' : 'Download'}</button>}
       </div>
     </div>
     {error && <p role="alert" className="mt-3 text-xs font-semibold text-rose-700">{error}</p>}
@@ -245,7 +245,7 @@ function ReprintDialog({ request, onClose, onConfirm }: { request: ServiceReques
 
             <div>
               <label htmlFor="reprint-reason" className="text-[0.62rem] font-extrabold uppercase tracking-wide text-slate-500">Reason for reprinting</label>
-              <select id="reprint-reason" value={reason} onChange={(event) => { setReason(event.target.value); setError('') }} autoFocus className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+              <select id="reprint-reason" value={reason} onChange={(event) => { setReason(event.target.value); setError('') }} autoFocus className="mt-1.5 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]">
                 <option value="" disabled>Choose a reason</option>
                 {REPRINT_REASONS.map((option) => <option key={option} value={option}>{option}</option>)}
               </select>
@@ -253,7 +253,7 @@ function ReprintDialog({ request, onClose, onConfirm }: { request: ServiceReques
 
             {isOther && <div>
               <label htmlFor="reprint-purpose" className="text-[0.62rem] font-extrabold uppercase tracking-wide text-slate-500">Specify the purpose</label>
-              <textarea id="reprint-purpose" value={details} maxLength={PURPOSE_MAX} onChange={(event) => { setDetails(event.target.value); setError('') }} rows={3} placeholder="Describe the real reason for this reprint" className="mt-1.5 w-full resize-none rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+              <textarea id="reprint-purpose" value={details} maxLength={PURPOSE_MAX} onChange={(event) => { setDetails(event.target.value); setError('') }} rows={3} placeholder="Describe the real reason for this reprint" className="mt-1.5 w-full resize-none rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]" />
               <div className="mt-1.5 flex items-center justify-between gap-3 text-[0.62rem]">
                 <span className={purposeTooShort ? 'font-semibold text-rose-600' : 'text-slate-500'}>{purposeTooShort ? `Write at least ${PURPOSE_MIN} characters.` : 'Be specific, so the audit trail makes sense later.'}</span>
                 <span className="font-bold text-slate-400">{details.length}/{PURPOSE_MAX}</span>
@@ -265,7 +265,7 @@ function ReprintDialog({ request, onClose, onConfirm }: { request: ServiceReques
 
           <footer className="flex flex-wrap items-center justify-end gap-2.5 border-t border-slate-200 bg-slate-50/70 px-5 py-4 sm:px-6">
             <button type="button" onClick={onClose} disabled={busy} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50">Cancel</button>
-            <button type="submit" disabled={!ready || busy} className="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 disabled:opacity-50">{busy ? 'Logging…' : 'Reprint and log'}</button>
+            <button type="submit" disabled={!ready || busy} className="rounded-xl bg-[#1e3a8a] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] disabled:opacity-50">{busy ? 'Logging…' : 'Reprint and log'}</button>
           </footer>
         </form>
       </section>
@@ -337,19 +337,19 @@ export default function GsoProcurement() {
 
   return <GsoPageFrame activePage="Procurement" searchPlaceholder="Search procurement">
     <div className="mx-auto max-w-7xl">
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[0.62rem] font-extrabold uppercase tracking-[0.16em] text-blue-100"><span className="h-1.5 w-1.5 rounded-full bg-blue-200" /> Finance purchasing</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Finance purchasing</span>
           <h1 className="mt-3 text-xl font-black tracking-tight sm:mt-4 sm:text-3xl">Procurement</h1>
-          <p className="mt-1.5 max-w-2xl text-xs font-medium leading-relaxed text-blue-100 sm:mt-2 sm:text-sm">Hand each signed PDF to Finance, then track what still needs to be bought.</p>
+          <p className="mt-1.5 max-w-2xl text-xs font-medium leading-relaxed text-[#e0e4fa] sm:mt-2 sm:text-sm">Hand each signed PDF to Finance, then track what still needs to be bought.</p>
         </div>
       </section>
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <label className="sr-only" htmlFor="procurement-search">Search requisitions and items</label>
-        <input id="procurement-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search requisition, requester, or item" className="h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
-        <button type="button" onClick={() => void loadData()} disabled={loading} className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 disabled:cursor-wait disabled:opacity-60"><Icon name="refresh" className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />{loading ? 'Refreshing…' : 'Refresh list'}</button>
+        <input id="procurement-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search requisition, requester, or item" className="h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]" />
+        <button type="button" onClick={() => void loadData()} disabled={loading} className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-[#a9b3e8] hover:text-[#182f74] disabled:cursor-wait disabled:opacity-60"><Icon name="refresh" className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />{loading ? 'Refreshing…' : 'Refresh list'}</button>
       </div>
 
       {notice && <p role="status" className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">{notice}</p>}
@@ -373,26 +373,26 @@ export default function GsoProcurement() {
           />
         </div>
 
-        {items.length > 0 && <div className="mt-5 rounded-xl border border-indigo-100 bg-indigo-50/50 p-4">
+        {items.length > 0 && <div className="mt-5 rounded-xl border border-[#e4e8fb] bg-[#eef0fd]/50 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-indigo-700">Combined items to buy</p>
-            <p className="text-[0.62rem] font-bold text-indigo-700">{unitsToBuy} unit{unitsToBuy === 1 ? '' : 's'} in total</p>
+            <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-[#152866]">Combined items to buy</p>
+            <p className="text-[0.62rem] font-bold text-[#152866]">{unitsToBuy} unit{unitsToBuy === 1 ? '' : 's'} in total</p>
           </div>
           <p className="mt-1 text-xs text-slate-500">Select an item to add it to Item Master Data. Its category and name are filled in for you.</p>
           {visibleItems.length === 0
             ? <p className="mt-3 text-xs font-semibold text-slate-500">{term ? 'No matching items.' : 'Items with a remaining shortage appear here after the GSO Head approves a requisition.'}</p>
             : <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {visibleItems.map((item) => <a key={`${item.category}-${item.itemName}-${item.specifications}`} href={addToInventoryHref(item)} aria-label={`Add ${item.itemName} to Item Master Data`} className="group rounded-xl border border-indigo-100 bg-white px-4 py-3 shadow-sm shadow-indigo-100/60 transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100">
+              {visibleItems.map((item) => <a key={`${item.category}-${item.itemName}-${item.specifications}`} href={addToInventoryHref(item)} aria-label={`Add ${item.itemName} to Item Master Data`} className="group rounded-xl border border-[#e4e8fb] bg-white px-4 py-3 shadow-sm shadow-[#e4e8fb]/60 transition hover:-translate-y-0.5 hover:border-[#a9b3e8] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="truncate text-xs font-black text-slate-900">{item.itemName}</p>
                     <p className="text-[0.62rem] text-slate-500">{categoryLabel(item.category)}</p>
                   </div>
-                  <p className="shrink-0 text-lg font-black text-indigo-900">{item.totalQuantity}</p>
+                  <p className="shrink-0 text-lg font-black text-[#152866]">{item.totalQuantity}</p>
                 </div>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-[0.62rem] font-bold text-indigo-700">across {item.requestCount} request{item.requestCount === 1 ? '' : 's'}</p>
-                  <span className="text-[0.62rem] font-extrabold text-blue-700 transition group-hover:text-blue-900">Add to Item Master Data →</span>
+                  <p className="text-[0.62rem] font-bold text-[#152866]">across {item.requestCount} request{item.requestCount === 1 ? '' : 's'}</p>
+                  <span className="text-[0.62rem] font-extrabold text-[#182f74] transition group-hover:text-[#152866]">Add to Item Master Data →</span>
                 </div>
               </a>)}
             </div>}

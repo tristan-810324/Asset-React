@@ -415,7 +415,7 @@ function generateInventorySpreadsheet(data: InventoryItem[], filters: string[], 
     const statusStyle = item.statusTone.includes('emerald')
       ? 'background:#ecfdf5;color:#047857;'
       : item.statusTone.includes('blue')
-        ? 'background:#eff6ff;color:#1d4ed8;'
+        ? 'background:#eff6ff;color:#182f74;'
         : item.statusTone.includes('violet')
           ? 'background:#f5f3ff;color:#6d28d9;'
           : 'background:#fffbeb;color:#b45309;'
@@ -425,7 +425,7 @@ function generateInventorySpreadsheet(data: InventoryItem[], filters: string[], 
         <strong style="color:#0f172a;">${escapeHTML(item.name)}</strong><br>
         <span style="font-size:10pt;color:#475569;">${escapeHTML(item.code)}</span><br>
         <span style="font-size:9pt;color:#64748b;">${escapeHTML(item.category)}</span><br>
-        <span style="font-size:9pt;color:#1d4ed8;font-weight:bold;">${escapeHTML(inventoryTypeLabel(item.trackingMode, item.issueBehavior))}</span>
+        <span style="font-size:9pt;color:#182f74;font-weight:bold;">${escapeHTML(inventoryTypeLabel(item.trackingMode, item.issueBehavior))}</span>
       </td>
       <td style="width:150px;padding:10px;border:1px solid #dbe3ef;vertical-align:top;">
         <strong>${escapeHTML(item.acquired)}</strong><br>
@@ -475,7 +475,7 @@ function generateInventorySpreadsheet(data: InventoryItem[], filters: string[], 
         <table class="summary" style="width:1200px;margin-bottom:16px;border-collapse:collapse;">
           <tr>
             <td style="width:25%;background:#f8fafc;"><div style="font-size:9pt;color:#64748b;">TOTAL ITEMS</div><strong style="font-size:16pt;color:#09244a;">${data.length}</strong></td>
-            <td style="width:25%;background:#eff6ff;"><div style="font-size:9pt;color:#1d4ed8;">TOTAL STOCK</div><strong style="font-size:16pt;color:#1d4ed8;">${totalQuantity}</strong></td>
+            <td style="width:25%;background:#eff6ff;"><div style="font-size:9pt;color:#182f74;">TOTAL STOCK</div><strong style="font-size:16pt;color:#182f74;">${totalQuantity}</strong></td>
             <td style="width:25%;background:#ecfdf5;"><div style="font-size:9pt;color:#047857;">AVAILABLE QUANTITY</div><strong style="font-size:16pt;color:#047857;">${availableQuantity}</strong></td>
             <td style="width:25%;background:#fff1f2;"><div style="font-size:9pt;color:#be123c;">NEEDS ATTENTION</div><strong style="font-size:16pt;color:#be123c;">${needsAttentionCount}</strong></td>
           </tr>
@@ -537,7 +537,7 @@ function generateInventoryWord(data: InventoryItem[], filters: string[], onEmpty
     const statusColor = item.statusTone.includes('emerald')
       ? '#047857'
       : item.statusTone.includes('blue')
-        ? '#1d4ed8'
+        ? '#182f74'
         : item.statusTone.includes('rose')
           ? '#be123c'
           : '#475569'
@@ -547,7 +547,7 @@ function generateInventoryWord(data: InventoryItem[], filters: string[], onEmpty
         <strong style="color:#0f172a;">${escapeHTML(item.name)}</strong><br>
         <span style="font-size:9pt;color:#475569;">Code: ${escapeHTML(item.code)}</span><br>
         <span style="font-size:9pt;color:#64748b;">${escapeHTML(item.category)}</span><br>
-        <span style="font-size:9pt;color:#1d4ed8;font-weight:bold;">${escapeHTML(inventoryTypeLabel(item.trackingMode, item.issueBehavior))}</span>
+        <span style="font-size:9pt;color:#182f74;font-weight:bold;">${escapeHTML(inventoryTypeLabel(item.trackingMode, item.issueBehavior))}</span>
       </td>
       <td style="padding:9px;border:1px solid #dbe3ef;vertical-align:top;white-space:nowrap;">
         <strong>${escapeHTML(item.acquired)}</strong><br>
@@ -595,7 +595,7 @@ function generateInventoryWord(data: InventoryItem[], filters: string[], onEmpty
           <table style="margin-bottom:16px;border-collapse:separate;border-spacing:8px 0;">
             <tr>
               <td style="width:33.33%;padding:10px 12px;border:1px solid #dbe3ef;background:#f8fafc;"><div style="font-size:8pt;color:#64748b;text-transform:uppercase;">Records in this report</div><strong style="font-size:16pt;color:#09244a;">${data.length}</strong></td>
-              <td style="width:33.33%;padding:10px 12px;border:1px solid #dbe3ef;background:#eff6ff;"><div style="font-size:8pt;color:#1d4ed8;text-transform:uppercase;">Total stock quantity</div><strong style="font-size:16pt;color:#1d4ed8;">${totalQuantity}</strong></td>
+              <td style="width:33.33%;padding:10px 12px;border:1px solid #dbe3ef;background:#eff6ff;"><div style="font-size:8pt;color:#182f74;text-transform:uppercase;">Total stock quantity</div><strong style="font-size:16pt;color:#182f74;">${totalQuantity}</strong></td>
               <td style="width:33.33%;padding:10px 12px;border:1px solid #d1fae5;background:#ecfdf5;"><div style="font-size:8pt;color:#047857;text-transform:uppercase;">Available quantity</div><strong style="font-size:16pt;color:#047857;">${availableQuantity}</strong></td>
             </tr>
           </table>
@@ -714,7 +714,7 @@ function mapInventoryRecord(record: InventoryItemRecord): InventoryItem {
   const statusTone = record.status === 'Available'
     ? 'bg-emerald-50 text-emerald-700'
     : record.status === 'Issued'
-      ? 'bg-blue-50 text-blue-700'
+      ? 'bg-[#eef0fd] text-[#182f74]'
       : record.status === 'Reserved' || record.status === 'Pending Approval'
         ? 'bg-violet-50 text-violet-700'
         : record.status === 'Unserviceable'
@@ -792,7 +792,7 @@ function formatBorrowDate(value: string) {
 }
 
 const borrowerStateTones: Record<InventoryCurrentBorrower['state'], string> = {
-  Borrowed: 'bg-blue-50 text-blue-800',
+  Borrowed: 'bg-[#eef0fd] text-[#182f74]',
   Reserved: 'bg-violet-50 text-violet-800',
   'For repair': 'bg-amber-50 text-amber-800',
 }
@@ -819,7 +819,7 @@ function LegacyReturnableStockStatus({ item }: { item: InventoryItem }) {
   const onHold = item.repairQuantity ?? Math.max(total - available - borrowed - reserved, 0)
   const counts = [
     { label: 'Total', value: total, tone: 'border-slate-200 bg-slate-50 text-slate-900' },
-    { label: 'Borrowed', value: borrowed, tone: 'border-blue-200 bg-blue-50 text-blue-900' },
+    { label: 'Borrowed', value: borrowed, tone: 'border-[#c3c8f0] bg-[#eef0fd] text-[#152866]' },
     ...(reserved > 0 ? [{ label: 'Reserved', value: reserved, tone: 'border-violet-200 bg-violet-50 text-violet-900' }] : []),
     ...(onHold > 0 ? [{ label: 'On hold', value: onHold, tone: 'border-amber-200 bg-amber-50 text-amber-900' }] : []),
     { label: 'Available', value: available, tone: available > 0 ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-rose-200 bg-rose-50 text-rose-900' },
@@ -1801,7 +1801,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
     setShowMasterDataModal(true)
   }
   const editFieldLabelClass = 'mb-2 block text-sm font-extrabold text-slate-900'
-  const editControlClass = 'h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base font-medium text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100'
+  const editControlClass = 'h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base font-medium text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]'
 
   // Summary tiles count the whole saved list, so they stay the same while the table filters change.
   const summaryTiles = [
@@ -1834,15 +1834,15 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
   return (
     <ItemsPageFrame readOnly={readOnly}>
       {/* HEADER SECTION */}
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-200/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> 
               Inventory workspace
             </span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Item Master Data</h1>
-            <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-blue-100">
+            <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#e0e4fa]">
               Track fixed assets one by one, or manage consumable supplies as shared quantity stock with clear condition, value, and availability details.
             </p>
           </div>
@@ -1850,11 +1850,11 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
         </div>
 
         {/* INVENTORY ACTION: GSO Staff only */}
-        {!readOnly && <div className="relative mt-6 flex gap-2 border-t border-blue-400/20 pt-4">
+        {!readOnly && <div className="relative mt-6 flex gap-2 border-t border-[#8b98de]/20 pt-4">
           <button
             type="button"
             onClick={() => setShowAddItemModal(true)}
-            className="rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-blue-950 shadow-md transition hover:bg-blue-50"
+            className="rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[#152866] shadow-md transition hover:bg-[#eef0fd]"
           >
             + Add New Items
           </button>
@@ -1863,17 +1863,17 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
 
       <section aria-label="Inventory summary" className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4 lg:gap-4">
         {summaryTiles.map((tile) => (
-          <article key={tile.label} className="flex flex-col justify-between rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-blue-100/75 via-blue-50/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-blue-300 hover:shadow-lg hover:shadow-blue-950/15 sm:p-4">
+          <article key={tile.label} className="flex flex-col justify-between rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-[#e0e4fa]/75 via-[#eef0fd]/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-[#a9b3e8] hover:shadow-lg hover:shadow-[#152866]/15 sm:p-4">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-[0.65rem] font-bold text-slate-500 sm:text-xs">{tile.label}</p>
                 <p className="mt-1 text-xl font-black tracking-tight text-slate-900 sm:mt-2 sm:text-3xl">{tile.value.toLocaleString('en-PH')}</p>
               </div>
-              <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-blue-100 bg-white text-blue-700 shadow-sm shadow-blue-900/5 sm:h-10 sm:w-10">
+              <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[#e0e4fa] bg-white text-[#182f74] shadow-sm shadow-[#152866]/5 sm:h-10 sm:w-10">
                 <svg className="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{tile.icon}</svg>
               </span>
             </div>
-            <p className="mt-2 border-t border-blue-200/50 pt-2 text-[0.62rem] font-medium text-slate-500 sm:mt-4 sm:pt-3 sm:text-[0.68rem]">{tile.hint}</p>
+            <p className="mt-2 border-t border-[#c3c8f0]/50 pt-2 text-[0.62rem] font-medium text-slate-500 sm:mt-4 sm:pt-3 sm:text-[0.68rem]">{tile.hint}</p>
           </article>
         ))}
       </section>
@@ -1897,7 +1897,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                 AI
               </span>
               <div className="min-w-0">
-                <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Inventory management</p>
+                <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Inventory management</p>
                 <h2 id="add-item-modal-title" className="mt-0.5 text-base font-black text-slate-900 sm:text-lg">Add an inventory item</h2>
                 <p className="mt-1 text-xs font-semibold text-slate-500">Fields marked * are required. Time of acquisition is optional.</p>
               </div>
@@ -1905,7 +1905,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
             <button
               type="button"
               onClick={closeAddItemModal}
-              className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+              className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
             >
               Close
             </button>
@@ -1914,13 +1914,13 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-slate-50/70 px-4 py-5 sm:px-7 sm:py-6">
           <div className="mx-auto max-w-4xl space-y-4">
             {procurementGuide && (
-              <section role="status" aria-label="Started from Procurement" className="flex items-start gap-4 rounded-2xl border border-blue-200 bg-blue-50/80 p-4 sm:p-5">
-                <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-blue-700 shadow-sm">
+              <section role="status" aria-label="Started from Procurement" className="flex items-start gap-4 rounded-2xl border border-[#c3c8f0] bg-[#eef0fd]/80 p-4 sm:p-5">
+                <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-[#182f74] shadow-sm">
                   <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H7" /><circle cx="10" cy="20" r="1.2" /><circle cx="17" cy="20" r="1.2" /></svg>
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-extrabold text-blue-950">Started from Procurement</p>
-                  <p className="mt-1 text-sm leading-relaxed text-blue-900">
+                  <p className="text-sm font-extrabold text-[#152866]">Started from Procurement</p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#152866]">
                     Opened from the Procurement queue, so the category and item name are already filled in.{' '}
                     <span className="font-extrabold">{procurementGuide.quantity > 0 ? `${procurementGuide.quantity} × ` : ''}{procurementGuide.itemName}</span>
                     {' '}still needs to be bought
@@ -1938,7 +1938,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                     </p>
                   )}
                 </div>
-                <button type="button" onClick={() => setProcurementGuide(null)} aria-label="Dismiss this guide" className="shrink-0 rounded-lg px-2.5 py-1.5 text-sm font-extrabold text-blue-700 transition hover:bg-blue-100">×</button>
+                <button type="button" onClick={() => setProcurementGuide(null)} aria-label="Dismiss this guide" className="shrink-0 rounded-lg px-2.5 py-1.5 text-sm font-extrabold text-[#182f74] transition hover:bg-[#e0e4fa]">×</button>
               </section>
             )}
             <section className="rounded-2xl border-2 border-slate-300/80 bg-white p-4 sm:p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
@@ -1981,7 +1981,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
               </select>
               <span className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                 <span>If the name is missing, add it to this category.</span>
-                <button type="button" onClick={handleOpenItemNameManager} className="font-bold text-blue-800 underline decoration-blue-300 underline-offset-2 hover:text-blue-900">Manage names</button>
+                <button type="button" onClick={handleOpenItemNameManager} className="font-bold text-[#182f74] underline decoration-[#a9b3e8] underline-offset-2 hover:text-[#152866]">Manage names</button>
               </span>
             </label>
 
@@ -2057,7 +2057,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                   Choose an existing SKU to add this delivery to its stock and receipt history. Condition and unit must match.
                 </span>
                 {formCostIsPrefilled && (
-                  <span className="mt-1 block text-xs font-semibold leading-relaxed text-blue-800">
+                  <span className="mt-1 block text-xs font-semibold leading-relaxed text-[#182f74]">
                     Cost per {formUnitLabel} was filled in from the last delivery ({formatMoney(prefilledRestockCost)}). Change it above if this delivery has a different price.
                   </span>
                 )}
@@ -2079,7 +2079,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                   { value: 'individual' as const, title: 'Individual Asset', description: 'Each item gets its own barcode.' },
                   { value: 'consumable' as const, title: 'Consumable', description: 'Used up, not returned.' },
                 ]).map((option) => (
-                  <label key={option.value} className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-4 transition ${selectedInventoryType === option.value ? 'border-blue-400 bg-blue-50/70 ring-2 ring-blue-100' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
+                  <label key={option.value} className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-4 transition ${selectedInventoryType === option.value ? 'border-[#8b98de] bg-[#eef0fd]/70 ring-2 ring-[#e0e4fa]' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
                     <input
                       type="radio"
                       name="trackingMode"
@@ -2087,7 +2087,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                       checked={selectedInventoryType === option.value}
                       onChange={handleInputChange}
                       required={option.value === 'individual'}
-                      className="mt-0.5 h-4 w-4 accent-blue-600"
+                      className="mt-0.5 h-4 w-4 accent-[#1e3a8a]"
                     />
                     <span>
                       <span className="block text-sm font-extrabold text-slate-900">{option.title}</span>
@@ -2225,7 +2225,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-right">
                     <p className="text-xs font-extrabold uppercase tracking-wide text-slate-600">{formRestockTarget ? 'Delivery total' : 'Acquisition total'}</p>
-                    <p className="mt-1 text-base font-black text-blue-800">{formatMoney(formReceiptTotal)}</p>
+                    <p className="mt-1 text-base font-black text-[#182f74]">{formatMoney(formReceiptTotal)}</p>
                   </div>
                 </div>
                 <p className="mt-2 text-sm font-medium leading-relaxed text-slate-700">
@@ -2258,7 +2258,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
               type="button"
               onClick={handleSaveItem}
               disabled={isSavingItem}
-              className="rounded-xl bg-blue-600 px-6 py-3.5 text-base font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-xl bg-[#1e3a8a] px-6 py-3.5 text-base font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSavingItem ? 'Saving...' : 'Save item'}
             </button>
@@ -2272,7 +2272,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
           <section role="dialog" aria-modal="true" aria-labelledby="master-data-manager-title" className="flex max-h-[94vh] min-h-0 w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-white shadow-2xl shadow-slate-950/30">
             <header className="flex items-center justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-7">
               <div>
-                <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Master data setup</p>
+                <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Master data setup</p>
                 <h2 id="master-data-manager-title" className="mt-1 text-base font-black text-slate-900 sm:text-lg">Manage Categories &amp; Item Names</h2>
                 <p className="mt-1 text-xs text-slate-500">Organize categories and the item names available in each one.</p>
               </div>
@@ -2296,7 +2296,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                 role="tab"
                 aria-selected={masterDataManagerTab === 'item_names'}
                 onClick={() => { setMasterDataManagerTab('item_names'); setItemNameManagerError('') }}
-                className={`rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${masterDataManagerTab === 'item_names' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white hover:text-blue-700'}`}
+                className={`rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${masterDataManagerTab === 'item_names' ? 'bg-[#1e3a8a] text-white shadow-sm' : 'text-slate-600 hover:bg-white hover:text-[#182f74]'}`}
               >
                 Item Names
               </button>
@@ -2305,7 +2305,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                 role="tab"
                 aria-selected={masterDataManagerTab === 'categories'}
                 onClick={() => { setMasterDataManagerTab('categories'); setCategoryManagerError('') }}
-                className={`rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${masterDataManagerTab === 'categories' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white hover:text-blue-700'}`}
+                className={`rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${masterDataManagerTab === 'categories' ? 'bg-[#1e3a8a] text-white shadow-sm' : 'text-slate-600 hover:bg-white hover:text-[#182f74]'}`}
               >
                 Categories
               </button>
@@ -2347,7 +2347,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                     <button
                       type="submit"
                       disabled={isSavingItemName || !itemNameCategoryId}
-                      className="h-12 rounded-xl bg-blue-600 px-5 text-sm font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="h-12 rounded-xl bg-[#1e3a8a] px-5 text-sm font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#c3c8f0] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {isSavingItemName ? 'Saving...' : 'Add Item Name'}
                     </button>
@@ -2387,7 +2387,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                         No item names match “{itemNameSearch}”. Try a different search.
                       </p>
                     ) : managedItemNames.map((itemName) => (
-                      <div key={itemName.id} className="flex min-h-18 flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-900/5 transition hover:border-blue-200">
+                      <div key={itemName.id} className="flex min-h-18 flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm shadow-slate-900/5 transition hover:border-[#c3c8f0]">
                         <span className="min-w-0 text-base font-bold text-slate-800">{itemName.name}</span>
                         <div className="flex shrink-0 gap-2">
                           <button
@@ -2402,7 +2402,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                               }
                               setShowMasterDataModal(false)
                             }}
-                            className="rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-xs font-bold text-blue-800 transition hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+                            className="rounded-xl border border-[#c3c8f0] bg-white px-3.5 py-2.5 text-xs font-bold text-[#182f74] transition hover:bg-[#eef0fd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
                           >
                             Use name
                           </button>
@@ -2442,7 +2442,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                     <button
                       type="submit"
                       disabled={isSavingCategory}
-                      className="h-12 rounded-xl bg-blue-600 px-5 text-sm font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="h-12 rounded-xl bg-[#1e3a8a] px-5 text-sm font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#c3c8f0] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {isSavingCategory ? 'Saving...' : 'Add Category'}
                     </button>
@@ -2455,7 +2455,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                     <h3 className="border-b border-slate-100 pb-4 text-sm font-extrabold text-slate-900">Existing categories · {categories.length}</h3>
                     <div className="mt-4 max-h-[54vh] space-y-2 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50/80 p-3 pr-3.5">
                       {categories.map((category) => (
-                        <div key={category.id || category.name} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-900/5 transition hover:border-blue-200">
+                        <div key={category.id || category.name} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-900/5 transition hover:border-[#c3c8f0]">
                           {editingCategoryId === category.id && Boolean(category.id) ? (
                             <form onSubmit={(e) => handleRenameCategory(e, category)} className="space-y-3">
                               <label className="block">
@@ -2477,7 +2477,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                                   value={editingCategoryReason}
                                   onChange={(e) => setEditingCategoryReason(e.target.value)}
                                   placeholder="Why does this category name need to change?"
-                                  className="min-h-28 w-full rounded-xl border-2 border-slate-300 bg-white p-4 text-base text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                                  className="min-h-28 w-full rounded-xl border-2 border-slate-300 bg-white p-4 text-base text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]"
                                 />
                               </label>
                               <div className="flex justify-end gap-2">
@@ -2491,7 +2491,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                                 <button
                                   type="submit"
                                   disabled={isSavingCategory}
-                                  className="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60"
+                                  className="rounded-xl bg-[#1e3a8a] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#c3c8f0] disabled:cursor-not-allowed disabled:opacity-60"
                                 >
                                   {isSavingCategory ? 'Saving...' : 'Save name'}
                                 </button>
@@ -2510,7 +2510,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                                     setEditingCategoryReason('')
                                     setCategoryManagerError('')
                                   }}
-                                  className="rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-xs font-bold text-blue-800 transition hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-40"
+                                  className="rounded-xl border border-[#c3c8f0] bg-white px-3.5 py-2.5 text-xs font-bold text-[#182f74] transition hover:bg-[#eef0fd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:cursor-not-allowed disabled:opacity-40"
                                 >
                                   Rename
                                 </button>
@@ -2567,7 +2567,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                 maxLength={1000}
                 value={categoryDeleteReason}
                 onChange={(e) => setCategoryDeleteReason(e.target.value)}
-                className="min-h-20 w-full rounded-lg border border-slate-200 p-3 text-xs outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+                className="min-h-20 w-full rounded-lg border border-slate-200 p-3 text-xs outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]"
               />
             </label>
             {categoryManagerError && (
@@ -2606,7 +2606,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
             <p className="mt-1 text-xs font-medium text-slate-500">
               Click on any row to open full item details and condition history log.
             </p>
-            <span className="mt-2 inline-flex rounded-lg bg-blue-50 px-3 py-2 text-[0.65rem] font-extrabold text-blue-700">
+            <span className="mt-2 inline-flex rounded-lg bg-[#eef0fd] px-3 py-2 text-[0.65rem] font-extrabold text-[#182f74]">
               {fullInventoryItems.length} item(s) found
             </span>
             {inventoryLoadError && (
@@ -2623,7 +2623,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                     value={selectedInventoryDate}
                     onChange={(event) => setSelectedInventoryDate(event.target.value)}
                     aria-label="Filter inventory by acquisition date"
-                    className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+                    className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]"
                   />
                 </label>
                 {selectedInventoryDate && (
@@ -2650,7 +2650,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                 <button
                   type="button"
                   onClick={() => generateInventoryWord(fullInventoryItems, inventoryExportFilters, (message) => showActionAlert(message, 'Nothing to export'))}
-                  className="inline-flex min-h-9 min-w-40 items-center justify-center gap-1.5 rounded-lg bg-[#2d5aa3] px-4 py-2 text-[0.65rem] font-extrabold uppercase tracking-wide text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#264e8e] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
+                  className="inline-flex min-h-9 min-w-40 items-center justify-center gap-1.5 rounded-lg bg-[#2d5aa3] px-4 py-2 text-[0.65rem] font-extrabold uppercase tracking-wide text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#264e8e] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a9b3e8] focus-visible:ring-offset-2"
                 >
                   <svg aria-hidden="true" className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -2677,7 +2677,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder="Item name, code, or assigned recipient"
-                  className="h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 text-xs font-semibold text-slate-800 shadow-sm outline-none transition placeholder:font-medium placeholder:text-slate-500 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                  className="h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 text-xs font-semibold text-slate-800 shadow-sm outline-none transition placeholder:font-medium placeholder:text-slate-500 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]"
                 />
               </div>
             </label>
@@ -2690,7 +2690,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                   setSelectedCategoryFilter(event.target.value)
                   setSelectedItemNameFilter('all')
                 }}
-                className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]"
               >
                 <option value="all">All categories</option>
                 {categories.map((category) => (
@@ -2705,7 +2705,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                 value={selectedItemNameFilter}
                 disabled={selectedCategoryFilter === 'all'}
                 onChange={(event) => setSelectedItemNameFilter(event.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-500"
+                className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa] disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-500"
               >
                 <option value="all">{selectedCategoryFilter === 'all' ? 'Choose a category first' : 'All item names'}</option>
                 {itemNameFilterOptions.map((name) => (
@@ -2719,7 +2719,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
               <select
                 value={selectedConditionStatusFilter}
                 onChange={(event) => setSelectedConditionStatusFilter(event.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]"
               >
                 <option value="all">All conditions &amp; statuses</option>
                 <optgroup label="Condition and Status">
@@ -2735,7 +2735,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
               <select
                 value={selectedTrackingModeFilter}
                 onChange={(event) => setSelectedTrackingModeFilter(event.target.value as 'all' | 'individual' | 'group' | 'consumable')}
-                className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 shadow-sm outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]"
               >
                 <option value="all">All inventory</option>
                 <option value="individual">Individual Asset</option>
@@ -2763,7 +2763,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                 <tr
                   key={`${item.code}-${index}`}
                   onClick={() => setSelectedItem(item)}
-                  className="cursor-pointer border-t border-slate-100 transition hover:bg-blue-50/50"
+                  className="cursor-pointer border-t border-slate-100 transition hover:bg-[#eef0fd]/50"
                 >
                   <td className="px-5 py-5 sm:px-6">
                     <div className="flex min-w-52 items-center gap-3">
@@ -2781,7 +2781,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                           <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[0.6rem] font-bold text-slate-600">
                             {item.category}
                           </span>
-                          <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[0.6rem] font-bold ${item.trackingMode === 'individual' ? 'bg-blue-50 text-blue-700' : 'bg-amber-50 text-amber-700'}`}>
+                          <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[0.6rem] font-bold ${item.trackingMode === 'individual' ? 'bg-[#eef0fd] text-[#182f74]' : 'bg-amber-50 text-amber-700'}`}>
                             {inventoryTypeLabel(item.trackingMode, item.issueBehavior)}
                           </span>
                         </span>
@@ -2841,7 +2841,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                   {selectedItem.initials}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Inventory management</p>
+                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Inventory management</p>
                   <h2 id="item-details-title" className="mt-0.5 truncate text-base font-black text-slate-900 sm:text-lg">{selectedItem.name}</h2>
                   <p className="mt-1 truncate text-xs font-semibold text-slate-500">{selectedItem.code} <span className="px-1 text-slate-300">/</span> {selectedItem.category}</p>
                   <p className="mt-1 truncate text-xs text-slate-600">{selectedItem.description}</p>
@@ -2850,7 +2850,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
               <button
                 type="button"
                 onClick={() => setSelectedItem(null)}
-                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
               >
                 Close
               </button>
@@ -2887,8 +2887,8 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                               <dd className="text-right text-sm font-bold text-slate-900">{/\d/.test(selectedItem.dateIssued) ? selectedItem.assignedTo : 'Not issued'}</dd>
                             </div>
                             <div className="border-t border-slate-200 pt-2">
-                              <dt className="text-sm font-semibold text-blue-800">Date issued</dt>
-                              <dd className="mt-0.5 text-sm font-bold text-blue-800">
+                              <dt className="text-sm font-semibold text-[#182f74]">Date issued</dt>
+                              <dd className="mt-0.5 text-sm font-bold text-[#182f74]">
                                 {/\d/.test(selectedItem.dateIssued)
                                   ? <>{selectedItem.dateIssued} ({selectedItem.timeIssued})</>
                                   : selectedItem.status === 'Pending Approval' ? 'Pending employee approval' : 'Not issued'}
@@ -2947,7 +2947,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                           <p className="mt-1 text-[0.68rem] text-slate-600">{tag.location || 'Location not recorded'}{tag.serialNumber ? ` · Serial ${tag.serialNumber}` : ''}</p>
                           {state.detail && <p className="mt-0.5 text-[0.68rem] font-semibold text-slate-700">{state.detail}</p>}
                           {tag.repairedByName && <p className="mt-0.5 text-[0.68rem] font-semibold text-emerald-800">Repaired by {tag.repairedByName}{latestRepairCondition(selectedItem.changeHistory ?? [], tag.tagCode) ? ` · condition after repair: ${latestRepairCondition(selectedItem.changeHistory ?? [], tag.tagCode)}` : ''}</p>}
-                          {tag.lastInspectedBy && <p className="mt-0.5 text-[0.68rem] font-semibold text-blue-800">Last checked by {tag.lastInspectedBy}{tag.lastInspectedAt ? ` · ${formatCreatedAt(tag.lastInspectedAt)}` : ''}</p>}
+                          {tag.lastInspectedBy && <p className="mt-0.5 text-[0.68rem] font-semibold text-[#182f74]">Last checked by {tag.lastInspectedBy}{tag.lastInspectedAt ? ` · ${formatCreatedAt(tag.lastInspectedAt)}` : ''}</p>}
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className={`rounded-full px-2.5 py-1 text-[0.6rem] font-extrabold ${state.tone}`}>{state.label}</span>
@@ -2968,7 +2968,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                         setItemHistoryTab('condition')
                         setShowItemHistoryModal(true)
                       }}
-                      className="shrink-0 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+                      className="shrink-0 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
                     >
                       View History
                     </button>
@@ -2984,7 +2984,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                   <button
                     type="button"
                     onClick={beginEditSelectedItem}
-                    className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-extrabold text-blue-800 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+                    className="rounded-xl border border-[#c3c8f0] bg-[#eef0fd] px-4 py-2.5 text-xs font-extrabold text-[#182f74] transition hover:bg-[#e0e4fa] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
                   >
                     Edit Information
                   </button>
@@ -2992,7 +2992,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                 <button
                   type="button"
                   onClick={() => setSelectedItem(null)}
-                  className="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"
+                  className="rounded-xl bg-[#1e3a8a] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#c3c8f0]"
                 >
                   Done
                 </button>
@@ -3011,7 +3011,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
           >
             <header className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-5 py-4 sm:px-8 sm:py-5">
               <div className="min-w-0">
-                <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Inventory management</p>
+                <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Inventory management</p>
                 <h2 id="item-history-dialog-title" className="mt-1 text-xl font-black text-slate-950 sm:text-2xl">
                   Item History
                 </h2>
@@ -3022,7 +3022,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
               <button
                 type="button"
                 onClick={() => setShowItemHistoryModal(false)}
-                className="shrink-0 rounded-xl border-2 border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+                className="shrink-0 rounded-xl border-2 border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
               >
                 Close
               </button>
@@ -3033,7 +3033,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                 type="button"
                 aria-pressed={itemHistoryTab === 'condition'}
                 onClick={() => setItemHistoryTab('condition')}
-                className={`rounded-xl px-4 py-3 text-base font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 ${itemHistoryTab === 'condition' ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/20' : 'border-2 border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}
+                className={`rounded-xl px-4 py-3 text-base font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] ${itemHistoryTab === 'condition' ? 'bg-[#1e3a8a] text-white shadow-sm shadow-[#1e3a8a]/20' : 'border-2 border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}
               >
                 Item Condition History
               </button>
@@ -3081,7 +3081,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
               <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                 <div className={'grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 text-sm font-black shadow-sm ' + selectedItemAvatarClass}>{selectedItem.initials}</div>
                 <div className="min-w-0">
-                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Inventory management</p>
+                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Inventory management</p>
                   <h2 id="edit-inventory-item-title" className="mt-0.5 text-base font-black text-slate-900 sm:text-lg">Edit   qItem</h2>
                   <p className="mt-1 truncate text-xs font-semibold text-slate-500">{selectedItem.code} <span className="px-1 text-slate-300">/</span> {selectedItem.name}</p>
                 </div>
@@ -3090,7 +3090,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                 type="button"
                 disabled={isUpdatingItem}
                 onClick={() => { setShowItemEditModal(false); setItemEditError('') }}
-                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-50"
+                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Close
               </button>
@@ -3129,7 +3129,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                         value={editFormData.itemName}
                         onChange={handleEditInputChange}
                         disabled={editCategoryItemNames.length === 0 && !editItemNameIsCurrentLegacyValue}
-                        className={`${editControlClass} border-blue-300 bg-blue-50/30 hover:border-blue-400 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-500`}
+                        className={`${editControlClass} border-[#a9b3e8] bg-[#eef0fd]/30 hover:border-[#8b98de] disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-500`}
                       >
                         <option value="" disabled>
                           {editCategoryItemNames.length > 0 ? 'Choose an item name' : 'No saved names for this category'}
@@ -3141,7 +3141,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                       </select>
                       <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1.5">
                         <span className="text-xs text-slate-600">Names shown here belong to the selected category.</span>
-                        <button type="button" onClick={handleOpenEditItemNameManager} className="text-xs font-bold text-blue-800 underline decoration-blue-300 underline-offset-2 hover:text-blue-900">Manage names</button>
+                        <button type="button" onClick={handleOpenEditItemNameManager} className="text-xs font-bold text-[#182f74] underline decoration-[#a9b3e8] underline-offset-2 hover:text-[#152866]">Manage names</button>
                       </div>
                     </label>
                     <label className="block sm:col-span-2">
@@ -3249,7 +3249,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
                       value={editFormData.reason}
                       onChange={handleEditInputChange}
                       placeholder="For example: The item name was corrected to match the category list."
-                      className="min-h-28 w-full rounded-xl border-2 border-amber-300 bg-white p-4 text-base text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-amber-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                      className="min-h-28 w-full rounded-xl border-2 border-amber-300 bg-white p-4 text-base text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-amber-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]"
                     />
                   </label>
                 </section>
@@ -3268,7 +3268,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
               <button
                 type="submit"
                 disabled={isUpdatingItem}
-                className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-xl bg-[#1e3a8a] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#c3c8f0] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isUpdatingItem ? 'Saving...' : 'Save changes'}
               </button>
@@ -3371,7 +3371,7 @@ export default function ItemsMasterData({ readOnly = false }: { readOnly?: boole
             <p className="mt-2 text-xs leading-relaxed text-slate-600">This will be saved as PHP 0.00 per {formData.unitOfMeasure.trim() || 'piece'}. Save it only if the item really has no cost, such as a donation.</p>
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button type="button" onClick={() => setZeroCostPrompt(false)} className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-600 transition hover:border-slate-300">Enter a price</button>
-              <button type="button" onClick={() => { zeroCostAcknowledged.current = true; setZeroCostPrompt(false); void handleSaveItem() }} className="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700">Save at PHP 0.00</button>
+              <button type="button" onClick={() => { zeroCostAcknowledged.current = true; setZeroCostPrompt(false); void handleSaveItem() }} className="rounded-xl bg-[#1e3a8a] px-4 py-2.5 text-xs font-extrabold text-white shadow-md shadow-[#1e3a8a]/20 transition hover:bg-[#182f74]">Save at PHP 0.00</button>
             </div>
           </div>
         </div>

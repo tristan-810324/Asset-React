@@ -216,21 +216,20 @@ export default function RequesterNotifications() {
 
   return <RequesterLayout title="Notifications" subtitle="Request decisions, item distributions, and return reminders in one timeline.">
     <div className="mx-auto max-w-5xl">
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-200/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> Account activity
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#dbe2ff]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Account activity
             </span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Notifications</h1>
-            <p className="mt-2 text-sm font-medium leading-relaxed text-blue-100">Updates about your requests and items. Confirm an item only after you have received it.</p>
+            <p className="mt-2 text-sm font-medium leading-relaxed text-[#dbe2ff]">Updates about your requests and items. Confirm an item only after you have received it.</p>
           </div>
           <button
             type="button"
             onClick={markAllRead}
             disabled={unreadCount === 0}
-            className="rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-blue-900 shadow-sm transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:bg-white/20 disabled:text-blue-200"
+            className="rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-[#152866] shadow-sm transition hover:bg-[#eef0fd] disabled:cursor-not-allowed disabled:bg-white/20 disabled:text-[#c3cdf7]"
           >
             Mark all as read
           </button>
@@ -255,7 +254,7 @@ export default function RequesterNotifications() {
                 type="button"
                 aria-pressed={filter === option.value}
                 onClick={() => setFilter(option.value)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-extrabold transition ${filter === option.value ? 'bg-[#155eef] text-white shadow-sm' : 'text-slate-500 hover:bg-white hover:text-blue-700'}`}
+                className={`rounded-lg px-3 py-1.5 text-xs font-extrabold transition ${filter === option.value ? 'bg-[#155eef] text-white shadow-sm' : 'text-slate-500 hover:bg-white hover:text-[#1e3a8a]'}`}
               >
                 {option.label}
               </button>
@@ -269,10 +268,10 @@ export default function RequesterNotifications() {
           ) : visibleEvents.length === 0 ? (
             <div className="grid min-h-48 place-items-center py-8 text-center">
               <div>
-                <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-blue-50 text-lg font-black text-blue-700">↻</span>
+                <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-[#eef0fd] text-lg font-black text-[#1e3a8a]">↻</span>
                 <h2 className="mt-3 text-sm font-extrabold text-slate-700">{filter === 'unread' ? 'You are all caught up' : 'No notifications yet'}</h2>
                 <p className="mt-1 text-xs text-slate-500">{filter === 'unread' ? 'New updates from GSO will appear here.' : 'GSO request and item notices will appear here.'}</p>
-                {filter === 'unread' && <button type="button" onClick={() => setFilter('all')} className="mt-3 text-xs font-extrabold text-blue-700 hover:text-blue-900">Show all</button>}
+                {filter === 'unread' && <button type="button" onClick={() => setFilter('all')} className="mt-3 text-xs font-extrabold text-[#1e3a8a] hover:text-[#152866]">Show all</button>}
               </div>
             </div>
           ) : (
@@ -281,21 +280,21 @@ export default function RequesterNotifications() {
                 const noticeId = event.noticeId
                 const unread = Boolean(event.unread)
                 return (
-                  <li key={event.key} className={`rounded-xl border-2 p-4 shadow-sm transition ${unread ? 'border-blue-200 bg-blue-50/40' : 'border-slate-300/80 bg-white'}`}>
+                  <li key={event.key} className={`rounded-xl border-2 p-4 shadow-sm transition ${unread ? 'border-[#c3c8f0] bg-[#eef0fd]/40' : 'border-slate-300/80 bg-white'}`}>
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <p className="text-sm font-black text-slate-900">{event.title}</p>
                       <time className="text-[0.62rem] font-semibold text-slate-400">{new Date(event.at).toLocaleString('en-PH')}</time>
                     </div>
                     <p title={event.details} className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">{event.details}</p>
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                      <p className="text-[0.62rem] font-medium text-slate-400">{event.source}{unread && <span className="ml-2 font-extrabold text-blue-700">New</span>}</p>
+                      <p className="text-[0.62rem] font-medium text-slate-400">{event.source}{unread && <span className="ml-2 font-extrabold text-[#1e3a8a]">New</span>}</p>
                       {(event.href || (unread && noticeId !== undefined)) && (
                         <div className="flex items-center gap-2">
                           {unread && noticeId !== undefined && (
                             <button type="button" onClick={() => markRead(noticeId)} className="rounded-lg border-2 border-slate-300 bg-white px-3 py-1.5 text-[0.65rem] font-extrabold text-slate-700 hover:bg-slate-50">Mark as read</button>
                           )}
                           {event.href && (
-                            <a href={event.href} onClick={() => { if (unread && noticeId !== undefined) markRead(noticeId) }} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-[0.65rem] font-extrabold text-white shadow-sm transition hover:bg-blue-700">Open <span aria-hidden="true">→</span></a>
+                            <a href={event.href} onClick={() => { if (unread && noticeId !== undefined) markRead(noticeId) }} className="inline-flex items-center gap-1.5 rounded-lg bg-[#1e3a8a] px-3 py-1.5 text-[0.65rem] font-extrabold text-white shadow-sm transition hover:bg-[#182f74]">Open <span aria-hidden="true">→</span></a>
                           )}
                         </div>
                       )}

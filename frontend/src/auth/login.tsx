@@ -1,8 +1,8 @@
-import PasswordField from "./passwordfield"
 import { useState, type FormEvent } from 'react'
 import { dashboardPathForRoles, saveAuthToken, savePendingEmailVerification, signIn } from './authApi'
-
-export default function Login() {
+import PasswordInput from './PasswordInput'
+import { pageTransitionCss } from '../landing/pageTransition'
+export default function Login({ onSubmitting, onSignedIn }: { onSubmitting: (busy: boolean) => void; onSignedIn: (destination: string) => void }) {
   const [errorMessage, setErrorMessage] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const emailVerified = window.location.hash === '#verified'
@@ -11,15 +11,20 @@ export default function Login() {
     event.preventDefault()
     setErrorMessage('')
     setIsSubmitting(true)
+    onSubmitting(true)
 
     const formData = new FormData(event.currentTarget)
     const email = String(formData.get('email') || '').trim()
     const password = String(formData.get('password') || '')
 
+    // Keep the loader up for at least 1.5s, so a fast response does not make it flash away.
+    const minWait = new Promise<void>((resolve) => window.setTimeout(resolve, 1500))
+
     try {
       const result = await signIn(email, password)
       if ('requiresEmailVerification' in result) {
         savePendingEmailVerification(result)
+        await minWait
         window.location.replace('/verify-email')
         return
       }
@@ -31,15 +36,19 @@ export default function Login() {
       }
 
       saveAuthToken(result.token)
-      window.location.replace(destination)
+      await minWait
+      onSignedIn(destination)
     } catch (error) {
+      await minWait
       setErrorMessage(error instanceof Error ? error.message : 'Unable to sign in. Please try again.')
       setIsSubmitting(false)
+      onSubmitting(false)
     }
   }
 
   return (
     <main className="relative min-h-screen font-['Plus_Jakarta_Sans'] text-slate-900 selection:bg-blue-500 selection:text-white">
+      <style>{pageTransitionCss}</style>
       {/* Mobile/iPad Full Background Image with Soft Light Overlay */}
       <div 
         className="fixed inset-0 z-0 bg-cover bg-center lg:hidden"
@@ -55,34 +64,18 @@ export default function Login() {
           style={{ backgroundImage: "url('/dyci_img/homepage1.jpg')" }}
           aria-label="Dr. Yanga's Colleges campus"
         >
-          <div className="absolute inset-0 bg-slate-950/60" />
-          <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/30 to-slate-950/10" />
+          <div className="absolute inset-0 bg-[#1e3a8a]/35" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#182f74]/85 via-[#1e3a8a]/20 to-[#1e3a8a]/5" />
 
-          <a
-            href="/"
-            className="absolute left-7 top-7 z-10 inline-flex items-center gap-2 rounded-full bg-slate-950/60 px-4 py-2.5 text-xs font-extrabold text-white backdrop-blur-md transition hover:bg-slate-950/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
-          >
-            <span aria-hidden="true" className="text-lg leading-none">←</span>
-            Back to Home
-          </a>
+          <a href="/" aria-label="Back to Home" title="Back to Home" className="absolute left-7 top-7 z-10 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f9cc50] px-4 py-2.5 text-xs font-extrabold text-[#1e3a8a] shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-[#f0bb35] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg><span>Back to Home</span></a>
 
           <div className="relative z-10 mt-auto max-w-xl px-8 pb-12 xl:px-12 xl:pb-14">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-slate-900/50 px-3.5 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-blue-200 backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
-              DR. YANGA&apos;S COLLEGES, INC.
-            </div>
+            <p className="mb-4 inline-flex items-center gap-2 rounded-sm border-l-4 border-[#f9cc50] bg-white/10 px-3 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.15em] text-white backdrop-blur-sm sm:mb-6 sm:text-xs">DR. YANGA&apos;S COLLEGES, INC.</p>
 
             {/* Headline at Gradient Colors */}
-            <h1 className="text-4xl font-black leading-[1.08] tracking-tight text-white xl:text-[3.2rem]">
+            <h1 className="text-[2.1rem] font-black leading-[1.05] tracking-tight text-white sm:text-5xl xl:text-6xl">
               Good to see you
-              <span className="mt-1 block">
-                <span className="bg-linear-to-r from-amber-300 via-amber-400 to-amber-200 bg-clip-text text-transparent">
-                  back at{" "}
-                </span>
-                <span className="bg-linear-to-r from-sky-300 via-blue-200 to-indigo-200 bg-clip-text text-transparent">
-                  ASSET.
-                </span>
-              </span>
+              <span className="block text-[#f9cc50]">back at ASSET.</span>
             </h1>
 
             {/* Subtitle Text */}
@@ -94,13 +87,7 @@ export default function Login() {
 
         {/* Login Form Section */}
         <section className="relative flex min-h-screen items-center justify-center px-4 py-6 sm:px-6 lg:bg-white lg:px-16 xl:px-20">
-          <a
-            href="/"
-            className="absolute left-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/80 px-3.5 py-1.5 text-[0.7rem] font-extrabold text-slate-800 shadow-sm backdrop-blur-md transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 sm:left-8 sm:top-6 sm:px-4 sm:py-2 sm:text-xs lg:hidden"
-          >
-            <span aria-hidden="true" className="text-base leading-none">←</span>
-            Back to Home
-          </a>
+          <a href="/" aria-label="Back to Home" title="Back to Home" className="absolute left-4 top-4 z-20 sm:left-8 sm:top-6 inline-flex h-10 items-center gap-1.5 rounded-full border border-white/60 bg-white/80 px-3.5 text-[0.7rem] font-extrabold text-slate-800 shadow-sm backdrop-blur-md transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f9cc50] lg:hidden"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg><span>Back to Home</span></a>
 
           {/* Ultra-Responsive Frosted Glass Wrapper */}
           <div className="relative z-10 w-full max-w-85 rounded-3xl p-px bg-linear-to-b from-white/90 via-white/50 to-blue-400/30 shadow-2xl shadow-slate-950/15 sm:max-w-105 lg:max-w-100 lg:bg-none lg:p-0 lg:shadow-none">
@@ -109,8 +96,8 @@ export default function Login() {
 
               {/* Header Badge (Mobile/Tablet Only) */}
               <div className="mb-3 text-center lg:hidden">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/15 bg-blue-50/70 px-2.5 py-0.5 text-[0.6rem] font-black uppercase tracking-widest text-blue-700 shadow-xs">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-600 animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1e3a8a]/15 bg-[#eef0fd]/70 px-2.5 py-0.5 text-[0.6rem] font-black uppercase tracking-widest text-[#1e3a8a] shadow-xs">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#1e3a8a] animate-pulse" />
                   ASSET Campus System
                 </span>
               </div>
@@ -118,15 +105,15 @@ export default function Login() {
               {/* Logos */}
               <div className="mb-3.5 flex items-center justify-center gap-2.5 sm:mb-5 sm:gap-3.5">
                 <img
-                  src="/dyci_img/final_assetlogo.webp"
+                  src="/dyci_img/school-seal.png"
                   alt="ASSET logo"
-                  className="h-10 w-10 object-contain transition-transform hover:scale-105 sm:h-13 sm:w-13 lg:h-16 lg:w-16"
+                  className="h-11 w-11 object-contain transition-transform hover:scale-105 sm:h-14 sm:w-14 lg:h-18 lg:w-18"
                 />
                 <div className="h-6 w-px bg-slate-300/80 sm:h-8" />
                 <img
-                  src="/dyci_img/dyci-logo.webp"
-                  alt="Dr. Yanga's Colleges logo"
-                  className="h-9 w-9 object-contain transition-transform hover:scale-105 sm:h-11 sm:w-11 lg:h-14 lg:w-14"
+                  src="/dyci_img/asset-icon.png"
+                  alt="ASSET icon"
+                  className="h-11 w-auto max-w-none object-contain transition-transform hover:scale-105 sm:h-14 lg:h-18"
                 />
               </div>
 
@@ -158,9 +145,9 @@ export default function Login() {
                     name="email"
                     type="email"
                     autoComplete="email"
-                    placeholder="Enter your Email"
+                    placeholder="yourname@dyci.edu.ph"
                     required
-                    className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-900 shadow-sm shadow-slate-900/5 outline-none transition duration-200 placeholder:text-slate-500 hover:border-blue-300 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/15 sm:h-11 sm:px-4 sm:text-sm lg:h-12"
+                    className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-900 shadow-sm shadow-slate-900/5 outline-none transition duration-200 placeholder:text-slate-500 hover:border-[#c3c8f0] focus:border-[#1e3a8a]/60 focus:bg-white focus:ring-4 focus:ring-[#1e3a8a]/10 sm:h-11 sm:px-4 sm:text-sm lg:h-12"
                   />
                 </div>
 
@@ -171,21 +158,21 @@ export default function Login() {
                   >
                     Password
                   </label>
-                  <PasswordField
+                  <PasswordInput
                     id="password"
                     name="password"
-                    type="password"
+                   
                     autoComplete="current-password"
-                    placeholder="Enter your Password"
+                    placeholder="Enter your password"
                     required
-                    className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-900 shadow-sm shadow-slate-900/5 outline-none transition duration-200 placeholder:text-slate-500 hover:border-blue-300 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/15 sm:h-11 sm:px-4 sm:text-sm lg:h-12"
+                    className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-900 shadow-sm shadow-slate-900/5 outline-none transition duration-200 placeholder:text-slate-500 hover:border-[#c3c8f0] focus:border-[#1e3a8a]/60 focus:bg-white focus:ring-4 focus:ring-[#1e3a8a]/10 sm:h-11 sm:px-4 sm:text-sm lg:h-12"
                   />
                 </div>
 
                 <div className="flex justify-end pt-0.5">
                   <a
                     href="/forgot-password"
-                    className="text-[0.7rem] font-bold text-blue-600 transition hover:text-blue-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 sm:text-xs"
+                    className="text-[0.7rem] font-bold text-[#1e3a8a] transition hover:text-[#1e3a8a] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f9cc50] sm:text-xs"
                   >
                     Forgot password?
                   </a>
@@ -201,7 +188,7 @@ export default function Login() {
                   type="submit"
                   disabled={isSubmitting}
                   aria-busy={isSubmitting}
-                  className="mt-1 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-blue-600 text-[0.7rem] font-black uppercase tracking-[0.14em] text-white shadow-md shadow-blue-600/25 transition duration-200 hover:bg-blue-500 hover:shadow-blue-600/35 active:scale-[0.98] focus:outline-none focus-visible:ring-3 focus-visible:ring-blue-500/25 sm:h-11 sm:text-xs lg:h-12"
+                  className="mt-1 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#f9cc50] text-[0.7rem] font-black uppercase tracking-[0.14em] text-[#1e3a8a] shadow-md shadow-[#f9cc50]/30 transition duration-200 hover:bg-[#f0bb35] hover:shadow-[#f9cc50]/45 active:scale-[0.98] focus:outline-none focus-visible:ring-3 focus-visible:ring-[#1e3a8a]/25 sm:h-11 sm:text-xs lg:h-12"
                 >
                   {isSubmitting ? 'Signing in…' : 'Sign in'}
                   <span aria-hidden="true" className="text-sm leading-none sm:text-base">→</span>
@@ -210,7 +197,7 @@ export default function Login() {
 
               <p className="mt-4 text-center text-[0.7rem] font-medium text-slate-600 sm:text-xs">
                 New here?{' '}
-                <a href="/register" className="font-extrabold text-blue-600 transition hover:text-blue-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300">
+                <a href="/register" className="font-extrabold text-[#1e3a8a] transition hover:text-[#1e3a8a] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f9cc50]">
                   Create an account
                 </a>
               </p>

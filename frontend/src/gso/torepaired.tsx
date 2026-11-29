@@ -492,15 +492,15 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
 
   const page = (
     <>
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-white/8 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> 
               Asset Maintenance
             </span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Repair & Maintenance</h1>
-            <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-blue-100">
+            <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#e0e4fa]">
               Review equipment reported for inspection, maintenance, or repair.
             </p>
           </div>
@@ -510,7 +510,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
       <section className="mt-6 rounded-2xl border-2 border-slate-300/80 bg-white p-4 sm:p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
         <div className="grid gap-3 lg:grid-cols-[minmax(0,0.8fr)_minmax(300px,1.2fr)] lg:items-center">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eef0fd] text-[#182f74]">
               <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-4-4" />
@@ -534,14 +534,14 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search asset, code, or reporter..."
-              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-11 text-xs font-semibold text-slate-700 outline-none transition placeholder:font-medium placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-11 text-xs font-semibold text-slate-700 outline-none transition placeholder:font-medium placeholder:text-slate-400 hover:border-slate-300 focus:border-[#8b98de] focus:bg-white focus:ring-4 focus:ring-[#e0e4fa]"
             />
             {searchQuery && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
+                className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a9b3e8]"
               >
                 <svg aria-hidden="true" className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <path d="m18 6-12 12M6 6l12 12" />
@@ -572,7 +572,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
                 ['all', 'All'],
                 ['facility', 'Facility'],
                 ['tagged', 'Tagged'],
-              ] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={repairSource === value} onClick={() => setRepairSource(value)} className={`h-9 rounded-lg px-4 text-xs font-extrabold transition ${repairSource === value ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white hover:text-slate-900'}`}>{label}</button>)}
+              ] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={repairSource === value} onClick={() => setRepairSource(value)} className={`h-9 rounded-lg px-4 text-xs font-extrabold transition ${repairSource === value ? 'bg-[#1e3a8a] text-white shadow-sm' : 'text-slate-600 hover:bg-white hover:text-slate-900'}`}>{label}</button>)}
             </div>
           </div>
           <div className="flex flex-wrap items-end gap-2">
@@ -582,7 +582,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
                 type="date"
                 value={selectedReportDate}
                 onChange={(event) => setSelectedReportDate(event.target.value)}
-                className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+                className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]"
               />
             </label>
             {selectedReportDate && (
@@ -595,7 +595,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
                 Clear date
               </button>
             )}
-            <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-[0.65rem] font-extrabold text-blue-700">
+            <span className="rounded-lg bg-[#eef0fd] px-3 py-1.5 text-[0.65rem] font-extrabold text-[#182f74]">
               {repairSource !== 'tagged' && `${facilityRepairs.length} facility`}{repairSource === 'all' && ' · '}{repairSource !== 'facility' && `${taggedChecks.length} tagged`}
             </span>
           </div>
@@ -637,7 +637,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
                     </td>
                     <td className="px-5 py-4 sm:px-6">
                       {forGso ? <div>
-                        <button type="button" onClick={() => openFacilityCheck(row)} className="h-9 whitespace-nowrap rounded-lg bg-blue-600 px-3.5 text-xs font-extrabold text-white transition hover:bg-blue-700">Repair check</button>
+                        <button type="button" onClick={() => openFacilityCheck(row)} className="h-9 whitespace-nowrap rounded-lg bg-[#1e3a8a] px-3.5 text-xs font-extrabold text-white transition hover:bg-[#182f74]">Repair check</button>
                       </div> : <span className="text-[0.65rem] font-bold text-slate-500">With ITSS. Waits for their return.</span>}
                     </td>
                   </tr>
@@ -677,7 +677,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
                       <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-[0.62rem] font-extrabold text-slate-700">GSO</span>
                     </td>
                     <td className="px-5 py-4 sm:px-6">
-                      <button type="button" onClick={() => { setCompletionChoice('repaired'); setConfirmRepaired(false); setRepairedByName(''); setRepairedCondition('Good'); setRepairActionError(''); setRepairCompletionItem(item) }} className="h-9 whitespace-nowrap rounded-lg bg-blue-600 px-3.5 text-xs font-extrabold text-white transition hover:bg-blue-700">Repair check</button>
+                      <button type="button" onClick={() => { setCompletionChoice('repaired'); setConfirmRepaired(false); setRepairedByName(''); setRepairedCondition('Good'); setRepairActionError(''); setRepairCompletionItem(item) }} className="h-9 whitespace-nowrap rounded-lg bg-[#1e3a8a] px-3.5 text-xs font-extrabold text-white transition hover:bg-[#182f74]">Repair check</button>
                     </td>
                   </tr>
                 ))}
@@ -808,7 +808,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
               <button
                 type="button"
                 onClick={() => setSelectedRepairItem(null)}
-                className="rounded-xl bg-blue-600 px-5 py-2 text-xs font-extrabold text-white hover:bg-blue-700"
+                className="rounded-xl bg-[#1e3a8a] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#182f74]"
               >
                 Done
               </button>
@@ -842,14 +842,14 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
             >
               <header className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-5 py-4 sm:px-8 sm:py-5">
                 <div className="min-w-0">
-                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">GSO repair check</p>
+                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">GSO repair check</p>
                   <h2 id="facility-check-title" className="mt-0.5 text-base font-black text-slate-900 sm:text-lg">Repair check</h2>
                   <p className="mt-1 text-sm font-semibold text-slate-600">{row.itemName} · {row.itemCode}</p>
                   <p className="mt-1 text-xs font-medium text-slate-500">
                     Reported by {row.accountableName}{row.returnedAt ? ` · returned ${formatDateTime(row.returnedAt)}` : ''}
                   </p>
                 </div>
-                <button type="button" onClick={closeCheck} disabled={busy} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:opacity-50">Close</button>
+                <button type="button" onClick={closeCheck} disabled={busy} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:opacity-50">Close</button>
               </header>
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-slate-50/70 px-4 py-5 sm:px-7 sm:py-6 scrollbar-thin">
 
@@ -860,11 +860,11 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
               <fieldset className="mt-4 grid gap-3 sm:grid-cols-2" disabled={busy}>
                 <label className="block">
                   <span className="mb-1.5 block text-[0.6rem] font-extrabold uppercase tracking-wide text-emerald-700">Repaired · to stock</span>
-                  <input type="number" min={0} max={open} inputMode="numeric" value={entry.repaired} onChange={(event) => setRepairInputs((current) => ({ ...current, [row.assetId]: { ...entry, repaired: event.target.value } }))} aria-label={`Repaired units of ${row.itemName}`} className="h-14 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg font-bold text-slate-900 outline-none focus:border-blue-600" />
+                  <input type="number" min={0} max={open} inputMode="numeric" value={entry.repaired} onChange={(event) => setRepairInputs((current) => ({ ...current, [row.assetId]: { ...entry, repaired: event.target.value } }))} aria-label={`Repaired units of ${row.itemName}`} className="h-14 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg font-bold text-slate-900 outline-none focus:border-[#1e3a8a]" />
                 </label>
                 <label className="block">
                   <span className="mb-1.5 block text-[0.6rem] font-extrabold uppercase tracking-wide text-rose-700">Unserviceable · to history</span>
-                  <input type="number" min={0} max={open} inputMode="numeric" value={entry.unserviceable} onChange={(event) => setRepairInputs((current) => ({ ...current, [row.assetId]: { ...entry, unserviceable: event.target.value } }))} aria-label={`Unserviceable units of ${row.itemName}`} className="h-14 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg font-bold text-slate-900 outline-none focus:border-blue-600" />
+                  <input type="number" min={0} max={open} inputMode="numeric" value={entry.unserviceable} onChange={(event) => setRepairInputs((current) => ({ ...current, [row.assetId]: { ...entry, unserviceable: event.target.value } }))} aria-label={`Unserviceable units of ${row.itemName}`} className="h-14 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg font-bold text-slate-900 outline-none focus:border-[#1e3a8a]" />
                 </label>
               </fieldset>
 
@@ -874,7 +874,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
                   <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={`Reason for ${row.itemName}`}>
                     {UNSERVICEABLE_REASONS.map((reason) => <button key={reason} type="button" disabled={busy} onClick={() => setUnserviceableReasons((current) => ({ ...current, [row.assetId]: reason }))} className={`rounded-full border-2 px-4 py-2.5 text-sm font-extrabold transition ${unserviceableReasons[row.assetId] === reason ? 'border-rose-500 bg-white text-rose-800 ring-2 ring-rose-200' : 'border-slate-300 bg-white text-slate-700 hover:border-rose-300'}`}>{reason}</button>)}
                   </div>
-                  {unserviceableReasons[row.assetId] === 'Other' && <input value={unserviceableOther[row.assetId] || ''} onChange={(event) => setUnserviceableOther((current) => ({ ...current, [row.assetId]: event.target.value }))} maxLength={300} disabled={busy} placeholder="Write the reason" className="mt-2 h-14 w-full rounded-xl border-2 border-slate-300 px-4 text-base font-semibold text-slate-900 outline-none focus:border-blue-600" />}
+                  {unserviceableReasons[row.assetId] === 'Other' && <input value={unserviceableOther[row.assetId] || ''} onChange={(event) => setUnserviceableOther((current) => ({ ...current, [row.assetId]: event.target.value }))} maxLength={300} disabled={busy} placeholder="Write the reason" className="mt-2 h-14 w-full rounded-xl border-2 border-slate-300 px-4 text-base font-semibold text-slate-900 outline-none focus:border-[#1e3a8a]" />}
                 </div>
               )}
 
@@ -895,7 +895,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
                   {writeOffDecision[row.assetId] === 'waive' && (
                     <label className="mt-3 block">
                       <span className="mb-1.5 block text-[0.6rem] font-extrabold uppercase tracking-wide text-slate-500">Who checked the items at GSO, and why <span className="text-rose-600">*</span></span>
-                      <input value={waiverNotes[row.assetId] || ''} onChange={(event) => setWaiverNotes((current) => ({ ...current, [row.assetId]: event.target.value }))} maxLength={500} disabled={busy} placeholder="e.g. Checked by Juan Dela Cruz, GSO staff, unit is beyond repair" className="h-14 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base font-semibold text-slate-900 outline-none focus:border-blue-600" />
+                      <input value={waiverNotes[row.assetId] || ''} onChange={(event) => setWaiverNotes((current) => ({ ...current, [row.assetId]: event.target.value }))} maxLength={500} disabled={busy} placeholder="e.g. Checked by Juan Dela Cruz, GSO staff, unit is beyond repair" className="h-14 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base font-semibold text-slate-900 outline-none focus:border-[#1e3a8a]" />
                     </label>
                   )}
                 </div>
@@ -920,7 +920,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
                 ) : (
                   <>
                     <button type="button" onClick={closeCheck} disabled={busy} className="rounded-xl border-2 border-slate-300 bg-white px-6 py-3.5 text-base font-extrabold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50">Cancel</button>
-                    <button type="button" disabled={busy || Boolean(problem) || (entry.repaired.trim() === '' && entry.unserviceable.trim() === '') || (unserviceableCount > 0 && !unserviceableReasonText(row.assetId))} onClick={() => askSaveFacilityRepair(row, unserviceableCount)} className="rounded-xl bg-blue-600 px-6 py-3.5 text-base font-extrabold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">{busy ? 'Saving…' : 'Save check'}</button>
+                    <button type="button" disabled={busy || Boolean(problem) || (entry.repaired.trim() === '' && entry.unserviceable.trim() === '') || (unserviceableCount > 0 && !unserviceableReasonText(row.assetId))} onClick={() => askSaveFacilityRepair(row, unserviceableCount)} className="rounded-xl bg-[#1e3a8a] px-6 py-3.5 text-base font-extrabold text-white shadow-sm transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50">{busy ? 'Saving…' : 'Save check'}</button>
                   </>
                 )}
               </div>
@@ -942,13 +942,13 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
           >
             <header className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-5 py-4 sm:px-8 sm:py-5">
               <div className="min-w-0">
-                <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Tagged unit</p>
+                <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Tagged unit</p>
                 <h2 id="repair-completion-title" className="mt-0.5 text-base font-black text-slate-900 sm:text-lg">Repair check</h2>
                 <p className="mt-1 text-sm font-semibold text-slate-600">
                   {repairCompletionItem.asset} · {repairCompletionItem.tagCode || repairCompletionItem.code}
                 </p>
               </div>
-              <button type="button" onClick={() => { if (!isCompletingRepair) { setRepairCompletionItem(null); setRepairActionError('') } }} disabled={isCompletingRepair} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:opacity-50">Close</button>
+              <button type="button" onClick={() => { if (!isCompletingRepair) { setRepairCompletionItem(null); setRepairActionError('') } }} disabled={isCompletingRepair} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:opacity-50">Close</button>
             </header>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-slate-50/70 px-4 py-5 sm:px-7 sm:py-6 scrollbar-thin">
 
@@ -972,7 +972,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
                   {repairedConditions.map((condition) => (
                     <label key={condition} className="cursor-pointer">
                       <input type="radio" name="repaired-condition" value={condition} checked={repairedCondition === condition} onChange={() => setRepairedCondition(condition)} className="peer sr-only" />
-                      <span className="inline-flex rounded-xl border-2 border-slate-300 bg-white px-5 py-2.5 text-sm font-extrabold text-slate-700 transition hover:border-emerald-300 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-blue-100">{condition}</span>
+                      <span className="inline-flex rounded-xl border-2 border-slate-300 bg-white px-5 py-2.5 text-sm font-extrabold text-slate-700 transition hover:border-emerald-300 peer-checked:border-[#1e3a8a] peer-checked:bg-[#1e3a8a] peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-[#e0e4fa]">{condition}</span>
                     </label>
                   ))}
                 </div>
@@ -1004,7 +1004,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
                   <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Reason">
                     {TAGGED_WRITE_OFF_REASONS.map((reason) => <button key={reason} type="button" onClick={() => setTagWriteOffReason(reason)} disabled={isCompletingRepair} className={`rounded-full border-2 px-4 py-2.5 text-sm font-extrabold transition ${tagWriteOffReason === reason ? 'border-rose-500 bg-white text-rose-800 ring-2 ring-rose-200' : 'border-slate-300 bg-white text-slate-700 hover:border-rose-300'}`}>{reason}</button>)}
                   </div>
-                  {tagWriteOffReason === 'Other' && <input value={writeOffNote} onChange={(event) => setWriteOffNote(event.target.value)} maxLength={300} disabled={isCompletingRepair} placeholder="Write the reason" className="mt-2 h-14 w-full rounded-xl border-2 border-slate-300 px-4 text-base font-semibold text-slate-900 outline-none focus:border-blue-600" />}
+                  {tagWriteOffReason === 'Other' && <input value={writeOffNote} onChange={(event) => setWriteOffNote(event.target.value)} maxLength={300} disabled={isCompletingRepair} placeholder="Write the reason" className="mt-2 h-14 w-full rounded-xl border-2 border-slate-300 px-4 text-base font-semibold text-slate-900 outline-none focus:border-[#1e3a8a]" />}
                 </div>
                 {tagWriteOffReason && (
                   <div role="alert" className="rounded-xl border-2 border-rose-300 bg-rose-50/40 p-4">
@@ -1028,7 +1028,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
                     {tagWriteOffDecision === 'waive' && (
                       <label className="mt-3 block">
                         <span className="mb-1.5 block text-[0.6rem] font-extrabold uppercase tracking-wide text-slate-500">Who checked the items at GSO, and why <span className="text-rose-600">*</span></span>
-                        <input value={tagWaiverNote} onChange={(event) => setTagWaiverNote(event.target.value)} maxLength={300} disabled={isCompletingRepair} placeholder="e.g. Checked by Juan Dela Cruz, GSO staff, unit is beyond repair" className="h-14 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base font-semibold text-slate-900 outline-none focus:border-blue-600" />
+                        <input value={tagWaiverNote} onChange={(event) => setTagWaiverNote(event.target.value)} maxLength={300} disabled={isCompletingRepair} placeholder="e.g. Checked by Juan Dela Cruz, GSO staff, unit is beyond repair" className="h-14 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base font-semibold text-slate-900 outline-none focus:border-[#1e3a8a]" />
                       </label>
                     )}
                   </div>
@@ -1055,7 +1055,7 @@ export default function ToRepaired({ embedded = false, owner = 'GSO' }: { embedd
                 type="button"
                 disabled={isCompletingRepair || (completionChoice === 'repaired' && !repairedCondition) || (completionChoice === 'writeOff' && (!tagWriteOffReason || !tagWriteOffDecision || (tagWriteOffReason === 'Other' && !writeOffNote.trim()) || (tagWriteOffDecision === 'waive' && !tagWaiverNote.trim())))}
                 onClick={() => { if (completionChoice === 'repaired') { setConfirmRepaired(true); return } void handleGsoWriteOff() }}
-                className={`rounded-xl px-6 py-3.5 text-base font-extrabold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${completionChoice === 'writeOff' ? 'bg-rose-600 hover:bg-rose-700' : 'bg-blue-600 hover:bg-blue-700'}`}
+                className={`rounded-xl px-6 py-3.5 text-base font-extrabold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${completionChoice === 'writeOff' ? 'bg-rose-600 hover:bg-rose-700' : 'bg-[#1e3a8a] hover:bg-[#182f74]'}`}
               >
                 {isCompletingRepair ? 'Saving…' : completionChoice === 'writeOff' ? 'Yes, write off' : 'Save check'}
               </button>

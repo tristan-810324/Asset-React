@@ -37,7 +37,7 @@ const TAB_ORDER = Object.keys(TABS) as Tab[]
 
 const stepStyles: Record<StepStatus, { badge: string; label: string; suffix: string }> = {
   done: { badge: 'bg-emerald-600 text-white', label: 'text-emerald-700', suffix: ' · Done' },
-  current: { badge: 'bg-blue-600 text-white ring-4 ring-blue-100', label: 'text-blue-700', suffix: '' },
+  current: { badge: 'bg-[#1e3a8a] text-white ring-4 ring-[#e0e4fa]', label: 'text-[#182f74]', suffix: '' },
   upcoming: { badge: 'bg-slate-200 text-slate-700', label: 'text-slate-600', suffix: '' },
 }
 
@@ -73,9 +73,9 @@ function QueueStageSelector({ active, counts, onChange }: { active: Tab; counts:
   return <div className="grid grid-cols-2 gap-2 lg:grid-cols-2" role="group" aria-label="Filter requisition queue">
     {TAB_ORDER.map((key) => {
       const selected = key === active
-      return <button key={key} type="button" aria-pressed={selected} onClick={() => onChange(key)} className={`rounded-xl border-2 p-3 text-left shadow-md transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 ${selected ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-100' : 'border-slate-300/80 bg-white shadow-slate-300/35 ring-1 ring-slate-900/5 hover:border-blue-300 hover:bg-blue-50/40'}`}>
-        <span className={`block text-xs font-extrabold ${selected ? 'text-blue-800' : 'text-slate-900'}`}>{TABS[key].label}</span>
-        <span className={`mt-1 block text-[0.68rem] font-semibold ${selected ? 'text-blue-700' : 'text-slate-500'}`}>{counts[key]} {TABS[key].unit}{counts[key] === 1 ? '' : 's'}</span>
+      return <button key={key} type="button" aria-pressed={selected} onClick={() => onChange(key)} className={`rounded-xl border-2 p-3 text-left shadow-md transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] ${selected ? 'border-[#24409a] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : 'border-slate-300/80 bg-white shadow-slate-300/35 ring-1 ring-slate-900/5 hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}>
+        <span className={`block text-xs font-extrabold ${selected ? 'text-[#182f74]' : 'text-slate-900'}`}>{TABS[key].label}</span>
+        <span className={`mt-1 block text-[0.68rem] font-semibold ${selected ? 'text-[#182f74]' : 'text-slate-500'}`}>{counts[key]} {TABS[key].unit}{counts[key] === 1 ? '' : 's'}</span>
       </button>
     })}
   </div>
@@ -97,17 +97,17 @@ function tabsFor(request: ServiceRequest): Tab[] {
 function waitingOn(request: ServiceRequest) {
   if (request.status === 'Under Review') return { label: 'With GSO Head', tone: 'bg-amber-50 text-amber-800', detail: `The GSO Head is deciding ${countLines(request, ['WAITING_GSO_HEAD'])} item line(s). Items already in stock can be issued now.` }
   if (request.status === 'Needs Information') return { label: 'With requester', tone: 'bg-amber-50 text-amber-800', detail: 'Waiting for the requester to answer. Their reply brings the request back to "To check".' }
-  if (request.status === 'GSO Endorsed') return { label: 'Ready for handoff', tone: 'bg-indigo-50 text-indigo-700', detail: 'The signed PDF is ready in Procurement. Download or print it and give it to Finance before buying the shortage quantities.' }
-  if (request.status === 'Sent to Finance') return { label: 'To buy', tone: 'bg-indigo-50 text-indigo-700', detail: `GSO Staff handed the signed requisition to Finance${request.financeSentAt ? ` on ${formatDate(request.financeSentAt)}` : ''}. Stocked items remain reserved; do not issue anything until every requested line is complete.` }
-  if (FINANCE_STATUSES.includes(request.status)) return { label: 'Purchase approved', tone: 'bg-indigo-50 text-indigo-700', detail: 'The complete request is approved. Print the signed PDF and hand it to Finance before buying the shortage quantities.' }
+  if (request.status === 'GSO Endorsed') return { label: 'Ready for handoff', tone: 'bg-[#eef0fd] text-[#152866]', detail: 'The signed PDF is ready in Procurement. Download or print it and give it to Finance before buying the shortage quantities.' }
+  if (request.status === 'Sent to Finance') return { label: 'To buy', tone: 'bg-[#eef0fd] text-[#152866]', detail: `GSO Staff handed the signed requisition to Finance${request.financeSentAt ? ` on ${formatDate(request.financeSentAt)}` : ''}. Stocked items remain reserved; do not issue anything until every requested line is complete.` }
+  if (FINANCE_STATUSES.includes(request.status)) return { label: 'Purchase approved', tone: 'bg-[#eef0fd] text-[#152866]', detail: 'The complete request is approved. Print the signed PDF and hand it to Finance before buying the shortage quantities.' }
   if (request.status === 'Completed') return { label: 'Completed', tone: 'bg-slate-100 text-slate-600', detail: 'Every approved item was issued.' }
   if (request.status === 'Rejected') return { label: 'Declined', tone: 'bg-rose-50 text-rose-700', detail: 'GSO declined the entire request. Nothing is issued.' }
   return { label: request.status, tone: 'bg-slate-100 text-slate-600', detail: 'Waiting for the next update.' }
 }
 
 function chipFor(request: ServiceRequest, tab: Tab) {
-  if (tab === 'review') return { label: `${countLines(request, ['WAITING_STAFF_REVIEW'])} to check`, tone: 'bg-blue-50 text-blue-700' }
-  if (deliveryOpen(request) && linesOf(request).some(canRecordDelivery)) return { label: 'Awaiting delivery', tone: 'bg-indigo-50 text-indigo-700' }
+  if (tab === 'review') return { label: `${countLines(request, ['WAITING_STAFF_REVIEW'])} to check`, tone: 'bg-[#eef0fd] text-[#182f74]' }
+  if (deliveryOpen(request) && linesOf(request).some(canRecordDelivery)) return { label: 'Awaiting delivery', tone: 'bg-[#eef0fd] text-[#152866]' }
   return waitingOn(request)
 }
 
@@ -136,13 +136,13 @@ function StockCheckCard({ line, check, selected, covered, onToggle, rejected }: 
       </div>
       <span className={`shrink-0 rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold ${rejected ? 'bg-rose-50 text-rose-700' : short === 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}`}>{rejected ? 'Rejected' : short === 0 ? `${covered} matched` : `${covered} matched · ${short} to purchase`}</span>
     </div>
-    <div className="mt-3 rounded-xl border-2 border-blue-400 bg-blue-50 px-4 py-3 shadow-sm">
-      <p className="text-[0.7rem] font-extrabold uppercase tracking-wide text-blue-800">Specs the requester needs</p>
+    <div className="mt-3 rounded-xl border-2 border-[#8b98de] bg-[#eef0fd] px-4 py-3 shadow-sm">
+      <p className="text-[0.7rem] font-extrabold uppercase tracking-wide text-[#182f74]">Specs the requester needs</p>
       <p className="mt-1 whitespace-pre-wrap text-base font-black leading-snug text-slate-900">{line.specifications || 'No specs written by the requester.'}</p>
     </div>
     <p className="mt-3 text-[0.6rem] font-extrabold uppercase tracking-wide text-slate-500">Units in storage · tick the ones that match</p>
     {full && <p className="mt-1 text-[0.68rem] font-semibold text-amber-800">Enough units are ticked for the {line.requestedQuantity} requested. Untick one to choose another.</p>}
-    <div className="mt-2 flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-100">
+    <div className="mt-2 flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 focus-within:border-[#24409a] focus-within:ring-4 focus-within:ring-[#e0e4fa]">
       <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search code, name, specs, or location" aria-label="Search units in storage" className="min-w-0 flex-1 bg-transparent text-xs font-semibold text-slate-800 outline-none placeholder:text-slate-400" />
     </div>
     {/* About three units show at once; scroll for the rest. */}
@@ -164,7 +164,7 @@ function StockCheckCard({ line, check, selected, covered, onToggle, rejected }: 
                 <span className="mt-1.5 flex flex-wrap gap-1.5">
                   {unit.condition && <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[0.6rem] font-bold text-emerald-700">Condition: {unit.condition}</span>}
                   <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[0.6rem] font-bold text-slate-600">{unit.availableQuantity} {unit.unitOfMeasure} available</span>
-                  {unit.storageLocation && <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[0.6rem] font-bold text-blue-700">{unit.storageLocation}</span>}
+                  {unit.storageLocation && <span className="rounded-full bg-[#eef0fd] px-2 py-0.5 text-[0.6rem] font-bold text-[#182f74]">{unit.storageLocation}</span>}
                   {unit.dateAcquired && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[0.6rem] font-bold text-slate-600">Acquired {new Date(unit.dateAcquired).toLocaleDateString('en-PH', { dateStyle: 'medium' })}</span>}
                   {(unit.unitCost ?? 0) > 0 && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[0.6rem] font-bold text-slate-600">{(unit.unitCost ?? 0).toLocaleString('en-PH', { style: 'currency', currency: 'PHP' })}</span>}
                 </span>
@@ -194,7 +194,7 @@ function LineCard({ line, children, onUndo }: { line: PurchaseRequisitionLine; c
 }
 
 function StepBadge({ step }: { step: number }) {
-  return <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-indigo-600 text-xs font-black text-white">{step}</span>
+  return <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#1e3a8a] text-xs font-black text-white">{step}</span>
 }
 
 // The receipt typed on a recent restock in Item Master Data, so staff do not type it twice.
@@ -262,39 +262,39 @@ function DeliveryForm({ request, line, inventory, refreshing, similarOffer, onRe
     }
   }
 
-  return <section className="mt-3 rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5 sm:p-4" aria-label={`Record the purchased ${line.itemName}`}>
+  return <section className="mt-3 rounded-xl border border-[#c3c8f0] bg-[#eef0fd]/50 p-3.5 sm:p-4" aria-label={`Record the purchased ${line.itemName}`}>
     <div className="flex flex-wrap items-start justify-between gap-2">
       <div>
-        <p className="text-sm font-black text-indigo-950">Record the purchased item</p>
-        <p className="mt-0.5 text-xs leading-relaxed text-indigo-900/80">The GSO Head sent this purchase to Finance. After you buy it, record it in two steps.</p>
+        <p className="text-sm font-black text-[#152866]">Record the purchased item</p>
+        <p className="mt-0.5 text-xs leading-relaxed text-[#152866]/80">The GSO Head sent this purchase to Finance. After you buy it, record it in two steps.</p>
       </div>
-      <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[0.62rem] font-extrabold text-indigo-700 ring-1 ring-indigo-200">{line.financeQuantity} still to receive</span>
+      <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[0.62rem] font-extrabold text-[#152866] ring-1 ring-[#c3c8f0]">{line.financeQuantity} still to receive</span>
     </div>
 
     <ol className="mt-3 space-y-2.5">
-      <li className="flex gap-3 rounded-xl border border-indigo-100 bg-white p-3.5">
+      <li className="flex gap-3 rounded-xl border border-[#e4e8fb] bg-white p-3.5">
         <StepBadge step={1} />
         <div className="min-w-0 flex-1">
           <p className="text-xs font-extrabold text-slate-900">Put it in Item Master Data</p>
           <p className="mt-1 text-xs leading-relaxed text-slate-600">Already listed? <span className="font-bold text-slate-800">Restock</span> it with the quantity you bought. New item? <span className="font-bold text-slate-800">Add</span> it using the exact name <span className="font-extrabold text-slate-900">“{line.itemName}”</span> under <span className="font-bold text-slate-800">{categoryName}</span>. An exact match is reserved automatically; confirm a manual link only when the name is similar.</p>
-          <p className="mt-2 rounded-lg border border-indigo-100 bg-indigo-50/60 px-3 py-2 text-[0.68rem] leading-relaxed text-indigo-900"><span className="font-extrabold">Choose tracking mode:</span> use <span className="font-bold">Individual Asset</span> when every item needs its own barcode and record. Use <span className="font-bold">Quantity Stock</span> when matching items share one stock count.</p>
+          <p className="mt-2 rounded-lg border border-[#e4e8fb] bg-[#eef0fd]/60 px-3 py-2 text-[0.68rem] leading-relaxed text-[#152866]"><span className="font-extrabold">Choose tracking mode:</span> use <span className="font-bold">Individual Asset</span> when every item needs its own barcode and record. Use <span className="font-bold">Quantity Stock</span> when matching items share one stock count.</p>
           <div className="mt-2.5 flex flex-wrap gap-2">
-            <button type="button" onClick={() => window.open('/gso/items', '_blank')} className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-indigo-700">
+            <button type="button" onClick={() => window.open('/gso/items', '_blank')} className="inline-flex items-center gap-1.5 rounded-xl bg-[#1e3a8a] px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#152866]">
               Open Item Master Data
               <svg aria-hidden="true" className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
             </button>
-            <button type="button" disabled={refreshing} onClick={onRefreshInventory} className="rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-xs font-extrabold text-indigo-700 transition hover:bg-indigo-50 disabled:cursor-wait disabled:opacity-60">{refreshing ? 'Checking…' : 'Refresh list'}</button>
+            <button type="button" disabled={refreshing} onClick={onRefreshInventory} className="rounded-xl border border-[#c3c8f0] bg-white px-3.5 py-2 text-xs font-extrabold text-[#152866] transition hover:bg-[#eef0fd] disabled:cursor-wait disabled:opacity-60">{refreshing ? 'Checking…' : 'Refresh list'}</button>
           </div>
           <p className="mt-1.5 text-[0.65rem] text-slate-500">Opens in a new tab. The list in step 2 updates when you come back here.</p>
         </div>
       </li>
 
-      <li className="flex gap-3 rounded-xl border border-indigo-100 bg-white p-3.5">
+      <li className="flex gap-3 rounded-xl border border-[#e4e8fb] bg-white p-3.5">
         <StepBadge step={2} />
         <div className="min-w-0 flex-1">
           <p className="text-xs font-extrabold text-slate-900">Link what arrived to this request</p>
           {matches.length === 0 && <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">No “{line.itemName}” with available stock in Item Master Data yet. Finish step 1, then come back.</p>}
-          {matches.length === 0 && similarOffer && <p className="mt-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs leading-relaxed text-blue-900">Item Master Data has a similar item, <span className="font-extrabold">{similarOffer.candidates[0]?.name}</span>. Check the item details and refresh the selector above after confirming the correct stock record.</p>}
+          {matches.length === 0 && similarOffer && <p className="mt-2 rounded-lg border border-[#c3c8f0] bg-[#eef0fd] px-3 py-2 text-xs leading-relaxed text-[#152866]">Item Master Data has a similar item, <span className="font-extrabold">{similarOffer.candidates[0]?.name}</span>. Check the item details and refresh the selector above after confirming the correct stock record.</p>}
           <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
             <label className="block sm:col-span-2"><span className={fieldLabel}>Item in Item Master Data</span>
               <select value={itemId} onChange={(event) => chooseItem(event.target.value)} disabled={matches.length === 0} className={`${fieldInput} disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400`}>
@@ -313,7 +313,7 @@ function DeliveryForm({ request, line, inventory, refreshing, similarOffer, onRe
           {error && <div className="mt-3"><Banner tone="error">{error}</Banner></div>}
           <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
             <p className={`text-[0.68rem] leading-relaxed ${problem ? 'text-slate-500' : 'font-semibold text-emerald-700'}`}>{problem || `Saved with your account and the time. This delivery remains reserved until the full request is available.`}</p>
-            <button type="button" disabled={Boolean(problem) || busy} onClick={() => void save()} className="shrink-0 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50">{busy ? 'Saving…' : 'Record delivery'}</button>
+            <button type="button" disabled={Boolean(problem) || busy} onClick={() => void save()} className="shrink-0 rounded-xl bg-[#1e3a8a] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#152866] disabled:cursor-not-allowed disabled:opacity-50">{busy ? 'Saving…' : 'Record delivery'}</button>
           </div>
         </div>
       </li>
@@ -434,7 +434,7 @@ function ReviewPanel({ request, onSaved, onRefresh }: { request: ServiceRequest;
       title="Check stock"
       description="Compare the requester's specs with the units in storage. Tick every unit that matches. Anything not ticked is bought."
     >
-      <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[0.62rem] font-extrabold text-blue-700">{checks.length} item{checks.length === 1 ? '' : 's'}</span>
+      <span className="rounded-full bg-[#eef0fd] px-2.5 py-1 text-[0.62rem] font-extrabold text-[#182f74]">{checks.length} item{checks.length === 1 ? '' : 's'}</span>
     </WorkflowStepHeader>
     <div className="mt-4 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-2 sm:p-3">
       {checks.map(({ line, check }) => <StockCheckCard key={line.id} line={line} check={check} selected={picked[line.id] || []} covered={coveredOf(line, check)} onToggle={(itemId) => toggle(line.id, itemId)} rejected={Boolean(rejected[line.id])} />)}
@@ -447,10 +447,10 @@ function ReviewPanel({ request, onSaved, onRefresh }: { request: ServiceRequest;
         title="Confirm route"
         description={checks.length > 0 && headLines === 0 ? 'Nothing goes to the GSO Head. The choices above take effect now.' : dropLineIds.length > 0 || issueNowLineIds.length > 0 ? 'The rest of the request goes to the GSO Head as one package.' : 'The whole request goes to the GSO Head as one package.'}
       />
-      <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50/60 p-4">
+      <div className="mt-4 rounded-xl border border-[#c3c8f0] bg-[#eef0fd]/60 p-4">
       {mode === 'route' ? <>
-        {perUnitChecks.length > 0 && <div className="mb-3 rounded-xl border border-blue-100 bg-white/80 p-3">
-          <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-blue-700">Per-unit items</p>
+        {perUnitChecks.length > 0 && <div className="mb-3 rounded-xl border border-[#e0e4fa] bg-white/80 p-3">
+          <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-[#182f74]">Per-unit items</p>
           <ul className="mt-2 divide-y divide-slate-100">
             {perUnitChecks.map(({ line, check }) => <li key={line.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 first:pt-0 last:pb-0">
               <div className="min-w-0">
@@ -460,14 +460,14 @@ function ReviewPanel({ request, onSaved, onRefresh }: { request: ServiceRequest;
               <div className="flex items-center gap-2 text-xs font-semibold">
                 {canIssueNow(line, check) ? <>
                   <button type="button" aria-pressed={Boolean(issueNow[line.id])} onClick={() => { if (!issueNow[line.id]) chooseIssueNow(line.id) }} className={`rounded-lg px-3 py-2 text-xs font-extrabold transition ${issueNow[line.id] ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20' : 'border border-slate-300 bg-white text-slate-600 hover:bg-slate-50'}`}>Issue now</button>
-                  <button type="button" aria-pressed={!issueNow[line.id]} onClick={() => { if (issueNow[line.id]) chooseIssueNow(line.id) }} className={`rounded-lg px-3 py-2 text-xs font-extrabold transition ${issueNow[line.id] ? 'border border-slate-300 bg-white text-slate-600 hover:bg-slate-50' : 'bg-blue-600 text-white shadow-sm shadow-blue-600/20'}`}>Ask GSO Head first</button>
+                  <button type="button" aria-pressed={!issueNow[line.id]} onClick={() => { if (issueNow[line.id]) chooseIssueNow(line.id) }} className={`rounded-lg px-3 py-2 text-xs font-extrabold transition ${issueNow[line.id] ? 'border border-slate-300 bg-white text-slate-600 hover:bg-slate-50' : 'bg-[#1e3a8a] text-white shadow-sm shadow-[#1e3a8a]/20'}`}>Ask GSO Head first</button>
                 </> : coveredOf(line, check) < line.requestedQuantity ? <span className="text-amber-800">{coveredOf(line, check)} of {line.requestedQuantity} in stock · GSO Head approves</span> : <span className="text-slate-600">Needs GSO Head approval (item policy)</span>}
               </div>
             </li>)}
           </ul>
         </div>}
-        {consumableChecks.length > 0 && <div className="mb-3 rounded-xl border border-blue-100 bg-white/80 p-3">
-          <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-blue-700">Consumables</p>
+        {consumableChecks.length > 0 && <div className="mb-3 rounded-xl border border-[#e0e4fa] bg-white/80 p-3">
+          <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-[#182f74]">Consumables</p>
           <ul className="mt-2 divide-y divide-slate-100">
             {consumableChecks.map(({ line, check, unit }) => <li key={line.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 first:pt-0 last:pb-0">
               <p className="min-w-0 text-xs font-extrabold text-slate-900">{line.itemName} <span className="font-bold text-slate-500">× {line.requestedQuantity}{unit ? ` ${unit}` : ''}</span></p>
@@ -481,8 +481,8 @@ function ReviewPanel({ request, onSaved, onRefresh }: { request: ServiceRequest;
             </li>)}
           </ul>
         </div>}
-        <div className="rounded-xl border border-blue-100 bg-white/80 p-3">
-          <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-blue-700">Route summary</p>
+        <div className="rounded-xl border border-[#e0e4fa] bg-white/80 p-3">
+          <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-[#182f74]">Route summary</p>
           <p className="mt-2 text-xs leading-relaxed text-slate-700">{allIssueNow && partialLines.length === 0
             ? 'Every item is in stock and reserved now. GSO Staff issue them in Main Issuance; the GSO Head is not needed.'
             : headLines === 0 && issueNowLineIds.length > 0
@@ -504,7 +504,7 @@ function ReviewPanel({ request, onSaved, onRefresh }: { request: ServiceRequest;
         {error && <div className="mt-3 space-y-2"><Banner tone="error">{error}</Banner><button type="button" onClick={onRefresh} className="rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-[0.65rem] font-extrabold text-rose-700 hover:bg-rose-50">Refresh</button></div>}
         <div className="mt-3 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
           <button type="button" disabled={busy} onClick={() => { setMode('ask'); setError('') }} className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-extrabold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Ask requester first</button>
-          <button type="button" disabled={busy || checks.length === 0 || (rejectLineIds.length > 0 && !rejectReason.trim())} onClick={() => void submit('ROUTE')} className={`rounded-xl px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${rejectOnly ? 'bg-rose-600 shadow-rose-600/20 hover:bg-rose-700' : 'bg-blue-600 shadow-blue-600/20 hover:bg-blue-700'}`}>{busy ? 'Saving…' : checks.length === 0 || headLines > 0 ? 'Send to GSO Head' : issueNowLineIds.length > 0 ? 'Issue now' : 'Reject'}</button>
+          <button type="button" disabled={busy || checks.length === 0 || (rejectLineIds.length > 0 && !rejectReason.trim())} onClick={() => void submit('ROUTE')} className={`rounded-xl px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${rejectOnly ? 'bg-rose-600 shadow-rose-600/20 hover:bg-rose-700' : 'bg-[#1e3a8a] shadow-[#1e3a8a]/20 hover:bg-[#182f74]'}`}>{busy ? 'Saving…' : checks.length === 0 || headLines > 0 ? 'Send to GSO Head' : issueNowLineIds.length > 0 ? 'Issue now' : 'Reject'}</button>
         </div>
       </> : <>
         <label className="block">
@@ -534,13 +534,13 @@ function ReadyToLinkPanel({ lines, loading, onLinked, onRefresh }: {
   return <section className="rounded-2xl border-2 border-slate-300/80 bg-white p-4 sm:p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5" aria-label="Link deliveries to requests">
     <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
       <div className="min-w-0">
-        <p className="text-xs font-extrabold uppercase tracking-wide text-blue-700">Bought items</p>
+        <p className="text-xs font-extrabold uppercase tracking-wide text-[#182f74]">Bought items</p>
         <h2 className="mt-0.5 text-base font-black leading-tight text-slate-900">Link deliveries to requests</h2>
         <p className="mt-1 max-w-3xl text-sm leading-snug text-slate-600">These items are in Item Master Data and requests are waiting for them. Check the requests, add the receipt once, and record everything in one step.</p>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[0.62rem] font-extrabold text-blue-700">{lines.length} item{lines.length === 1 ? '' : 's'}</span>
-        <button type="button" onClick={onRefresh} disabled={loading} className="h-9 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 disabled:cursor-wait disabled:opacity-60">{loading ? 'Loading…' : 'Refresh'}</button>
+        <span className="rounded-full bg-[#eef0fd] px-2.5 py-1 text-[0.62rem] font-extrabold text-[#182f74]">{lines.length} item{lines.length === 1 ? '' : 's'}</span>
+        <button type="button" onClick={onRefresh} disabled={loading} className="h-9 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-[#a9b3e8] hover:bg-[#eef0fd] hover:text-[#182f74] disabled:cursor-wait disabled:opacity-60">{loading ? 'Loading…' : 'Refresh'}</button>
       </div>
     </div>
     <div className="mt-4">
@@ -548,7 +548,7 @@ function ReadyToLinkPanel({ lines, loading, onLinked, onRefresh }: {
         : lines.length === 0 ? <div className="space-y-3">
           <EmptyState title="Nothing is ready to link" detail="After you buy an item and add or restock it in Item Master Data, the requests waiting for it appear here." />
           <div className="flex justify-center">
-            <button type="button" onClick={() => window.open('/gso/items', '_blank')} className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-indigo-700">
+            <button type="button" onClick={() => window.open('/gso/items', '_blank')} className="inline-flex items-center gap-1.5 rounded-xl bg-[#1e3a8a] px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#152866]">
               Open Item Master Data
               <svg aria-hidden="true" className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
             </button>
@@ -666,12 +666,12 @@ export default function GsoPurchaseRequisitions() {
 
   return <GsoPageFrame activePage="Purchase Requisitions" searchPlaceholder="Search reference, requester, item...">
       <div className="space-y-6">
-        <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+          
           <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-200/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> GSO Staff checks first</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> GSO Staff checks first</span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Purchase Requisitions</h1>
-            <p className="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-blue-100">Check stock, then route each item.</p>
+            <p className="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-[#e0e4fa]">Check stock, then route each item.</p>
             <RequisitionIssuanceShortcuts active="requisitions" />
           </div>
         </section>
@@ -693,11 +693,11 @@ export default function GsoPurchaseRequisitions() {
                 title="Choose a requisition"
                 description="Select a request, then check the available stock and route each item."
               >
-                <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[0.62rem] font-extrabold text-blue-700">{visible.length} request{visible.length === 1 ? '' : 's'}</span>
+                <span className="rounded-full bg-[#eef0fd] px-2.5 py-1 text-[0.62rem] font-extrabold text-[#182f74]">{visible.length} request{visible.length === 1 ? '' : 's'}</span>
               </WorkflowStepHeader>
               <div className="mt-4 flex w-full gap-2">
-                <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search reference, requester, or item" aria-label="Search requisitions" className="h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
-                <button type="button" onClick={() => { setLoading(true); void loadQueue() }} disabled={loading} className="h-11 shrink-0 rounded-xl border border-slate-300 bg-white px-4 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 disabled:cursor-wait disabled:opacity-60">{loading ? 'Loading…' : 'Refresh'}</button>
+                <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search reference, requester, or item" aria-label="Search requisitions" className="h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]" />
+                <button type="button" onClick={() => { setLoading(true); void loadQueue() }} disabled={loading} className="h-11 shrink-0 rounded-xl border border-slate-300 bg-white px-4 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-[#a9b3e8] hover:bg-[#eef0fd] hover:text-[#182f74] disabled:cursor-wait disabled:opacity-60">{loading ? 'Loading…' : 'Refresh'}</button>
               </div>
               <div className="inventory-list-scrollbar mt-3 max-h-[58vh] space-y-2 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-2">
                 {loading && requests.length === 0 ? <p className="p-8 text-center text-xs font-semibold text-slate-400">Loading requisitions…</p>
@@ -705,7 +705,7 @@ export default function GsoPurchaseRequisitions() {
                     : visible.map((request) => {
                       const chip = chipFor(request, tab)
                       const isSelected = selected?.id === request.id
-                      return <button key={request.id} type="button" onClick={() => { setSelectedId(request.id); setNotice('') }} aria-current={isSelected ? 'true' : undefined} className={`block w-full rounded-xl border p-3.5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 ${isSelected ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-100' : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40'}`}>
+                      return <button key={request.id} type="button" onClick={() => { setSelectedId(request.id); setNotice('') }} aria-current={isSelected ? 'true' : undefined} className={`block w-full rounded-xl border p-3.5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] ${isSelected ? 'border-[#24409a] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : 'border-slate-200 bg-white hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}>
                         <span className="flex items-center justify-between gap-2"><span className="text-sm font-extrabold text-slate-900">{request.referenceNo}</span><span className={`shrink-0 rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold ${chip.tone}`}>{chip.label}</span></span>
                         <span className="mt-1.5 block truncate text-xs font-semibold text-slate-700">{formText(request.formData.requesterName) || request.requesterName} · {formText(request.formData.departmentOrganization) || request.requesterEmail}</span>
                         <span className="mt-1 block truncate text-xs text-slate-500">{linesOf(request).map((line) => `${line.itemName} × ${line.requestedQuantity}`).join(', ')}</span>
@@ -719,8 +719,8 @@ export default function GsoPurchaseRequisitions() {
 
           <section className="flex min-w-0 flex-col rounded-2xl border-2 border-slate-300/80 bg-white p-4 sm:p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
               <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
-                <div className="min-w-0"><p className="text-xs font-extrabold uppercase tracking-wide text-blue-700">Request review</p><h2 className="mt-0.5 text-base font-black leading-tight text-slate-900">Request details</h2><p className="mt-1 text-sm leading-snug text-slate-600">Review the requester and item information below.</p></div>
-                <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-[0.62rem] font-extrabold text-blue-700">{TABS[tab].label}</span>
+                <div className="min-w-0"><p className="text-xs font-extrabold uppercase tracking-wide text-[#182f74]">Request review</p><h2 className="mt-0.5 text-base font-black leading-tight text-slate-900">Request details</h2><p className="mt-1 text-sm leading-snug text-slate-600">Review the requester and item information below.</p></div>
+                <span className="shrink-0 rounded-full bg-[#eef0fd] px-2.5 py-1 text-[0.62rem] font-extrabold text-[#182f74]">{TABS[tab].label}</span>
               </div>
               {!selected || !selectedChip ? <EmptyState title={TABS[tab].empty} detail="New requisitions from department heads appear in “To check”." /> : <>
                 <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50/70 p-3.5"><RequestSummary request={selected} statusLabel={selectedChip.label} statusTone={selectedChip.tone} /></div>

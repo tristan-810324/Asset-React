@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import AdminDashboard from './admin/admindashboard'
 import UserManagement from './admin/usermanagement'
 import AdminNotifications from './admin/notifications'
@@ -63,11 +63,18 @@ import VerifyEmailOtp from './auth/verifyemailotp'
 import LandingHome from './landing/home'
 import { ApiError, clearAuthSession, dashboardPathForRoles, getCurrentUser, hasAuthToken } from './auth/authApi'
 import USBScannerMonitor from './components/scanner/USBScannerMonitor'
+import BrandLoader from './components/BrandLoader'
+// Sign-in hand-off: one logo loader lives above the routes, so it never unmounts between the login page and the dashboard.
+type LoaderState = { label: string; leaving: boolean } | null
+const LoaderContext = createContext({ release: () => {} })
+// Page arrival effect: content fades in softly.
+const handoffCss = '@keyframes asset-enter{from{opacity:0.6}to{opacity:1}}@keyframes asset-fade{from{opacity:0.6}to{opacity:1}}'
 
 function ProtectedDashboard({ requiredRole, children }: { requiredRole: string | string[]; children: ReactNode }) {
   const [status, setStatus] = useState<'checking' | 'ready' | 'error'>('checking')
   // A string key keeps the check stable when a route passes a list of roles on every render.
   const roleKey = Array.isArray(requiredRole) ? requiredRole.join(',') : requiredRole
+  const { release } = useContext(LoaderContext)
 
   useEffect(() => {
     let active = true
@@ -106,28 +113,36 @@ function ProtectedDashboard({ requiredRole, children }: { requiredRole: string |
     return () => { active = false }
   }, [roleKey])
 
-  if (status === 'ready') {
+
+  // Account ready or failed: let the sign-in loader fade out (no-op on a normal page load).
+  useEffect(() => {
+    if (status !== 'checking') release()
+  }, [status, release])
+
+  if (status === 'error') {
     return (
-      <>
-        {children}
-        <USBScannerMonitor />
-      </>
+      <main className="grid min-h-screen place-items-center bg-slate-50 px-6 font-['Plus_Jakarta_Sans'] text-slate-900">
+        <div className="max-w-md text-center">
+          <p className="text-sm font-semibold text-slate-600">Unable to connect to the backend to verify your account.</p>
+          <a href="/login" className="mt-3 inline-block text-sm font-bold text-blue-600 hover:underline">Return to sign in</a>
+        </div>
+      </main>
     )
   }
 
+  // No loading screen on normal page loads: the page stays empty while the account is checked, then fades in.
+  if (status !== 'ready') return null
+
   return (
-    <main className="grid min-h-screen place-items-center bg-slate-50 px-6 font-['Plus_Jakarta_Sans'] text-slate-900">
-      <div className="max-w-md text-center">
-        <p className="text-sm font-semibold text-slate-600">
-          {status === 'checking' ? 'Checking your account…' : 'Unable to connect to the backend to verify your account.'}
-        </p>
-        {status === 'error' && <a href="/login" className="mt-3 inline-block text-sm font-bold text-blue-600 hover:underline">Return to sign in</a>}
-      </div>
-    </main>
+    <>
+      {/* Every page fades in softly once it is ready. */}
+      <div style={{ animation: 'asset-enter 0.2s ease-out both' }}>{children}</div>
+      <USBScannerMonitor />
+    </>
   )
 }
 
-export default function App() {
+function AppRoutes({ onSubmitting, onSignedIn }: { onSubmitting: (busy: boolean) => void; onSignedIn: (destination: string) => void }) {
   const path = window.location.pathname
 
   if (path === '/about' || path === '/faq' || path === '/contact') {
@@ -289,7 +304,7 @@ export default function App() {
     return <ProtectedDashboard requiredRole="BORROWER"><RequesterDashboard /></ProtectedDashboard>
   }
   if (path === '/login' && window.location.hash === '#forgot-password') return <ForgotPassword />
-  if (path === '/login') return <Login />
+  if (path === '/login') return <Login onSubmitting={onSubmitting} onSignedIn={onSignedIn} />
   if (path === '/register') return <Register />
   if (path === '/forgot-password') return <ForgotPassword />
   if (path === '/reset-otp') return <ResetOtp />
@@ -297,4 +312,35 @@ export default function App() {
   if (path === '/verify-email') return <VerifyEmailOtp />
 
   return <LandingHome />
+}
+
+export default function App() {
+  const [overlay, setOverlay] = useState<LoaderState>(null)
+
+  const release = useCallback(() => {
+    setOverlay((current) => (current ? { ...current, leaving: true } : current))
+    window.setTimeout(() => setOverlay((current) => (current?.leaving ? null : current)), 500)
+  }, [])
+
+  const handleSubmitting = useCallback((busy: boolean) => {
+    if (busy) setOverlay({ label: 'Signing you in', leaving: false })
+    else release()
+  }, [release])
+
+  const handleSignedIn = useCallback((destination: string) => {
+    // Opens the dashboard inside the app, with no reload. The same loader stays up; only its label changes.
+    window.history.replaceState(null, '', destination)
+    setOverlay({ label: 'Checking your account', leaving: false })
+  }, [])
+
+  return (
+    <LoaderContext.Provider value={{ release }}>
+      <style>{handoffCss}</style>
+      {/* Every page fades in when it opens. Keyed by path, so each page change plays it. */}
+      <div key={window.location.pathname} style={{ animation: 'asset-fade 0.2s ease-out both' }}>
+        <AppRoutes onSubmitting={handleSubmitting} onSignedIn={handleSignedIn} />
+      </div>
+      {overlay && <BrandLoader label={overlay.label} leaving={overlay.leaving} />}
+    </LoaderContext.Provider>
+  )
 }

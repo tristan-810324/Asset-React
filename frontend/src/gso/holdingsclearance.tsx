@@ -53,7 +53,7 @@ export default function HoldingsClearance() {
         onChange={(event) => setFilter(event.target.value)}
         placeholder="Search employee name or code, item, or request no."
         aria-label="Search items still with employees"
-        className="mt-3 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+        className="mt-3 h-10 w-full rounded-xl border border-slate-200 px-3 text-xs outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]"
       />
       {error && <p role="alert" className="mt-3 rounded-xl bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700">{error}</p>}
       {normalizedFilter && !isLoading && !error && (
@@ -86,7 +86,7 @@ export default function HoldingsClearance() {
                 </td>
                 <td className="px-3 py-2.5">
                   {entry.source === 'GSO issuance'
-                    ? <a href="/gso/return-items" className="text-[0.62rem] font-extrabold text-blue-700 hover:underline">Return Items</a>
+                    ? <a href="/gso/return-items" className="text-[0.62rem] font-extrabold text-[#182f74] hover:underline">Return Items</a>
                     : <span className="text-[0.62rem] font-extrabold text-slate-500">Borrowing requests</span>}
                 </td>
               </tr>

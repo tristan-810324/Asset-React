@@ -23,9 +23,9 @@ function tabFor(request: ServiceRequest): Tab | null {
 function chipFor(request: ServiceRequest) {
   const tab = tabFor(request)
   if (tab === 'approval') return { label: 'Whole request', tone: 'bg-amber-50 text-amber-800' }
-  if (request.status === 'GSO Endorsed') return { label: 'Ready for handoff', tone: 'bg-indigo-50 text-indigo-700' }
-  if (request.status === 'Sent to Finance') return { label: 'Handed to Finance', tone: 'bg-indigo-50 text-indigo-700' }
-  if (request.status === 'Submitted') return { label: 'Stock check', tone: 'bg-blue-50 text-blue-700' }
+  if (request.status === 'GSO Endorsed') return { label: 'Ready for handoff', tone: 'bg-[#eef0fd] text-[#152866]' }
+  if (request.status === 'Sent to Finance') return { label: 'Handed to Finance', tone: 'bg-[#eef0fd] text-[#152866]' }
+  if (request.status === 'Submitted') return { label: 'Stock check', tone: 'bg-[#eef0fd] text-[#182f74]' }
   if (request.status === 'Needs Information') return { label: 'With requester', tone: 'bg-amber-50 text-amber-800' }
   if (request.status === 'Approved') return { label: 'Issuing', tone: 'bg-emerald-50 text-emerald-700' }
   if (request.status === 'Rejected') return { label: 'Declined', tone: 'bg-rose-50 text-rose-700' }
@@ -64,8 +64,8 @@ function DecisionCard({ line }: { line: PurchaseRequisitionLine }) {
         </li>)}
       </ul>
     </div>}
-    <div className="mt-3 rounded-xl border-2 border-blue-400 bg-blue-50 px-4 py-3 shadow-sm">
-      <p className="text-[0.7rem] font-extrabold uppercase tracking-wide text-blue-800">Specs the requester needs</p>
+    <div className="mt-3 rounded-xl border-2 border-[#8b98de] bg-[#eef0fd] px-4 py-3 shadow-sm">
+      <p className="text-[0.7rem] font-extrabold uppercase tracking-wide text-[#182f74]">Specs the requester needs</p>
       <p className="mt-1 whitespace-pre-wrap text-base font-black leading-snug text-slate-900">{line.specifications || 'No specs written by the requester.'}</p>
     </div>
   </article>
@@ -147,7 +147,7 @@ function DecisionPanel({ request, onSaved }: { request: ServiceRequest; onSaved:
         <span className="mt-1 block text-[0.6rem] text-slate-500">Reserved stock will be released.</span>
       </label>}
       <div className="mt-3 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-        <button type="button" disabled={busy || !decision || (decision === 'DECLINE' && !note.trim())} onClick={() => void submit()} className={`rounded-xl px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${decision === 'DECLINE' ? 'bg-rose-600 hover:bg-rose-700' : 'bg-indigo-600 hover:bg-indigo-700'}`}>{busy ? 'Saving…' : 'Save decision'}</button>
+        <button type="button" disabled={busy || !decision || (decision === 'DECLINE' && !note.trim())} onClick={() => void submit()} className={`rounded-xl px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${decision === 'DECLINE' ? 'bg-rose-600 hover:bg-rose-700' : 'bg-[#1e3a8a] hover:bg-[#152866]'}`}>{busy ? 'Saving…' : 'Save decision'}</button>
       </div>
     </div>
   </section>
@@ -174,10 +174,10 @@ function HandoffTrail({ request }: { request: ServiceRequest }) {
   const lines = linesOf(request)
   const received = lines.reduce((total, line) => total + (line.receipts || []).filter((receipt) => !receipt.voidedAt).reduce((sum, receipt) => sum + Number(receipt.quantity), 0), 0)
   const toReceive = lines.reduce((total, line) => total + line.financeQuantity, 0)
-  return <dl className="mt-4 grid gap-2 rounded-xl border border-indigo-100 bg-indigo-50/50 p-3 sm:grid-cols-3">
-    <div><dt className="text-[0.55rem] font-extrabold uppercase tracking-wide text-indigo-700">Purchase approved</dt><dd className="mt-0.5 text-[0.68rem] font-semibold text-slate-700">{request.gsoHeadEndorsedAt ? formatDateTime(request.gsoHeadEndorsedAt) : '—'}</dd></div>
-    <div><dt className="text-[0.55rem] font-extrabold uppercase tracking-wide text-indigo-700">Printed handoff</dt><dd className="mt-0.5 text-[0.68rem] font-semibold text-slate-700">{request.financeSentAt ? formatDateTime(request.financeSentAt) : 'Waiting for GSO Staff'}</dd></div>
-    <div><dt className="text-[0.55rem] font-extrabold uppercase tracking-wide text-indigo-700">Bought items received</dt><dd className="mt-0.5 text-[0.68rem] font-semibold text-slate-700">{request.financeSentAt ? `${received} received · ${toReceive} still to receive` : '—'}</dd></div>
+  return <dl className="mt-4 grid gap-2 rounded-xl border border-[#e4e8fb] bg-[#eef0fd]/50 p-3 sm:grid-cols-3">
+    <div><dt className="text-[0.55rem] font-extrabold uppercase tracking-wide text-[#152866]">Purchase approved</dt><dd className="mt-0.5 text-[0.68rem] font-semibold text-slate-700">{request.gsoHeadEndorsedAt ? formatDateTime(request.gsoHeadEndorsedAt) : '—'}</dd></div>
+    <div><dt className="text-[0.55rem] font-extrabold uppercase tracking-wide text-[#152866]">Printed handoff</dt><dd className="mt-0.5 text-[0.68rem] font-semibold text-slate-700">{request.financeSentAt ? formatDateTime(request.financeSentAt) : 'Waiting for GSO Staff'}</dd></div>
+    <div><dt className="text-[0.55rem] font-extrabold uppercase tracking-wide text-[#152866]">Bought items received</dt><dd className="mt-0.5 text-[0.68rem] font-semibold text-slate-700">{request.financeSentAt ? `${received} received · ${toReceive} still to receive` : '—'}</dd></div>
   </dl>
 }
 
@@ -245,12 +245,12 @@ export default function PurchaseRequisitions() {
   return (
     <GsoHeadPageFrame activePage="requests" contentWidth="wide">
       <div className="space-y-6">
-        <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+          
           <div className="relative max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[0.62rem] font-extrabold uppercase tracking-[0.16em] text-blue-100"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Purchase Requisitions</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Purchase Requisitions</span>
             <h1 className="mt-3 text-xl font-black tracking-tight sm:mt-4 sm:text-3xl">Review and decide</h1>
-            <p className="mt-1.5 max-w-2xl text-xs font-medium leading-relaxed text-blue-100 sm:mt-2 sm:text-sm">Check GSO Staff's work and approve complete requests. Approved shortage forms go to the GSO Staff handoff queue for printing.</p>
+            <p className="mt-1.5 max-w-2xl text-xs font-medium leading-relaxed text-[#e0e4fa] sm:mt-2 sm:text-sm">Check GSO Staff's work and approve complete requests. Approved shortage forms go to the GSO Staff handoff queue for printing.</p>
           </div>
         </section>
 
@@ -262,8 +262,8 @@ export default function PurchaseRequisitions() {
                 <p className="mt-2 text-[0.68rem] font-medium text-slate-500">{TABS[tab].hint}</p>
               </div>
               <div className="flex gap-2">
-                <input type="search" name="requisition-search" autoComplete="off" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search reference, requester, item" aria-label="Search requisitions" className="h-10 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 md:w-72" />
-                <button type="button" onClick={() => { setLoading(true); void loadQueue() }} disabled={loading} className="h-10 shrink-0 rounded-xl border border-slate-200 bg-white px-3 text-xs font-extrabold text-slate-600 shadow-sm hover:border-indigo-200 hover:text-indigo-700 disabled:opacity-60">{loading ? 'Loading…' : 'Refresh'}</button>
+                <input type="search" name="requisition-search" autoComplete="off" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search reference, requester, item" aria-label="Search requisitions" className="h-10 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e4e8fb] md:w-72" />
+                <button type="button" onClick={() => { setLoading(true); void loadQueue() }} disabled={loading} className="h-10 shrink-0 rounded-xl border border-slate-200 bg-white px-3 text-xs font-extrabold text-slate-600 shadow-sm hover:border-[#c3c8f0] hover:text-[#152866] disabled:opacity-60">{loading ? 'Loading…' : 'Refresh'}</button>
               </div>
             </div>
             {error && <div className="mt-3"><Banner tone="error">{error}</Banner></div>}
@@ -274,9 +274,9 @@ export default function PurchaseRequisitions() {
               <section className="flex min-w-0 flex-col rounded-2xl border-2 border-slate-300/80 bg-white shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
                 <div className="border-b border-slate-200 p-4 sm:p-5">
                   <div className="flex items-start gap-3">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-indigo-600 text-xs font-black text-white shadow-sm shadow-indigo-600/30">1</span>
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#1e3a8a] text-xs font-black text-white shadow-sm shadow-[#1e3a8a]/30">1</span>
                     <div className="min-w-0">
-                      <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-indigo-700">Step 1 of 2</p>
+                      <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-[#152866]">Step 1 of 2</p>
                       <h2 className="mt-0.5 text-base font-black leading-tight text-slate-900">Choose a requisition</h2>
                       <p className="mt-1 text-xs text-slate-500">{visible.length} request{visible.length === 1 ? '' : 's'}</p>
                     </div>
@@ -289,7 +289,7 @@ export default function PurchaseRequisitions() {
                     : visible.map((request) => {
                       const chip = chipFor(request)
                       const isSelected = selected?.id === request.id
-                      return <button key={request.id} type="button" onClick={() => { setSelectedId(request.id); setNotice('') }} aria-current={isSelected ? 'true' : undefined} className={`block w-full rounded-xl border p-3.5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100 ${isSelected ? 'border-indigo-500 bg-indigo-50 ring-2 ring-indigo-100' : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40'}`}>
+                      return <button key={request.id} type="button" onClick={() => { setSelectedId(request.id); setNotice('') }} aria-current={isSelected ? 'true' : undefined} className={`block w-full rounded-xl border p-3.5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e4e8fb] ${isSelected ? 'border-[#24409a] bg-[#eef0fd] ring-2 ring-[#e4e8fb]' : 'border-slate-200 bg-white hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}>
                         <span className="flex items-center justify-between gap-2"><span className="text-xs font-black text-slate-800">{request.referenceNo}</span><span className={`shrink-0 rounded-full px-2 py-1 text-[0.56rem] font-extrabold ${chip.tone}`}>{chip.label}</span></span>
                         <span className="mt-1 block truncate text-[0.68rem] font-bold text-slate-600">{formText(request.formData.requesterName) || request.requesterName} · {formText(request.formData.departmentOrganization) || request.requesterEmail}</span>
                         <span className="mt-1 block truncate text-[0.62rem] text-slate-500">{linesOf(request).map((line) => `${line.itemName} × ${line.requestedQuantity}`).join(', ')}</span>
@@ -303,9 +303,9 @@ export default function PurchaseRequisitions() {
               <section className="flex min-w-0 flex-col rounded-2xl border-2 border-slate-300/80 bg-white shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
                 <div className="border-b border-slate-200 p-4 sm:p-5">
                   <div className="flex items-start gap-3">
-                    <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-black ${selected ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30' : 'bg-slate-100 text-slate-500'}`}>2</span>
+                    <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-black ${selected ? 'bg-[#1e3a8a] text-white shadow-sm shadow-[#1e3a8a]/30' : 'bg-slate-100 text-slate-500'}`}>2</span>
                     <div className="min-w-0">
-                      <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-indigo-700">Step 2 of 2</p>
+                      <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-[#152866]">Step 2 of 2</p>
                       <h2 className="mt-0.5 text-base font-black leading-tight text-slate-900">Review and decide</h2>
                       {selected && <p className="mt-1 text-xs text-slate-500">{TABS[tab].label}</p>}
                     </div>
@@ -314,8 +314,8 @@ export default function PurchaseRequisitions() {
                 <div className="min-w-0 p-4 sm:p-5 lg:max-h-[calc(100vh-24rem)] lg:overflow-y-auto">
                 {!selected ? <EmptyState title={TABS[tab].empty} detail="Requests appear here after the stock check." /> : <>
                   <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5"><RequestSummary request={selected} statusLabel={chipFor(selected).label} statusTone={chipFor(selected).tone} /></div>
-                  {selected.staffReviewedAt && <div className="mt-3 rounded-xl border border-blue-100 bg-blue-50/60 px-3 py-2.5">
-                    <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-blue-700">Checked by GSO Staff</p>
+                  {selected.staffReviewedAt && <div className="mt-3 rounded-xl border border-[#e0e4fa] bg-[#eef0fd]/60 px-3 py-2.5">
+                    <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-[#182f74]">Checked by GSO Staff</p>
                     <p className="mt-0.5 text-[0.68rem] font-semibold text-slate-700">{selected.staffReviewedBy || 'GSO Staff'} · {formatDateTime(selected.staffReviewedAt)}</p>
                     {selected.staffReviewNote && <p className="mt-1 text-[0.68rem] leading-relaxed text-slate-700"><span className="font-extrabold">Note: </span>{selected.staffReviewNote}</p>}
                   </div>}

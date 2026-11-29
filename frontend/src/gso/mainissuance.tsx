@@ -413,13 +413,13 @@ function BarcodeSvg({ value, height = 50, className = 'mx-auto h-11 max-w-full' 
 }
 
 const fieldLabelClass = 'mb-1.5 block text-sm font-bold text-slate-800'
-const fieldControlClass = 'h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-900 outline-none placeholder:text-slate-500 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:bg-slate-100 disabled:text-slate-500'
+const fieldControlClass = 'h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-900 outline-none placeholder:text-slate-500 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa] disabled:bg-slate-100 disabled:text-slate-500'
 
 type StepStatus = 'done' | 'current' | 'upcoming'
 
 const stepStyles: Record<StepStatus, { badge: string; label: string; suffix: string }> = {
   done: { badge: 'bg-emerald-600 text-white', label: 'text-emerald-700', suffix: ' · Done' },
-  current: { badge: 'bg-blue-600 text-white ring-4 ring-blue-100', label: 'text-blue-700', suffix: '' },
+  current: { badge: 'bg-[#1e3a8a] text-white ring-4 ring-[#e0e4fa]', label: 'text-[#182f74]', suffix: '' },
   upcoming: { badge: 'bg-slate-200 text-slate-700', label: 'text-slate-600', suffix: '' },
 }
 
@@ -1269,17 +1269,17 @@ export default function MainIssuance() {
         }
       `}</style>
       <div className="mx-auto max-w-7xl pb-8">
-        <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+          
           <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-200/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> GSO Staff issuance</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> GSO Staff issuance</span>
           <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Main Issuance</h1>
-          <p className="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-blue-100">Issue reserved requests to an employee.</p>
+          <p className="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-[#e0e4fa]">Issue reserved requests to an employee.</p>
           <RequisitionIssuanceShortcuts active="issuance" />
           </div>
         </section>
 
-        {selectedPurchaseRequisitionId && <div className="mt-5 rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3"><p className="text-xs font-extrabold text-indigo-900">Purchase requisition {purchaseRequisitionReference || selectedPurchaseRequisitionId}</p><p className="mt-1 text-[0.68rem] text-indigo-800">All items are reserved and ready.</p>{purchaseRequisitionReusableCount > 0 && <p className="mt-2 text-[0.65rem] font-bold text-indigo-900">{purchaseRequisitionReusableCount} reusable item record(s) are handled through the separate Borrowing workflow.</p>}{purchaseRequisitionOtherTypeCount > 0 && <p className="mt-2 text-[0.65rem] font-bold text-indigo-900">{purchaseRequisitionOtherTypeCount} other reserved item record(s) use another issuance type. Return to Purchase Requisitions after this batch.</p>}</div>}
+        {selectedPurchaseRequisitionId && <div className="mt-5 rounded-2xl border border-[#c3c8f0] bg-[#eef0fd] px-4 py-3"><p className="text-xs font-extrabold text-[#152866]">Purchase requisition {purchaseRequisitionReference || selectedPurchaseRequisitionId}</p><p className="mt-1 text-[0.68rem] text-[#182f74]">All items are reserved and ready.</p>{purchaseRequisitionReusableCount > 0 && <p className="mt-2 text-[0.65rem] font-bold text-[#152866]">{purchaseRequisitionReusableCount} reusable item record(s) are handled through the separate Borrowing workflow.</p>}{purchaseRequisitionOtherTypeCount > 0 && <p className="mt-2 text-[0.65rem] font-bold text-[#152866]">{purchaseRequisitionOtherTypeCount} other reserved item record(s) use another issuance type. Return to Purchase Requisitions after this batch.</p>}</div>}
         {showRequisitionStep && <section className="mt-5 rounded-2xl border-2 border-slate-300/80 bg-white p-4 sm:p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5" aria-labelledby="issuance-source-title">
           <StepHeader
             step={1}
@@ -1290,13 +1290,13 @@ export default function MainIssuance() {
             description="Pick a request to issue its reserved items."
           />
           <div className="mt-4">
-            <div className={`min-w-0 rounded-2xl border-2 p-3 sm:p-4 shadow-md shadow-slate-300/35 ${isRequisitionIssuance ? 'border-blue-300 bg-blue-50/40 ring-2 ring-blue-100' : 'border-slate-300/80 bg-white ring-1 ring-slate-900/5'}`}>
+            <div className={`min-w-0 rounded-2xl border-2 p-3 sm:p-4 shadow-md shadow-slate-300/35 ${isRequisitionIssuance ? 'border-[#a9b3e8] bg-[#eef0fd]/40 ring-2 ring-[#e0e4fa]' : 'border-slate-300/80 bg-white ring-1 ring-slate-900/5'}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="text-sm font-extrabold text-slate-900">Approved requisitions</h3>
                   <p className="mt-0.5 text-xs text-slate-600">Only fully reserved requests can be chosen.</p>
                 </div>
-                <span className="rounded-full bg-white px-2.5 py-1 text-[0.65rem] font-extrabold text-blue-800 ring-1 ring-blue-100">
+                <span className="rounded-full bg-white px-2.5 py-1 text-[0.65rem] font-extrabold text-[#182f74] ring-1 ring-[#e0e4fa]">
                   {readyRequisitions.length} ready
                 </span>
               </div>
@@ -1304,16 +1304,16 @@ export default function MainIssuance() {
                 <div className="min-w-0 flex-1">
                   {selectedPurchaseRequisitionId ? (
                     <>
-                      <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-blue-700">Selected request</p>
+                      <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-[#182f74]">Selected request</p>
                       <p className="mt-0.5 truncate text-sm font-black text-slate-900">{selectedReadyRequisitionDetails?.request.referenceNo || purchaseRequisitionReference || selectedPurchaseRequisitionId}</p>
                       <p className="mt-0.5 truncate text-xs font-semibold text-slate-700">{selectedReadyRequisitionDetails?.requesterName || (selectedEmployee ? employeeName(selectedEmployee) : 'Loading requester details…')}</p>
                       <p className="mt-0.5 truncate text-[0.68rem] text-slate-500">{selectedReadyRequisitionDetails?.department || selectedEmployee?.department || 'Approved requisition'}</p>
                       {selectedReadyRequisitionDetails && <div className="mt-2 flex flex-wrap gap-2 text-[0.62rem] font-bold text-slate-600">
                         <span className="rounded-md bg-slate-100 px-2 py-1">{selectedReadyRequisitionDetails.readyLineCount} ready item line{selectedReadyRequisitionDetails.readyLineCount === 1 ? '' : 's'}</span>
-                        <span className="rounded-md bg-blue-50 px-2 py-1 text-blue-800">{selectedReadyRequisitionDetails.reservedUnits} reserved unit{selectedReadyRequisitionDetails.reservedUnits === 1 ? '' : 's'}</span>
+                        <span className="rounded-md bg-[#eef0fd] px-2 py-1 text-[#182f74]">{selectedReadyRequisitionDetails.reservedUnits} reserved unit{selectedReadyRequisitionDetails.reservedUnits === 1 ? '' : 's'}</span>
                       </div>}
                       {selectedReadyRequisitionDetails && linesOf(selectedReadyRequisitionDetails.request).filter(purchaseLineReadyForIssuance).map((line) => (
-                        <div key={line.id} className="mt-3 rounded-lg border border-blue-100 bg-white px-3 py-2">
+                        <div key={line.id} className="mt-3 rounded-lg border border-[#e0e4fa] bg-white px-3 py-2">
                           <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-slate-500">Requester asked for</p>
                           <p className="mt-0.5 text-xs font-bold text-slate-800">{line.itemName} · Qty {line.requestedQuantity}</p>
                           <p className="mt-0.5 text-[0.68rem] leading-relaxed text-slate-600">{line.specifications || 'No specs written by the requester.'}</p>
@@ -1334,7 +1334,7 @@ export default function MainIssuance() {
                   aria-expanded={isRequisitionPickerOpen}
                   disabled={isSubmitting}
                   onClick={() => { setRequisitionSearch(''); setIsRequisitionPickerOpen(true) }}
-                  className={`shrink-0 rounded-xl px-4 py-2.5 text-xs font-extrabold transition disabled:cursor-not-allowed disabled:opacity-50 ${selectedPurchaseRequisitionId ? 'border border-blue-200 bg-white text-blue-700 hover:bg-blue-50' : 'bg-blue-700 text-white shadow-sm hover:bg-blue-800'}`}
+                  className={`shrink-0 rounded-xl px-4 py-2.5 text-xs font-extrabold transition disabled:cursor-not-allowed disabled:opacity-50 ${selectedPurchaseRequisitionId ? 'border border-[#c3c8f0] bg-white text-[#182f74] hover:bg-[#eef0fd]' : 'bg-[#182f74] text-white shadow-sm hover:bg-[#182f74]'}`}
                 >
                   {selectedPurchaseRequisitionId ? 'Change request' : 'Choose request with ready items'}
                 </button>
@@ -1356,7 +1356,7 @@ export default function MainIssuance() {
             >
               <header className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 px-4 py-4 sm:px-6">
                 <div className="min-w-0">
-                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Main issuance</p>
+                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Main issuance</p>
                   <h2 id="requisition-picker-title" className="mt-1 text-base font-black text-slate-900 sm:text-lg">Choose a request with ready items</h2>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600">Select a complete request. Requests with any item shortage stay out of this list.</p>
                 </div>
@@ -1373,10 +1373,10 @@ export default function MainIssuance() {
                     onChange={(event) => setRequisitionSearch(event.target.value)}
                     placeholder="Search request number, requester, or department"
                     disabled={isSubmitting}
-                    className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                    className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 outline-none focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]"
                   />
                 </label>
-                <span className="rounded-xl bg-blue-50 px-3.5 py-2.5 text-xs font-extrabold text-blue-900">{readyRequisitions.length} ready request{readyRequisitions.length === 1 ? '' : 's'}</span>
+                <span className="rounded-xl bg-[#eef0fd] px-3.5 py-2.5 text-xs font-extrabold text-[#152866]">{readyRequisitions.length} ready request{readyRequisitions.length === 1 ? '' : 's'}</span>
               </div>
 
               <div className="inventory-list-scrollbar min-h-0 flex-1 space-y-2 overflow-y-auto p-4 sm:p-6" role="group" aria-label="Requests with items ready for issuance">
@@ -1398,7 +1398,7 @@ export default function MainIssuance() {
                         selectPurchaseRequisition(request.id)
                         setIsRequisitionPickerOpen(false)
                       }}
-                      className={`w-full rounded-xl border-2 p-3.5 text-left shadow-sm transition disabled:cursor-not-allowed disabled:opacity-60 sm:p-4 ${isSelectedRequest ? 'border-blue-500 bg-blue-50/60 ring-2 ring-blue-100' : 'border-slate-300/80 bg-white hover:border-blue-300 hover:bg-blue-50/40'}`}
+                      className={`w-full rounded-xl border-2 p-3.5 text-left shadow-sm transition disabled:cursor-not-allowed disabled:opacity-60 sm:p-4 ${isSelectedRequest ? 'border-[#24409a] bg-[#eef0fd]/60 ring-2 ring-[#e0e4fa]' : 'border-slate-300/80 bg-white hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}
                     >
                       <span className="flex flex-wrap items-start justify-between gap-2">
                         <span className="min-w-0">
@@ -1406,13 +1406,13 @@ export default function MainIssuance() {
                           <span className="mt-0.5 block truncate text-xs font-semibold text-slate-700">{requesterName}</span>
                           <span className="mt-0.5 block truncate text-[0.68rem] text-slate-500">{department || request.requesterEmail}</span>
                         </span>
-                        <span className={`shrink-0 rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold ${isSelectedRequest ? 'bg-blue-600 text-white' : 'bg-emerald-50 text-emerald-800'}`}>
+                        <span className={`shrink-0 rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold ${isSelectedRequest ? 'bg-[#1e3a8a] text-white' : 'bg-emerald-50 text-emerald-800'}`}>
                           {isSelectedRequest ? 'Currently selected' : 'Ready to issue'}
                         </span>
                       </span>
                       <span className="mt-2.5 flex flex-wrap gap-2 text-[0.62rem] font-bold text-slate-600">
                         <span className="rounded-md bg-slate-100 px-2 py-1">{readyLines.length} ready item line{readyLines.length === 1 ? '' : 's'}</span>
-                        <span className="rounded-md bg-blue-50 px-2 py-1 text-blue-800">{reservedUnits} reserved unit{reservedUnits === 1 ? '' : 's'}</span>
+                        <span className="rounded-md bg-[#eef0fd] px-2 py-1 text-[#182f74]">{reservedUnits} reserved unit{reservedUnits === 1 ? '' : 's'}</span>
                       </span>
                     </button>
                   )
@@ -1467,7 +1467,7 @@ export default function MainIssuance() {
               </label>
               {selectedEmployee ? (
                 <>
-                  <div className="mt-2 rounded-xl border border-blue-100 bg-blue-50/70 px-3.5 py-2.5">
+                  <div className="mt-2 rounded-xl border border-[#e0e4fa] bg-[#eef0fd]/70 px-3.5 py-2.5">
                     <div className="flex items-start justify-between gap-3">
                       <p className="min-w-0 text-sm font-extrabold text-slate-900">{employeeName(selectedEmployee)}</p>
                       <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-extrabold ${selectedEmployee.status === 'Active' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}`}>
@@ -1481,7 +1481,7 @@ export default function MainIssuance() {
                     <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
                       <div className="min-w-0">
                         <h3 className="text-sm font-bold text-slate-900">{isRequisitionIssuance ? 'Items currently with this head' : 'Items issued to this employee'}</h3>
-                        <p className="mt-0.5 text-xs font-bold text-blue-700">
+                        <p className="mt-0.5 text-xs font-bold text-[#182f74]">
                           {isLoadingEmployeeItems
                             ? 'Loading employee items…'
                             : `${employeeIssuedItems.length} record${employeeIssuedItems.length === 1 ? '' : 's'} · ${employeeIssuedItems.reduce((total, item) => total + item.quantity, 0)} unit(s)`}
@@ -1492,7 +1492,7 @@ export default function MainIssuance() {
                         aria-expanded={showEmployeeItems}
                         aria-controls="employee-issued-items-list"
                         onClick={() => setShowEmployeeItems((visible) => !visible)}
-                        className="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-800 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800"
+                        className="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-800 transition hover:border-[#a9b3e8] hover:bg-[#eef0fd] hover:text-[#182f74]"
                       >
                         {showEmployeeItems ? 'Hide items' : 'View items'}
                       </button>
@@ -1507,7 +1507,7 @@ export default function MainIssuance() {
                             <div className="min-w-0">
                               <p className="truncate text-sm font-extrabold text-slate-900">{item.name}</p>
                               <p className="mt-0.5 text-xs font-semibold text-slate-600">{item.code} · {item.condition} · {item.assignedOn}</p>
-                              <span className="mt-1 inline-flex rounded-md bg-blue-100 px-2 py-0.5 text-xs font-extrabold text-blue-800">
+                              <span className="mt-1 inline-flex rounded-md bg-[#e0e4fa] px-2 py-0.5 text-xs font-extrabold text-[#182f74]">
                                 {item.trackingMode === 'individual' ? 'Individually tracked item' : item.issueBehavior === 'consumable' ? 'Consumable stock' : 'Reusable item · Borrowing workflow'}
                               </span>
                             </div>
@@ -1581,7 +1581,7 @@ export default function MainIssuance() {
                       aria-pressed={isActive}
                       disabled={isSubmitting}
                       onClick={() => { setInventoryTypeFilter(option.value); setInventoryPage(1) }}
-                      className={`min-w-0 rounded-xl border-2 px-3 py-2.5 text-left shadow-sm transition disabled:opacity-60 ${isActive ? 'border-blue-400 bg-blue-50 ring-2 ring-blue-100' : 'border-slate-300/80 bg-white hover:border-blue-300 hover:bg-blue-50/40'}`}
+                      className={`min-w-0 rounded-xl border-2 px-3 py-2.5 text-left shadow-sm transition disabled:opacity-60 ${isActive ? 'border-[#8b98de] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : 'border-slate-300/80 bg-white hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}
                     >
                       <span className="block text-xs font-extrabold leading-snug text-slate-900">{option.label}</span>
                       <span className="mt-1 block text-[0.65rem] font-semibold text-slate-500">{inventoryTypeCounts[option.value].toLocaleString()} available</span>
@@ -1615,23 +1615,23 @@ export default function MainIssuance() {
                         aria-pressed={isSelected}
                         disabled={isSubmitting || isRequisitionIssuance}
                         onClick={() => toggleInventoryGroup(group.entries.map((entry) => entry.item))}
-                        className={`rounded-xl border-2 p-3 text-left shadow-sm transition disabled:opacity-60 ${isFullySelected ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-100' : isSelected ? 'border-amber-300 bg-amber-50/60' : 'border-slate-300/80 bg-white hover:border-blue-300 hover:bg-blue-50/40'}`}
+                        className={`rounded-xl border-2 p-3 text-left shadow-sm transition disabled:opacity-60 ${isFullySelected ? 'border-[#24409a] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : isSelected ? 'border-amber-300 bg-amber-50/60' : 'border-slate-300/80 bg-white hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}
                       >
                         <span className="flex items-start justify-between gap-3">
                           <span className="min-w-0">
                             <span title={item.description} className="block truncate text-sm font-extrabold text-slate-900">{item.description || item.itemName}</span>
-                            <span className="mt-0.5 block truncate text-xs font-bold text-blue-700">{item.itemName}</span>
+                            <span className="mt-0.5 block truncate text-xs font-bold text-[#182f74]">{item.itemName}</span>
                             <span title={itemCodes.join(' · ')} className="mt-1 block truncate text-xs text-slate-500">{itemCodes.join(' · ')} · {item.category}</span>
                           </span>
                           <span className="flex shrink-0 flex-col items-end gap-1">
                             <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-extrabold text-slate-800">×{group.availableQuantity}</span>
-                            <span className={`rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold ${isFullySelected ? 'bg-blue-600 text-white' : isSelected ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-800'}`}>
+                            <span className={`rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold ${isFullySelected ? 'bg-[#1e3a8a] text-white' : isSelected ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-800'}`}>
                               {isFullySelected ? 'Selected' : isSelected ? `${selectedQuantity} selected` : 'Select'}
                             </span>
                           </span>
                         </span>
                         <span className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-700">
-                          <span className={`rounded-md px-1.5 py-0.5 font-extrabold ${itemType === 'individual' ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800'}`}>
+                          <span className={`rounded-md px-1.5 py-0.5 font-extrabold ${itemType === 'individual' ? 'bg-[#e0e4fa] text-[#182f74]' : 'bg-emerald-100 text-emerald-800'}`}>
                             {itemTypeLabel}
                           </span>
                           <span>{groupConditionSummary}</span>
@@ -1689,7 +1689,7 @@ export default function MainIssuance() {
               description={isShowingSentBatch ? 'Track the record or start another transaction.' : isRequisitionIssuance ? 'Check the recipients and record the handover.' : isConsumableIssue ? 'Confirm the employee and consumable quantities.' : 'Confirm the employee, approved items, and quantities.'}
             >
               {!isShowingSentBatch && (
-                <span className="shrink-0 rounded-full bg-blue-100 px-2.5 py-1 text-xs font-extrabold text-blue-800">
+                <span className="shrink-0 rounded-full bg-[#e0e4fa] px-2.5 py-1 text-xs font-extrabold text-[#182f74]">
                   {selectedItemGroups.length} item type{selectedItemGroups.length === 1 ? '' : 's'} · {selectedUnitCount} unit{selectedUnitCount === 1 ? '' : 's'}
                 </span>
               )}
@@ -1705,11 +1705,11 @@ export default function MainIssuance() {
                 </div>
 
                 {isRequisitionIssuance && selectedItems.length > 0 && <>
-                  <section className="mt-3 rounded-xl border border-blue-200 bg-blue-50/50 p-3" aria-label="Actual staff recipient assignment summary">
+                  <section className="mt-3 rounded-xl border border-[#c3c8f0] bg-[#eef0fd]/50 p-3" aria-label="Actual staff recipient assignment summary">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h3 className="text-sm font-extrabold text-blue-950">Actual employee assignments</h3>
-                        <p className="mt-0.5 text-[0.68rem] leading-relaxed text-blue-900">Assign each unit to the employee who will use it.</p>
+                        <h3 className="text-sm font-extrabold text-[#152866]">Actual employee assignments</h3>
+                        <p className="mt-0.5 text-[0.68rem] leading-relaxed text-[#152866]">Assign each unit to the employee who will use it.</p>
                       </div>
                       <span className={`shrink-0 rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold ${isRecipientAssignmentComplete ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}`}>
                         {isRecipientAssignmentComplete ? 'Assignments ready' : 'Assignment needed'}
@@ -1722,13 +1722,13 @@ export default function MainIssuance() {
                         type="button"
                         disabled={isSubmitting}
                         onClick={() => { setRecipientEmployeeSearch(''); setIsRecipientAssignmentOpen(true) }}
-                        className="rounded-lg bg-blue-700 px-3.5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-lg bg-[#182f74] px-3.5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {isRecipientAssignmentComplete ? 'Review / edit assignments' : 'Assign actual employees'}
                       </button>
                     </div>
                     <div className="mt-2 h-2 overflow-hidden rounded-full bg-white" role="progressbar" aria-label="Recipient assignment progress" aria-valuemin={0} aria-valuemax={selectedUnitCount} aria-valuenow={Math.min(assignedRecipientUnitCount, selectedUnitCount)}>
-                      <div className={`h-full rounded-full transition-all ${isRecipientAssignmentComplete ? 'bg-emerald-500' : 'bg-blue-500'}`} style={{ width: `${selectedUnitCount > 0 ? Math.min((assignedRecipientUnitCount / selectedUnitCount) * 100, 100) : 0}%` }} />
+                      <div className={`h-full rounded-full transition-all ${isRecipientAssignmentComplete ? 'bg-emerald-500' : 'bg-[#24409a]'}`} style={{ width: `${selectedUnitCount > 0 ? Math.min((assignedRecipientUnitCount / selectedUnitCount) * 100, 100) : 0}%` }} />
                     </div>
                     {recipientCrossCheckFailed && <p role="alert" className="mt-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[0.68rem] font-bold text-rose-800">Could not check one or more employees’ current assignments. Refresh Main Issuance and retry before issuing.</p>}
                   </section>
@@ -1747,7 +1747,7 @@ export default function MainIssuance() {
                       >
                         <header className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-white px-4 py-4 sm:px-7">
                           <div className="min-w-0">
-                            <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Staff distribution</p>
+                            <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Staff distribution</p>
                             <h2 id="recipient-assignment-title" className="mt-1 text-base font-black text-slate-900 sm:text-lg">Assign items to actual employees</h2>
                             <p className="mt-1 text-sm text-slate-600">{selectedEmployee ? `Hand-over to ${employeeName(selectedEmployee)}. Assign each unit to its user.` : 'Assign each unit to its user.'}</p>
                           </div>
@@ -1765,10 +1765,10 @@ export default function MainIssuance() {
                                 onChange={(event) => setRecipientEmployeeSearch(event.target.value)}
                                 placeholder="Search by name, employee code, email, or position"
                                 disabled={isSubmitting}
-                                className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                                className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 outline-none focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]"
                               />
                             </label>
-                            <div className="rounded-xl bg-blue-50 px-3.5 py-2.5 text-xs font-extrabold text-blue-900">
+                            <div className="rounded-xl bg-[#eef0fd] px-3.5 py-2.5 text-xs font-extrabold text-[#152866]">
                               {assignedRecipientUnitCount} / {selectedUnitCount} units assigned · {recipientEmployeeCodes.length} employee{recipientEmployeeCodes.length === 1 ? '' : 's'}
                             </div>
                           </div>
@@ -1786,7 +1786,7 @@ export default function MainIssuance() {
                               return <article key={`recipient-${group.key}`} className="rounded-2xl border-2 border-slate-300/80 bg-white p-4 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-5">
                                 <div className="flex flex-wrap items-start justify-between gap-2">
                                   <div className="min-w-0">
-                                    <p className="text-sm font-extrabold text-slate-900">{item.itemName || item.description} <span className="text-blue-700">×{quantity}</span></p>
+                                    <p className="text-sm font-extrabold text-slate-900">{item.itemName || item.description} <span className="text-[#182f74]">×{quantity}</span></p>
                                     {(() => {
                                       const descriptions = new Map<string, number>()
                                       group.entries.forEach((entry) => {
@@ -1799,7 +1799,7 @@ export default function MainIssuance() {
                                   <span className={`shrink-0 rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold ${allocationIsComplete ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}`}>{allocatedTotal} / {quantity} assigned</span>
                                 </div>
                                 {(designatedRecipientsByItem[group.entries[0]?.item.id] || []).length > 0 && <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.68rem] text-slate-600">
-                                  <span className="font-extrabold text-blue-700">Requester designated:</span>
+                                  <span className="font-extrabold text-[#182f74]">Requester designated:</span>
                                   {(designatedRecipientsByItem[group.entries[0]?.item.id] || []).map((recipient, recipientIndex) => <span key={`${recipient.employeeCode}-${recipientIndex}`} className="font-semibold text-slate-800">{recipient.destinationType === 'department_location' ? recipient.useLocation || 'Designated room' : recipient.employeeName || recipient.employeeCode} · {recipient.quantity}</span>)}
                                 </p>}
                                 <div className="mt-3 space-y-2.5">
@@ -1816,16 +1816,16 @@ export default function MainIssuance() {
                                     ]
                                     return <div key={`${group.key}-${allocation.employeeCode || 'unassigned'}-${allocationIndex}`} className="rounded-xl border-2 border-slate-200 bg-slate-50/60 p-3.5">
                                       <div className="flex flex-wrap items-center gap-2">
-                                        <select value={allocation.employeeCode} disabled={isSubmitting} aria-label="Actual employee" onChange={(event) => updateGroupRecipientAllocation(group, allocationIndex, 'employeeCode', event.target.value)} className="h-11 min-w-0 flex-1 basis-56 rounded-xl border-2 border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+                                        <select value={allocation.employeeCode} disabled={isSubmitting} aria-label="Actual employee" onChange={(event) => updateGroupRecipientAllocation(group, allocationIndex, 'employeeCode', event.target.value)} className="h-11 min-w-0 flex-1 basis-56 rounded-xl border-2 border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 outline-none focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]">
                                             <option value="">Select employee</option>
                                             {allocation.employeeCode && !assignableEmployees.some((employee) => employee.id === allocation.employeeCode) && <option value={allocation.employeeCode} disabled>Unavailable employee · {allocation.employeeCode} · choose another</option>}
                                             {matchingOptions.map((employee) => <option key={employee.id} value={employee.id} disabled={allocations.some((row, rowIndex) => rowIndex !== allocationIndex && recipientAllocationIdentity(row) === recipientAllocationIdentity({ ...allocation, employeeCode: employee.id }))}>{employee.id === selectedEmployee?.id ? `${employeeName(employee)} · Head / department stock` : `${employeeName(employee)} · ${employee.id} · ${employee.position}`}</option>)}
                                         </select>
-                                        <input type="number" min="1" max={maxAllocation} step="1" aria-label="Quantity" value={allocation.quantity} disabled={isSubmitting} onChange={(event) => updateGroupRecipientAllocation(group, allocationIndex, 'quantity', event.target.value)} className="h-11 w-20 rounded-xl border-2 border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                                        <input type="number" min="1" max={maxAllocation} step="1" aria-label="Quantity" value={allocation.quantity} disabled={isSubmitting} onChange={(event) => updateGroupRecipientAllocation(group, allocationIndex, 'quantity', event.target.value)} className="h-11 w-20 rounded-xl border-2 border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 outline-none focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]" />
                                         <button type="button" disabled={isSubmitting || allocations.length <= 1} onClick={() => removeGroupRecipientAllocation(group, allocationIndex)} className="h-11 rounded-xl border-2 border-rose-200 bg-white px-4 text-xs font-extrabold text-rose-600 hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-40">Remove</button>
                                       </div>
                                       <div className="mt-2 flex flex-wrap gap-2">
-                                        <input value={allocation.location} maxLength={200} disabled={isSubmitting} aria-label="Actual use location" onChange={(event) => updateGroupRecipientAllocation(group, allocationIndex, 'location', event.target.value)} placeholder="Actual use location (optional)" className="h-11 min-w-0 flex-1 basis-56 rounded-xl border-2 border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-900 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                                        <input value={allocation.location} maxLength={200} disabled={isSubmitting} aria-label="Actual use location" onChange={(event) => updateGroupRecipientAllocation(group, allocationIndex, 'location', event.target.value)} placeholder="Actual use location (optional)" className="h-11 min-w-0 flex-1 basis-56 rounded-xl border-2 border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-900 outline-none focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]" />
                                       </div>
                                       {allocation.employeeCode && (recipientAssignmentErrors[allocation.employeeCode] || recipientIsPending || sameItemAssignments.length > 0) && <p className={`mt-2 text-[0.68rem] font-semibold ${recipientAssignmentErrors[allocation.employeeCode] ? 'text-rose-700' : 'text-amber-800'}`}>
                                         {recipientAssignmentErrors[allocation.employeeCode]
@@ -1843,7 +1843,7 @@ export default function MainIssuance() {
                                     </div>
                                   })}
                                 </div>
-                                <button type="button" disabled={isSubmitting || allocatedTotal >= quantity || !filteredAssignableEmployees.some((employee) => !allocations.some((allocation) => allocation.employeeCode === employee.id))} onClick={() => addGroupRecipientAllocation(group)} className="mt-2.5 rounded-lg border border-blue-200 px-3 py-2.5 text-xs font-extrabold text-blue-700 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50">+ Add employee</button>
+                                <button type="button" disabled={isSubmitting || allocatedTotal >= quantity || !filteredAssignableEmployees.some((employee) => !allocations.some((allocation) => allocation.employeeCode === employee.id))} onClick={() => addGroupRecipientAllocation(group)} className="mt-2.5 rounded-lg border border-[#c3c8f0] px-3 py-2.5 text-xs font-extrabold text-[#182f74] hover:bg-[#eef0fd] disabled:cursor-not-allowed disabled:opacity-50">+ Add employee</button>
                               </article>
                             })}
                           </div>
@@ -1857,7 +1857,7 @@ export default function MainIssuance() {
                             type="button"
                             disabled={isSubmitting || !isRecipientAssignmentComplete}
                             onClick={() => setIsRecipientAssignmentOpen(false)}
-                            className="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600"
+                            className="rounded-xl bg-[#1e3a8a] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#182f74] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600"
                           >
                             Done
                           </button>
@@ -1872,14 +1872,14 @@ export default function MainIssuance() {
                   <div className="mt-3 min-h-0 grow xl:basis-56">
                     <div className="mb-2 flex items-center justify-between gap-2">
                       <h3 className="text-xs font-extrabold text-slate-800">Issuance summary</h3>
-                      <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[0.62rem] font-extrabold text-blue-800">{selectedItemGroups.length} item group{selectedItemGroups.length === 1 ? '' : 's'} · {selectedUnitCount} unit{selectedUnitCount === 1 ? '' : 's'}</span>
+                      <span className="rounded-full bg-[#eef0fd] px-2.5 py-1 text-[0.62rem] font-extrabold text-[#182f74]">{selectedItemGroups.length} item group{selectedItemGroups.length === 1 ? '' : 's'} · {selectedUnitCount} unit{selectedUnitCount === 1 ? '' : 's'}</span>
                     </div>
                     <ul className="inventory-list-scrollbar max-h-96 divide-y divide-slate-200 overflow-y-auto rounded-xl border border-slate-200 px-3 xl:max-h-72">
                       {selectedItemGroups.map((group) => (
                         <li key={`summary-${group.key}`} className="py-3">
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <p className="text-sm font-extrabold text-slate-900">{group.item.itemName || group.item.description} <span className="text-blue-700">×{group.quantity}</span></p>
+                              <p className="text-sm font-extrabold text-slate-900">{group.item.itemName || group.item.description} <span className="text-[#182f74]">×{group.quantity}</span></p>
                               {(() => {
                                 const descriptions = new Map<string, number>()
                                 group.entries.forEach((entry) => {
@@ -1888,7 +1888,7 @@ export default function MainIssuance() {
                                 })
                                 return [...descriptions].map(([text, quantity]) => <p key={text} className="mt-1 wrap-break-word text-xs font-semibold text-slate-600">{text}{descriptions.size > 1 ? ` · ${quantity} unit${quantity === 1 ? '' : 's'}` : ''}</p>)
                               })()}
-                              <p className="mt-1 text-[0.65rem] font-bold text-blue-700">{isRequisitionIssuance ? 'Approved requisition quantity · unit records and barcodes remain separate' : 'Consumable stock · issued immediately'}</p>
+                              <p className="mt-1 text-[0.65rem] font-bold text-[#182f74]">{isRequisitionIssuance ? 'Approved requisition quantity · unit records and barcodes remain separate' : 'Consumable stock · issued immediately'}</p>
                               {isRequisitionIssuance && (() => {
                                 const lineIds = new Set(group.entries.map((entry) => purchaseRequisitionLineIds[entry.item.id]).filter(Boolean))
                                 const lines = selectedReadyRequisitionDetails ? linesOf(selectedReadyRequisitionDetails.request) : []
@@ -1920,7 +1920,7 @@ export default function MainIssuance() {
                                       setSelectedQuantities((current) => ({ ...current, [item.id]: event.target.value }))
                                       setSubmittedBatch(null)
                                     }}
-                                    className="h-9 w-20 rounded-lg border border-slate-300 bg-white px-2 text-sm font-semibold text-slate-900 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                                    className="h-9 w-20 rounded-lg border border-slate-300 bg-white px-2 text-sm font-semibold text-slate-900 outline-none focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]"
                                   />
                                 </span>
                               </label>
@@ -1959,12 +1959,12 @@ export default function MainIssuance() {
                 <button
                   type="submit"
                   disabled={isLoading || isSubmitting || !selectedEmployee || selectedItems.length === 0 || hasInvalidQuantity || hasMixedItemTypes || invalidRecipientAllocation || recipientCrossCheckPending || recipientCrossCheckFailed || Boolean(loadError)}
-                  className="mt-3 w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-extrabold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-700 disabled:shadow-none"
+                  className="mt-3 w-full rounded-xl bg-[#1e3a8a] px-4 py-3 text-sm font-extrabold text-white shadow-md shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-700 disabled:shadow-none"
                 >
                   {isSubmitting ? 'Recording...' : `${isPerUnitPickup ? 'Record handover' : 'Issue consumable stock'} (${selectedUnitCount} unit${selectedUnitCount === 1 ? '' : 's'})`}
                 </button>
                 {nextStepHint ? (
-                  <p className="mt-2 text-center text-sm font-bold text-blue-800">{nextStepHint}</p>
+                  <p className="mt-2 text-center text-sm font-bold text-[#182f74]">{nextStepHint}</p>
                 ) : (
                   <p className="mt-2 text-xs leading-relaxed text-slate-600">
                     {isPerUnitPickup
@@ -2011,12 +2011,12 @@ export default function MainIssuance() {
                 {isStaffDistributionBatch && <div className="mt-3">
                   <h4 className="mb-2 text-xs font-extrabold uppercase tracking-wide text-emerald-950">Print steps</h4>
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <article className="flex flex-col justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50/70 p-3">
+                    <article className="flex flex-col justify-between gap-3 rounded-lg border border-[#c3c8f0] bg-[#eef0fd]/70 p-3">
                       <div className="flex items-start gap-2.5">
-                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-blue-700 text-xs font-black text-white">1</span>
+                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#182f74] text-xs font-black text-white">1</span>
                         <div><p className="text-sm font-extrabold text-slate-900">Recipient sheet</p><p className="mt-0.5 text-xs text-slate-600">Staff assignments and handover.</p></div>
                       </div>
-                      <button type="button" onClick={() => { if (!printRecipientSheet(submittedBatch, purchaseRequisitionReference)) setBatchDetailsError('Allow pop-ups to print the recipient sheet.') }} className="self-start rounded-lg bg-blue-700 px-3 py-2 text-xs font-extrabold text-white hover:bg-blue-800">Print sheet</button>
+                      <button type="button" onClick={() => { if (!printRecipientSheet(submittedBatch, purchaseRequisitionReference)) setBatchDetailsError('Allow pop-ups to print the recipient sheet.') }} className="self-start rounded-lg bg-[#182f74] px-3 py-2 text-xs font-extrabold text-white hover:bg-[#182f74]">Print sheet</button>
                     </article>
                     <article className="flex flex-col justify-between gap-3 rounded-lg border border-emerald-200 bg-white p-3">
                       <div className="flex items-start gap-2.5">
@@ -2033,15 +2033,15 @@ export default function MainIssuance() {
                 {submittedBatch.status === 'Issued' && submittedBatch.items.every((item) => item.trackingMode === 'quantity' && item.issueBehavior === 'returnable') && <p className="mt-3 text-xs leading-relaxed text-emerald-900">{submittedBatch.borrowDetails ? `Borrowing saved · return by ${formatBorrowDateTime(submittedBatch.borrowDetails.expectedReturnAt)}.` : 'Borrowing saved.'}</p>}
                 {submittedBatch.status === 'Issued' && submittedBatch.items.every((item) => item.trackingMode === 'quantity' && item.issueBehavior === 'consumable') && <p className="mt-3 text-xs leading-relaxed text-emerald-900">Stock deducted. No barcode or employee action needed.</p>}
                 {submittedBatch.status === 'Issued' && isIndividualTrackedBatch && !isStaffDistributionBatch && <p className="mt-3 text-xs leading-relaxed text-emerald-900">Handover recorded. Print and attach the barcode labels before pickup.</p>}
-                {submittedBatch.status === 'Pending' && !submittedBatch.requesterAccountLinked && submittedBatch.items.every((item) => item.trackingMode === 'individual') && <fieldset className="mt-4 rounded-xl border border-blue-200 bg-white p-3.5">
-                  <legend className="px-1 text-xs font-extrabold uppercase tracking-wide text-blue-900">Record signed handover</legend>
+                {submittedBatch.status === 'Pending' && !submittedBatch.requesterAccountLinked && submittedBatch.items.every((item) => item.trackingMode === 'individual') && <fieldset className="mt-4 rounded-xl border border-[#c3c8f0] bg-white p-3.5">
+                  <legend className="px-1 text-xs font-extrabold uppercase tracking-wide text-[#152866]">Record signed handover</legend>
                   <p className="text-xs leading-relaxed text-slate-600">Complete after physical pickup.</p>
                   <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
                     <label className="block"><span className="mb-1.5 block text-xs font-bold text-slate-700">Handover method</span><select value={handoverMethod} onChange={(event) => setHandoverMethod(event.target.value as 'signed_receipt' | 'authorized_handover')} disabled={isRecordingHandover} className={fieldControlClass}><option value="signed_receipt">Signed receipt</option><option value="authorized_handover">Authorized handover</option></select></label>
                     <label className="block"><span className="mb-1.5 block text-xs font-bold text-slate-700">{handoverMethod === 'signed_receipt' ? 'Receipt reference' : 'Authorized recipient name'}</span><input value={handoverReference} onChange={(event) => setHandoverReference(event.target.value)} maxLength={200} required disabled={isRecordingHandover} className={fieldControlClass} placeholder={handoverMethod === 'signed_receipt' ? 'e.g. signed form no.' : 'Name of person who received the unit'} /></label>
                   </div>
                   {handoverError && <p role="alert" className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700">{handoverError}</p>}
-                  <button type="button" disabled={isRecordingHandover || !handoverReference.trim()} onClick={() => void recordManualHandover()} className="mt-3 rounded-lg bg-blue-700 px-3.5 py-2.5 text-xs font-extrabold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50">{isRecordingHandover ? 'Saving...' : 'Record handover'}</button>
+                  <button type="button" disabled={isRecordingHandover || !handoverReference.trim()} onClick={() => void recordManualHandover()} className="mt-3 rounded-lg bg-[#182f74] px-3.5 py-2.5 text-xs font-extrabold text-white hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50">{isRecordingHandover ? 'Saving...' : 'Record handover'}</button>
                 </fieldset>}
                 {submittedBatch.status === 'Issued' && expectedLabelCount > 0 && !hasCompleteLabelSet && <p role="alert" className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-950">Labels incomplete ({generatedLabels.length}/{expectedLabelCount}). Refresh status before printing.</p>}
                 {batchDetailsError && <p role="alert" className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800">{batchDetailsError}</p>}

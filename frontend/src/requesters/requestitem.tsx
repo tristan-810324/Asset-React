@@ -175,7 +175,7 @@ const categoryOf = (asset: CatalogAsset) => asset.category || 'Uncategorized'
 // Borrowing must name the exact stock record, so borrowable items are never merged.
 const variantKey = (asset: CatalogAsset) => canBorrow(asset) ? `item:${asset.id}` : `model:${categoryOf(asset)}|${asset.name.trim().toLowerCase()}|${asset.description.trim().toLowerCase()}`
 const inStockCount = (assets: CatalogAsset[]) => assets.filter((asset) => asset.availableQuantity > 0).length
-const tileClass = 'group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-blue-200 hover:bg-blue-50/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-100'
+const tileClass = 'group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-[#c3c8f0] hover:bg-[#eef0fd]/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]'
 
 function groupAssets(assets: CatalogAsset[], keyOf: (asset: CatalogAsset) => string) {
   const groups = new Map<string, CatalogAsset[]>()
@@ -225,7 +225,7 @@ type RequestStepStatus = 'done' | 'current' | 'upcoming'
 
 const requestStepStyles: Record<RequestStepStatus, { badge: string; label: string; suffix: string }> = {
   done: { badge: 'bg-emerald-600 text-white', label: 'text-emerald-700', suffix: ' · Done' },
-  current: { badge: 'bg-blue-600 text-white ring-4 ring-blue-100', label: 'text-blue-700', suffix: '' },
+  current: { badge: 'bg-[#1e3a8a] text-white ring-4 ring-[#e0e4fa]', label: 'text-[#1e3a8a]', suffix: '' },
   upcoming: { badge: 'bg-slate-200 text-slate-700', label: 'text-slate-600', suffix: '' },
 }
 
@@ -257,7 +257,7 @@ function RequestStepHeader({ step, total = 3, status, titleId, title, descriptio
 }
 
 const formCardClass = 'rounded-2xl border-2 border-slate-300/80 bg-white p-4 sm:p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5'
-const addButtonClass = 'shrink-0 rounded-xl border border-blue-200 bg-white px-3.5 py-2 text-xs font-extrabold text-blue-700 transition hover:bg-blue-50'
+const addButtonClass = 'shrink-0 rounded-xl border border-[#c3c8f0] bg-white px-3.5 py-2 text-xs font-extrabold text-[#1e3a8a] transition hover:bg-[#eef0fd]'
 const removeButtonClass = 'h-12 shrink-0 rounded-xl border border-rose-100 bg-white px-4 text-xs font-extrabold text-rose-600 transition hover:bg-rose-50'
 
 // A titled group inside a request form. The optional action sits at the top right of the group.
@@ -276,8 +276,8 @@ function FormGroup({ title, hint, action, children }: { title: string; hint?: st
   )
 }
 
-const inputClass = 'h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base font-medium text-slate-900 shadow-sm outline-none transition placeholder:font-medium placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100'
-const textareaClass = 'min-h-20 w-full resize-y rounded-xl border-2 border-slate-300 bg-white px-4 py-2.5 text-base font-medium text-slate-900 shadow-sm outline-none transition placeholder:font-medium placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100'
+const inputClass = 'h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base font-medium text-slate-900 shadow-sm outline-none transition placeholder:font-medium placeholder:text-slate-400 hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]'
+const textareaClass = 'min-h-20 w-full resize-y rounded-xl border-2 border-slate-300 bg-white px-4 py-2.5 text-base font-medium text-slate-900 shadow-sm outline-none transition placeholder:font-medium placeholder:text-slate-400 hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]'
 
 function plannedDestinationType(_value: unknown): PlannedDistributionDestination {
   return 'department_location'
@@ -330,14 +330,14 @@ function ItemKindDialog({ current, onChoose, onClose }: { current: string; onCho
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-slate-900/50 p-4 backdrop-blur-[2px]" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-labelledby="item-kind-title" onClick={(event) => event.stopPropagation()} className="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl shadow-slate-900/25 sm:p-8">
-        <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-blue-700">Request type</p>
+        <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1e3a8a]">Request type</p>
         <h2 id="item-kind-title" className="mt-2 text-2xl font-black tracking-tight text-slate-900">Is this request for consumables or per-unit items?</h2>
         <p className="mt-2 text-base text-slate-600">A request can hold only one kind.</p>
         <div role="radiogroup" aria-label="Item type" className="mt-6 grid gap-4 sm:grid-cols-2">
           {options.map((option) => {
             const isSelected = selected === option.kind
-            return <button key={option.kind} type="button" role="radio" aria-checked={isSelected} onClick={() => setSelected(option.kind)} className={`flex flex-col items-start rounded-2xl border-2 p-5 text-left transition ${isSelected ? 'border-blue-600 bg-blue-50 ring-4 ring-blue-100' : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'}`}>
-              <span className={`grid h-12 w-12 place-items-center rounded-xl ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
+            return <button key={option.kind} type="button" role="radio" aria-checked={isSelected} onClick={() => setSelected(option.kind)} className={`flex flex-col items-start rounded-2xl border-2 p-5 text-left transition ${isSelected ? 'border-[#1e3a8a] bg-[#eef0fd] ring-4 ring-[#e0e4fa]' : 'border-slate-200 bg-white hover:border-[#a9b3e8] hover:bg-slate-50'}`}>
+              <span className={`grid h-12 w-12 place-items-center rounded-xl ${isSelected ? 'bg-[#1e3a8a] text-white' : 'bg-slate-100 text-slate-600'}`}>
                 <svg aria-hidden="true" className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{option.icon}</svg>
               </span>
               <span className="mt-4 text-lg font-extrabold text-slate-900">{option.title}</span>
@@ -347,7 +347,7 @@ function ItemKindDialog({ current, onChoose, onClose }: { current: string; onCho
         </div>
         <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <button type="button" onClick={onClose} className="h-12 rounded-xl border-2 border-slate-300 bg-white px-6 text-sm font-extrabold text-slate-700 hover:bg-slate-50">Cancel</button>
-          <button type="button" disabled={!selected} onClick={() => { if (selected) onChoose(selected) }} className="h-12 rounded-xl bg-blue-600 px-6 text-sm font-extrabold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">Continue</button>
+          <button type="button" disabled={!selected} onClick={() => { if (selected) onChoose(selected) }} className="h-12 rounded-xl bg-[#1e3a8a] px-6 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50">Continue</button>
         </div>
       </div>
     </div>
@@ -872,17 +872,17 @@ function RequestItemContent() {
   const equipmentRows = (form.equipment ?? []) as FormRow[]
   const chosenVenue = venueOptions.find((option) => option.id === String(form.venueChoice || ''))
   if (!type) {
-    return <div><a href="/requester/request-center" className="text-sm font-extrabold text-blue-700 hover:underline">Back to Request Center</a></div>
+    return <div><a href="/requester/request-center" className="text-sm font-extrabold text-[#1e3a8a] hover:underline">Back to Request Center</a></div>
   }
 
   return (
     <div>
       <div className="mx-auto max-w-4xl">
-        <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
-          <div className="relative"><span className="inline-flex items-center gap-2 rounded-full border border-blue-200/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> {unifiedItemRequest ? 'Item request' : 'New school request'}</span><h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">{unifiedItemRequest ? 'Request item for issuance' : REQUEST_TYPE_LABELS[type]}</h1><p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-blue-100">{unifiedItemRequest || type === 'PURCHASE_REQUISITION' ? 'Request department items. GSO checks stock and decides whether to issue or purchase them.' : type === 'BORROWING' ? 'Borrow reusable items and confirm when you will return them.' : type === 'JOB_REQUEST' ? 'Choose a category and tell us where the problem is.' : 'Complete the form below. GSO will review your request.'}</p></div>
+        <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+          
+          <div className="relative"><span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#dbe2ff]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> {unifiedItemRequest ? 'Item request' : 'New school request'}</span><h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">{unifiedItemRequest ? 'Request item for issuance' : REQUEST_TYPE_LABELS[type]}</h1><p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#dbe2ff]">{unifiedItemRequest || type === 'PURCHASE_REQUISITION' ? 'Request department items. GSO checks stock and decides whether to issue or purchase them.' : type === 'BORROWING' ? 'Borrow reusable items and confirm when you will return them.' : type === 'JOB_REQUEST' ? 'Choose a category and tell us where the problem is.' : 'Complete the form below. GSO will review your request.'}</p></div>
         </section>
-        <a href="/requester/request-center" className="inline-flex items-center gap-2 text-xs font-extrabold text-blue-700 hover:underline">← Request Center</a>
+        <a href="/requester/request-center" className="inline-flex items-center gap-2 text-xs font-extrabold text-[#1e3a8a] hover:underline">← Request Center</a>
         <form onSubmit={onSubmit} className="mt-4 space-y-3">
           {(type === 'BORROWING' || type === 'PURCHASE_REQUISITION') && <section className="rounded-2xl border-2 border-slate-300/80 bg-white p-4 sm:p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5"><ProgressPath steps={type === 'BORROWING' ? ['Items', 'Borrow details', 'Review'] : requestNeedsDetails ? ['Items', 'Details', 'Review'] : ['Items', 'Review']} current={(type === 'BORROWING' ? borrowingCurrentStep : requestCurrentStep) - 1} /></section>}
           {type === 'BORROWING' && <>
@@ -898,11 +898,11 @@ function RequestItemContent() {
               </RequestStepHeader>
               {catalogError && <p role="alert" className="mt-4 rounded-xl bg-rose-50 p-3 text-xs font-bold text-rose-700">{catalogError}</p>}
               {!catalogLoaded && <p className="mt-4 rounded-xl bg-slate-50 p-4 text-xs font-bold text-slate-500">Loading the catalog…</p>}
-              {catalogLoaded && searching && <p className="mt-4 text-xs font-semibold text-slate-500">{visibleCatalog.length} result{visibleCatalog.length === 1 ? '' : 's'} for “{search.trim()}” · <button type="button" onClick={() => setSearch('')} className="font-extrabold text-blue-700 hover:underline">Clear search</button></p>}
+              {catalogLoaded && searching && <p className="mt-4 text-xs font-semibold text-slate-500">{visibleCatalog.length} result{visibleCatalog.length === 1 ? '' : 's'} for “{search.trim()}” · <button type="button" onClick={() => setSearch('')} className="font-extrabold text-[#1e3a8a] hover:underline">Clear search</button></p>}
               {catalogLoaded && !searching && category && <nav aria-label="Catalog location" className="mt-4 flex flex-wrap items-center gap-1.5 text-xs font-bold">
-                <button type="button" onClick={() => { setCategory(''); setItemName('') }} className="text-blue-700 hover:underline">All categories</button>
+                <button type="button" onClick={() => { setCategory(''); setItemName('') }} className="text-[#1e3a8a] hover:underline">All categories</button>
                 <span className="text-slate-300" aria-hidden="true">/</span>
-                {itemName ? <button type="button" onClick={() => setItemName('')} className="text-blue-700 hover:underline">{category}</button> : <span className="text-slate-700" aria-current="page">{category}</span>}
+                {itemName ? <button type="button" onClick={() => setItemName('')} className="text-[#1e3a8a] hover:underline">{category}</button> : <span className="text-slate-700" aria-current="page">{category}</span>}
                 {itemName && <><span className="text-slate-300" aria-hidden="true">/</span><span className="text-slate-700" aria-current="page">{itemName}</span></>}
               </nav>}
 
@@ -912,7 +912,7 @@ function RequestItemContent() {
                     <span className="block text-sm font-black text-slate-900">{name}</span>
                     <span className="mt-1 block text-[0.65rem] font-semibold text-slate-500">{new Set(assets.map((asset) => asset.name)).size} item name{new Set(assets.map((asset) => asset.name)).size === 1 ? '' : 's'} · {inStockCount(assets)} of {assets.length} in stock</span>
                   </span>
-                  <span className="text-base text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-blue-600" aria-hidden="true">→</span>
+                  <span className="text-base text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-[#1e3a8a]" aria-hidden="true">→</span>
                 </button>)}
               </div>}
 
@@ -923,7 +923,7 @@ function RequestItemContent() {
                       <span className="block truncate text-sm font-black text-slate-900">{name}</span>
                       <span className="mt-1 block text-[0.65rem] font-semibold text-slate-500">{new Set(assets.map(variantKey)).size} variant{new Set(assets.map(variantKey)).size === 1 ? '' : 's'} · {inStockCount(assets)} in stock</span>
                     </span>
-                    <span className="text-base text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-blue-600" aria-hidden="true">→</span>
+                    <span className="text-base text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-[#1e3a8a]" aria-hidden="true">→</span>
                   </button>
                 })}
                 {nameGroups.length === 0 && <p className="rounded-xl bg-slate-50 p-4 text-xs font-semibold text-slate-500 sm:col-span-2 lg:col-span-3">No items match in this category.</p>}
@@ -937,7 +937,7 @@ function RequestItemContent() {
                   const conditions = new Set(assets.map((entry) => entry.condition))
                   // Inside an item name every card shares the name, so the description becomes the title.
                   const title = !searching && hasDescription(asset) ? asset.description : asset.name
-                  return <article key={key} className={`flex flex-col rounded-xl border p-4 transition ${selected ? 'border-blue-300 bg-blue-50/60' : inStock ? 'border-slate-200 bg-white hover:border-blue-200' : 'border-slate-200 bg-slate-50/70'}`}>
+                  return <article key={key} className={`flex flex-col rounded-xl border p-4 transition ${selected ? 'border-[#a9b3e8] bg-[#eef0fd]/60' : inStock ? 'border-slate-200 bg-white hover:border-[#c3c8f0]' : 'border-slate-200 bg-slate-50/70'}`}>
                     {searching && <p className="truncate text-[0.58rem] font-extrabold uppercase tracking-wide text-slate-400">{categoryOf(asset)}</p>}
                     <div className="flex items-start justify-between gap-2">
                       <h4 className={`line-clamp-2 min-w-0 text-sm font-black ${inStock ? 'text-slate-900' : 'text-slate-600'}`} title={title}>{title}</h4>
@@ -947,7 +947,7 @@ function RequestItemContent() {
                     <div className="mt-3 flex flex-1 items-end justify-between gap-2">
                       <span className={`rounded-lg px-2 py-1 text-[0.62rem] font-extrabold ${inStock ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-200/70 text-slate-500'}`}>{inStock ? `${available} ${asset.unitOfMeasure} available` : 'Out of stock'}</span>
                       {inStock
-                        ? <button type="button" aria-pressed={selected} aria-label={`${selected ? 'Remove' : 'Add'} ${asset.name}`} onClick={() => selected ? setForm((current) => ({ ...current, items: ((current.items ?? []) as FormRow[]).filter((row) => row.itemId !== asset.id) })) : addRow('items', { itemId: asset.id, quantity: 1, willReturn: '' })} className={`rounded-lg px-3 py-1.5 text-[0.65rem] font-extrabold transition ${selected ? 'bg-blue-600 text-white hover:bg-blue-700' : 'border border-blue-200 text-blue-700 hover:bg-blue-50'}`}>{selected ? '✓ Added' : '+ Add'}</button>
+                        ? <button type="button" aria-pressed={selected} aria-label={`${selected ? 'Remove' : 'Add'} ${asset.name}`} onClick={() => selected ? setForm((current) => ({ ...current, items: ((current.items ?? []) as FormRow[]).filter((row) => row.itemId !== asset.id) })) : addRow('items', { itemId: asset.id, quantity: 1, willReturn: '' })} className={`rounded-lg px-3 py-1.5 text-[0.65rem] font-extrabold transition ${selected ? 'bg-[#1e3a8a] text-white hover:bg-[#182f74]' : 'border border-[#c3c8f0] text-[#1e3a8a] hover:bg-[#eef0fd]'}`}>{selected ? '✓ Added' : '+ Add'}</button>
                         : null}
                     </div>
                   </article>
@@ -959,7 +959,7 @@ function RequestItemContent() {
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">For items that should not be returned, submit an item request for GSO review.</p>
                 </div>
                 <div className="flex shrink-0 flex-wrap gap-2">
-                  <a href={`/requester/requests/new?type=ITEM_REQUEST${fallbackQuery}`} className="rounded-xl bg-blue-600 px-3 py-2 text-xs font-extrabold text-white transition hover:bg-blue-700">Request an item</a>
+                  <a href={`/requester/requests/new?type=ITEM_REQUEST${fallbackQuery}`} className="rounded-xl bg-[#1e3a8a] px-3 py-2 text-xs font-extrabold text-white transition hover:bg-[#182f74]">Request an item</a>
                 </div>
               </div>}
             </section>
@@ -989,7 +989,7 @@ function RequestItemContent() {
                     </Field>
                     <button type="button" onClick={() => removeRow('items', index)} className="rounded-xl border border-rose-100 px-3 py-2.5 text-xs font-extrabold text-rose-600 hover:bg-rose-50">Remove</button>
                     {row.willReturn === 'no' && asset && <div className="sm:col-span-2 md:col-span-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
-                      Step 2 is unavailable for items that will not be returned. <a href={itemRequestHref(asset, true)} className="font-extrabold text-blue-700 underline">Request this item for issuance</a> instead.
+                      Step 2 is unavailable for items that will not be returned. <a href={itemRequestHref(asset, true)} className="font-extrabold text-[#1e3a8a] underline">Request this item for issuance</a> instead.
                     </div>}
                   </div>
                 })}
@@ -1057,7 +1057,7 @@ function RequestItemContent() {
                 title="Review borrowing"
                 description="Confirm the items, schedule, and return contact before submitting."
               >
-                <span className="shrink-0 rounded-full bg-blue-100 px-2.5 py-1 text-xs font-extrabold text-blue-800">{selectedItems.length} item{selectedItems.length === 1 ? '' : 's'} · {borrowingUnitCount} unit{borrowingUnitCount === 1 ? '' : 's'}</span>
+                <span className="shrink-0 rounded-full bg-[#e4e8fb] px-2.5 py-1 text-xs font-extrabold text-[#182f74]">{selectedItems.length} item{selectedItems.length === 1 ? '' : 's'} · {borrowingUnitCount} unit{borrowingUnitCount === 1 ? '' : 's'}</span>
               </RequestStepHeader>
               <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-xl bg-slate-100 px-3.5 py-2.5">
                 <span className="text-xs font-bold text-slate-700">Requester</span>
@@ -1092,7 +1092,7 @@ function RequestItemContent() {
               {error && <p role="alert" className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-700">{error}</p>}
               <div className="mt-4 border-t border-slate-200 pt-3">
                 <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-                  <button disabled={saving || identityLoading || identity?.status !== 'Verified' || !borrowingDetailsAreComplete} type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-xs font-extrabold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-700 disabled:shadow-none">{saving ? 'Submitting…' : identityLoading || identity?.status !== 'Verified' ? 'Verification required' : 'Submit borrowing request'}</button>
+                  <button disabled={saving || identityLoading || identity?.status !== 'Verified' || !borrowingDetailsAreComplete} type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#1e3a8a] px-4 text-xs font-extrabold text-white shadow-md shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-700 disabled:shadow-none">{saving ? 'Submitting…' : identityLoading || identity?.status !== 'Verified' ? 'Verification required' : 'Submit borrowing request'}</button>
                 </div>
                 <p className="mt-2 text-right text-xs font-semibold leading-relaxed text-slate-500">Review the details before submitting.</p>
               </div>
@@ -1128,7 +1128,7 @@ function RequestItemContent() {
 
               <FormGroup title="Items needed" hint="Optional. Tick the box only if this activity needs equipment or materials." action={form.wantsItems === true ? <button type="button" onClick={() => addRow('equipment', { category: '', itemName: '', itemId: '', quantity: 1 })} className={addButtonClass}>+ Add item</button> : undefined}>
                 <label className="mb-4 flex items-start gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-bold text-slate-800">
-                  <input type="checkbox" checked={form.wantsItems === true} onChange={(event) => setForm((current) => ({ ...current, wantsItems: event.target.checked, equipment: event.target.checked ? current.equipment : [] }))} className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600" />
+                  <input type="checkbox" checked={form.wantsItems === true} onChange={(event) => setForm((current) => ({ ...current, wantsItems: event.target.checked, equipment: event.target.checked ? current.equipment : [] }))} className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#1e3a8a]" />
                   <span>This activity needs items from the Item Master<span className="mt-0.5 block text-xs font-medium text-slate-500">Leave this unticked if you need no equipment or materials.</span></span>
                 </label>
                 {form.wantsItems === true && (
@@ -1223,13 +1223,13 @@ function RequestItemContent() {
                 description="Select each category, item, quantity, and specification."
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  {requestKind && <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-extrabold ${requestKind === 'CONSUMABLE' ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'}`}>{requestKind === 'CONSUMABLE' ? 'Consumables' : 'Per unit'}</span>}
-                  {requestKind && <button type="button" onClick={() => setKindDialogOpen(true)} className="shrink-0 text-xs font-extrabold text-blue-700 hover:underline">Change</button>}
-                  <span className="shrink-0 rounded-full bg-blue-100 px-2.5 py-1 text-xs font-extrabold text-blue-800">{requestItems.length} item{requestItems.length === 1 ? '' : 's'} · {requestQuantityCount} units</span>
-                  {requestKind && <button type="button" onClick={() => addRow('items', { quantity: 1, category: '', catalogItemId: '', itemNameId: '', itemName: '', description: '', itemKind: requestKind, plannedRecipientsJson: '[]' })} className="shrink-0 rounded-xl border border-blue-200 px-3 py-2 text-xs font-extrabold text-blue-700 hover:bg-blue-50">+ Add item</button>}
+                  {requestKind && <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-extrabold ${requestKind === 'CONSUMABLE' ? 'bg-emerald-50 text-emerald-700' : 'bg-[#eef0fd] text-[#1e3a8a]'}`}>{requestKind === 'CONSUMABLE' ? 'Consumables' : 'Per unit'}</span>}
+                  {requestKind && <button type="button" onClick={() => setKindDialogOpen(true)} className="shrink-0 text-xs font-extrabold text-[#1e3a8a] hover:underline">Change</button>}
+                  <span className="shrink-0 rounded-full bg-[#e4e8fb] px-2.5 py-1 text-xs font-extrabold text-[#182f74]">{requestItems.length} item{requestItems.length === 1 ? '' : 's'} · {requestQuantityCount} units</span>
+                  {requestKind && <button type="button" onClick={() => addRow('items', { quantity: 1, category: '', catalogItemId: '', itemNameId: '', itemName: '', description: '', itemKind: requestKind, plannedRecipientsJson: '[]' })} className="shrink-0 rounded-xl border border-[#c3c8f0] px-3 py-2 text-xs font-extrabold text-[#1e3a8a] hover:bg-[#eef0fd]">+ Add item</button>}
                 </div>
               </RequestStepHeader>
-              {!requestKind && <div className="mt-4 rounded-xl border border-dashed border-blue-300 bg-white px-4 py-6 text-center">
+              {!requestKind && <div className="mt-4 rounded-xl border border-dashed border-[#a9b3e8] bg-white px-4 py-6 text-center">
                 <p className="text-sm font-extrabold text-slate-800">Choose a request type to continue</p>
                 <button type="button" onClick={() => setKindDialogOpen(true)} className={`mt-3 ${addButtonClass}`}>Choose request type</button>
               </div>}
@@ -1255,9 +1255,9 @@ function RequestItemContent() {
                       {requestItems.length > 1 && <button type="button" onClick={() => removeRow('items', index)} className="self-end rounded-xl border border-rose-100 px-3 py-2.5 text-xs font-extrabold text-rose-600 hover:bg-rose-50">Remove</button>}
                     </div>
                     <p className="mt-2 rounded-lg border border-emerald-100 bg-emerald-50 px-3 py-2 text-[0.66rem] font-semibold text-emerald-800">GSO checks available stock first. Purchased items require GSO Head review.</p>
-                    {isGeneralItem && <div className="mt-3 rounded-xl border-2 border-blue-200 bg-blue-50/50 p-3"><Field label="Proposed item name"><input className={inputClass} value={String(item.itemName || '')} onChange={(event) => updateRow('items', index, 'itemName', event.target.value)} placeholder="Type item name" required maxLength={250} /></Field></div>}
+                    {isGeneralItem && <div className="mt-3 rounded-xl border-2 border-[#c3c8f0] bg-[#eef0fd]/50 p-3"><Field label="Proposed item name"><input className={inputClass} value={String(item.itemName || '')} onChange={(event) => updateRow('items', index, 'itemName', event.target.value)} placeholder="Type item name" required maxLength={250} /></Field></div>}
                     <Field label="Specifications"><textarea className={`${textareaClass} mt-3`} value={String(item.description || '')} onChange={(event) => updateRow('items', index, 'description', event.target.value)} required maxLength={1000} /></Field>
-                    {item.itemKind !== 'CONSUMABLE' && <section className="mt-3 rounded-xl border border-blue-100 bg-white p-3" aria-label={`Assignment for item ${index + 1}`}>
+                    {item.itemKind !== 'CONSUMABLE' && <section className="mt-3 rounded-xl border border-[#e0e4fa] bg-white p-3" aria-label={`Assignment for item ${index + 1}`}>
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
                           <h3 className="text-sm font-extrabold text-slate-800">Assign every requested unit</h3>
@@ -1324,7 +1324,7 @@ function RequestItemContent() {
                   {requestPurpose === 'Others' && <div className="mt-3"><Field label="Specify the purpose"><input className={inputClass} value={String(form.otherPurpose || '')} onChange={(event) => setField('otherPurpose', event.target.value)} required maxLength={1900} placeholder="Describe the other purpose" /></Field></div>}
                 </div>
                 <label className="sm:col-span-2 flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5">
-                  <input type="checkbox" checked={Boolean(form.requesterCertification)} onChange={(event) => setField('requesterCertification', event.target.checked)} required className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600" />
+                  <input type="checkbox" checked={Boolean(form.requesterCertification)} onChange={(event) => setField('requesterCertification', event.target.checked)} required className="mt-0.5 h-4 w-4 shrink-0 accent-[#1e3a8a]" />
                   <span className="text-xs font-semibold leading-relaxed text-slate-700">I confirm this request is accurate and needed by my department.</span>
                 </label>
               </div> : <div role="status" className="mt-4 grid min-h-28 place-items-center rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 text-center"><p className="max-w-sm text-sm font-medium leading-relaxed text-slate-600">Complete every item's details and assign its full quantity in Step 1 to continue.</p></div>}
@@ -1332,13 +1332,13 @@ function RequestItemContent() {
 
             {requestReviewVisible && <section aria-labelledby="request-review-step-title" className="rounded-2xl border-2 border-slate-300/80 bg-white p-4 sm:p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
               <RequestStepHeader step={requestReviewStep} total={requestStepTotal} status={requestStepStatus(requestReviewStep)} titleId="request-review-step-title" title="Review request" description="Review the assigned employees and rooms before submitting to GSO Head.">
-                <span className="shrink-0 rounded-full bg-blue-100 px-2.5 py-1 text-xs font-extrabold text-blue-800">{requestItems.length} item{requestItems.length === 1 ? '' : 's'} · {requestQuantityCount} units</span>
+                <span className="shrink-0 rounded-full bg-[#e4e8fb] px-2.5 py-1 text-xs font-extrabold text-[#182f74]">{requestItems.length} item{requestItems.length === 1 ? '' : 's'} · {requestQuantityCount} units</span>
               </RequestStepHeader>
               <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-xl bg-slate-100 px-3.5 py-2.5"><span className="text-xs font-bold text-slate-700">Requester</span><span className="text-right text-sm font-extrabold text-slate-900">{verifiedEmployeeName || identity?.accountName || 'Not verified yet'}{verifiedDepartment ? <span className="mt-0.5 block text-xs font-semibold text-slate-600">{verifiedDepartment}</span> : null}</span></div>
                <ul className="mt-3 divide-y divide-slate-200 rounded-xl border border-slate-100 px-3.5">
                  {requestItems.map((item, index) => {
                    const plannedRecipients = plannedRecipientsFor(item)
-                    return <li key={`${item.category}-${item.itemName}-${index}`} className="py-3"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="wrap-break-word text-sm font-extrabold text-slate-900">{String(item.itemName || 'Unnamed item')}</p><p className="mt-0.5 text-xs font-semibold text-slate-600">{String(item.category || 'No category')} · Qty {item.quantity}{item.itemKind === 'CONSUMABLE' && item.unitOfMeasure ? ` ${String(item.unitOfMeasure)}` : ''}</p></div><span className="shrink-0 text-xs font-bold text-slate-500">{item.catalogItemId === '__GENERAL__' ? 'New item' : 'Catalog item'}</span></div><p className="mt-1.5 wrap-break-word text-xs leading-relaxed text-slate-600">{String(item.description || 'No specifications')}</p>{item.itemKind !== 'CONSUMABLE' && <div className="mt-2 rounded-lg border border-blue-100 bg-blue-50/60 p-2.5"><p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-blue-700">Final item assignment</p>{plannedRecipients.map((recipient, recipientIndex) => <p key={recipientIndex} className="mt-1 text-[0.68rem] font-semibold text-slate-700"><span className="font-extrabold">Assigned room</span> · {item.itemKind !== 'CONSUMABLE' && <>{verifiedEmployeeName || 'Department Head'} · Head accountable · </>}{recipient.quantity} · {[recipient.building, recipient.room].filter(Boolean).join(' · ') || 'Location not set'}</p>)}</div>}</li>
+                    return <li key={`${item.category}-${item.itemName}-${index}`} className="py-3"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="wrap-break-word text-sm font-extrabold text-slate-900">{String(item.itemName || 'Unnamed item')}</p><p className="mt-0.5 text-xs font-semibold text-slate-600">{String(item.category || 'No category')} · Qty {item.quantity}{item.itemKind === 'CONSUMABLE' && item.unitOfMeasure ? ` ${String(item.unitOfMeasure)}` : ''}</p></div><span className="shrink-0 text-xs font-bold text-slate-500">{item.catalogItemId === '__GENERAL__' ? 'New item' : 'Catalog item'}</span></div><p className="mt-1.5 wrap-break-word text-xs leading-relaxed text-slate-600">{String(item.description || 'No specifications')}</p>{item.itemKind !== 'CONSUMABLE' && <div className="mt-2 rounded-lg border border-[#e0e4fa] bg-[#eef0fd]/60 p-2.5"><p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-[#1e3a8a]">Final item assignment</p>{plannedRecipients.map((recipient, recipientIndex) => <p key={recipientIndex} className="mt-1 text-[0.68rem] font-semibold text-slate-700"><span className="font-extrabold">Assigned room</span> · {item.itemKind !== 'CONSUMABLE' && <>{verifiedEmployeeName || 'Department Head'} · Head accountable · </>}{recipient.quantity} · {[recipient.building, recipient.room].filter(Boolean).join(' · ') || 'Location not set'}</p>)}</div>}</li>
                  })}
               </ul>
               <dl className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-100 px-3.5">
@@ -1351,7 +1351,7 @@ function RequestItemContent() {
               </dl>
               {requestUrgency === 'Urgent' && <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-xs leading-relaxed text-amber-900"><span className="font-extrabold">Urgent reason: </span>{requestUrgentReason}</p>}
               {!requestNeedsDetails && <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5">
-                <input type="checkbox" checked={Boolean(form.requesterCertification)} onChange={(event) => setField('requesterCertification', event.target.checked)} required className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600" />
+                <input type="checkbox" checked={Boolean(form.requesterCertification)} onChange={(event) => setField('requesterCertification', event.target.checked)} required className="mt-0.5 h-4 w-4 shrink-0 accent-[#1e3a8a]" />
                 <span className="text-xs font-semibold leading-relaxed text-slate-700">I confirm this request is accurate and needed by my department.</span>
               </label>}
               {error && <p role="alert" className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-700">{error}</p>}
@@ -1405,7 +1405,7 @@ function RequestItemContent() {
                 {issuedError && <p role="alert" className="mb-3 rounded-xl bg-rose-50 p-3 text-xs font-bold text-rose-700">{issuedError}</p>}
                 {heldGroups.length > 0 && <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-bold text-slate-600">
                   <span>Group by</span>
-                  {(['room', 'person'] as const).map((mode) => <button key={mode} type="button" aria-pressed={lossGroupBy === mode} onClick={() => setLossGroupBy(mode)} className={`rounded-full px-3 py-1.5 transition ${lossGroupBy === mode ? 'bg-blue-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50'}`}>{mode === 'room' ? 'Assigned room' : 'Assigned person'}</button>)}
+                  {(['room', 'person'] as const).map((mode) => <button key={mode} type="button" aria-pressed={lossGroupBy === mode} onClick={() => setLossGroupBy(mode)} className={`rounded-full px-3 py-1.5 transition ${lossGroupBy === mode ? 'bg-[#1e3a8a] text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50'}`}>{mode === 'room' ? 'Assigned room' : 'Assigned person'}</button>)}
                 </div>}
                 {issuedBatches === null && !issuedError
                   ? <p className="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-3 text-xs font-semibold text-slate-500">Loading your issued items…</p>
@@ -1418,7 +1418,7 @@ function RequestItemContent() {
                       const lost = form.incidentType === 'LOST'
                       // Asset tags are optional: a group with picked tags is counted by those tags; otherwise GSO identifies the units.
                       const knownMode = !group.stock && selectedIn(group.key).some((row) => Boolean(row.tagCode))
-                      return <div key={group.key} className={`rounded-xl border-2 bg-white p-3 transition ${count > 0 ? 'border-blue-400 ring-2 ring-blue-100' : 'border-slate-200'}`}>
+                      return <div key={group.key} className={`rounded-xl border-2 bg-white p-3 transition ${count > 0 ? 'border-[#8b98de] ring-2 ring-[#e0e4fa]' : 'border-slate-200'}`}>
                         <div className="flex items-center justify-between gap-3">
                           <div className="min-w-0">
                             <p className="truncate text-sm font-extrabold text-slate-900">{group.name}</p>
@@ -1428,10 +1428,10 @@ function RequestItemContent() {
                             ? <span className="shrink-0 text-xs font-bold text-slate-600">{count} selected</span>
                             : <label className="flex shrink-0 items-center gap-2 text-xs font-bold text-slate-600">
                               {lost ? 'How many were lost?' : 'How many affected?'}
-                              <input type="number" min={0} max={group.total} value={count} onChange={(event) => setGroupCount(group, Number(event.target.value) || 0)} className="h-9 w-20 rounded-lg border border-slate-300 bg-white px-2 text-sm font-bold text-slate-900 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                              <input type="number" min={0} max={group.total} value={count} onChange={(event) => setGroupCount(group, Number(event.target.value) || 0)} className="h-9 w-20 rounded-lg border border-slate-300 bg-white px-2 text-sm font-bold text-slate-900 outline-none focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]" />
                             </label>}
                         </div>
-                        {!group.stock && <button type="button" onClick={() => setOpenGroupKey(group.key)} className="mt-2 text-xs font-extrabold text-blue-700 hover:text-blue-900">{knownMode ? `${countIn(group.key)} of ${group.total} selected · ` : ''}Choose asset tags (if you know them)</button>}
+                        {!group.stock && <button type="button" onClick={() => setOpenGroupKey(group.key)} className="mt-2 text-xs font-extrabold text-[#1e3a8a] hover:text-[#152866]">{knownMode ? `${countIn(group.key)} of ${group.total} selected · ` : ''}Choose asset tags (if you know them)</button>}
                         {!group.stock && !knownMode && <p className="mt-1.5 text-[0.68rem] leading-relaxed text-slate-500">GSO identifies the exact unit during review.</p>}
                       </div>
                     })}</div>
@@ -1441,11 +1441,11 @@ function RequestItemContent() {
                   <section role="dialog" aria-modal="true" aria-labelledby="asset-tag-picker-title" onClick={(event) => event.stopPropagation()} className="flex max-h-[94vh] min-h-0 w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/70 bg-white shadow-2xl shadow-slate-950/30">
                     <header className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-5 py-4 sm:px-8 sm:py-5">
                       <div className="min-w-0">
-                        <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Asset tags</p>
+                        <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Asset tags</p>
                         <h2 id="asset-tag-picker-title" className="mt-0.5 truncate text-base font-black text-slate-900 sm:text-lg">{openTagGroup.name}</h2>
                         <p className="mt-1 text-xs text-slate-600">Select the exact unit(s) by item code.</p>
                       </div>
-                      <button type="button" onClick={() => setOpenGroupKey('')} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100">Close</button>
+                      <button type="button" onClick={() => setOpenGroupKey('')} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]">Close</button>
                     </header>
                     <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-slate-50/70 px-4 py-5 sm:px-8 sm:py-6">
                       <div className="rounded-2xl border-2 border-slate-300/80 bg-white p-4 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-5">
@@ -1459,8 +1459,8 @@ function RequestItemContent() {
                         <div className="grid gap-2 sm:grid-cols-2">
                           {[...openTagGroup.units].sort((a, b) => a.itemNumber - b.itemNumber || a.code.localeCompare(b.code)).map((held) => {
                             const checked = selectedIn(openTagGroup.key).some((row) => row.key === held.key)
-                            return <label key={held.key} className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 p-3 transition ${checked ? 'border-blue-400 bg-blue-50 ring-2 ring-blue-100' : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40'}`}>
-                              <input type="checkbox" checked={checked} onChange={() => toggleUnit(openTagGroup, held)} className="h-4 w-4 shrink-0 accent-blue-600" />
+                            return <label key={held.key} className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 p-3 transition ${checked ? 'border-[#8b98de] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : 'border-slate-200 bg-white hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}>
+                              <input type="checkbox" checked={checked} onChange={() => toggleUnit(openTagGroup, held)} className="h-4 w-4 shrink-0 accent-[#1e3a8a]" />
                               <span className="min-w-0">
                         <span className="block break-all font-mono text-xs font-bold text-slate-900">{held.itemCode}</span>
                       </span>
@@ -1471,7 +1471,7 @@ function RequestItemContent() {
                     </div>
                     <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-200 bg-white px-5 py-4 sm:px-8">
                       <p className="text-xs font-semibold text-slate-500">Unselected units are not reported.</p>
-                      <button type="button" onClick={() => setOpenGroupKey('')} className="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700">Done</button>
+                      <button type="button" onClick={() => setOpenGroupKey('')} className="rounded-xl bg-[#1e3a8a] px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-[#1e3a8a]/20 transition hover:bg-[#182f74]">Done</button>
                     </footer>
                   </section>
                 </div>}
@@ -1493,7 +1493,7 @@ function RequestItemContent() {
 
           {type !== 'BORROWING' && error && <p role="alert" className="rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">{error}</p>}
           {type === 'BORROWING' && <div className="flex justify-end"><a href="/requester/request-center" className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-xs font-extrabold text-slate-600 hover:bg-slate-50">Cancel</a></div>}
-          {type !== 'BORROWING' && <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><a href="/requester/request-center" className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-xs font-extrabold text-slate-600 hover:bg-slate-50">Cancel</a><button disabled={saving || identityLoading || identity?.status !== 'Verified' || (type === 'PURCHASE_REQUISITION' && !requestDetailsAreComplete) || (type === 'FACILITY_USE' && !facilityVenues)} type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 text-xs font-extrabold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">{saving ? 'Submitting…' : identity?.status !== 'Verified' ? 'Verification required' : type === 'PURCHASE_REQUISITION' ? 'Submit to GSO Head' : 'Submit request'}</button></div>}
+          {type !== 'BORROWING' && <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><a href="/requester/request-center" className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-xs font-extrabold text-slate-600 hover:bg-slate-50">Cancel</a><button disabled={saving || identityLoading || identity?.status !== 'Verified' || (type === 'PURCHASE_REQUISITION' && !requestDetailsAreComplete) || (type === 'FACILITY_USE' && !facilityVenues)} type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#1e3a8a] px-5 text-xs font-extrabold text-white shadow-lg shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50">{saving ? 'Submitting…' : identity?.status !== 'Verified' ? 'Verification required' : type === 'PURCHASE_REQUISITION' ? 'Submit to GSO Head' : 'Submit request'}</button></div>}
         </form>
       </div>
     </div>

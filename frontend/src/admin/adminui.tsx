@@ -55,7 +55,7 @@ export function AdminGlyph({ name, className = 'h-4 w-4' }: { name: AdminGlyphNa
 }
 
 // A metric card. With an href it is a link with an arrow, like the GSO overview cards.
-export function AdminMetricCard({ label, value, detail, icon, href, badgeTone = 'bg-blue-50 text-blue-700', valueTone = 'text-slate-900' }: {
+export function AdminMetricCard({ label, value, detail, icon, href, badgeTone = 'bg-[#eef0fd] text-[#182f74]', valueTone = 'text-slate-900' }: {
   label: string
   value: number | string | undefined
   detail: string
@@ -72,20 +72,20 @@ export function AdminMetricCard({ label, value, detail, icon, href, badgeTone = 
           <p className="text-[0.7rem] font-bold leading-tight text-slate-500 sm:text-xs">{label}</p>
           <p className={`mt-1.5 text-xl font-black tracking-tight sm:mt-2 sm:text-3xl ${valueTone}`}>{shown}</p>
         </div>
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-blue-100 bg-white text-blue-700 shadow-sm sm:h-10 sm:w-10">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[#e0e4fa] bg-white text-[#182f74] shadow-sm sm:h-10 sm:w-10">
           <AdminGlyph name={icon} className="h-4 w-4 sm:h-5 sm:w-5" />
         </span>
       </div>
-      <div className="mt-2 flex items-center justify-between gap-2 border-t border-blue-200/50 pt-2 sm:mt-4 sm:pt-3">
+      <div className="mt-2 flex items-center justify-between gap-2 border-t border-[#c3c8f0]/50 pt-2 sm:mt-4 sm:pt-3">
         <span className={`rounded-lg px-2 py-0.5 text-[0.65rem] font-extrabold ${badgeTone}`}>{detail}</span>
-        {href && <span className="text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-700"><AdminGlyph name="arrow" /></span>}
+        {href && <span className="text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#182f74]"><AdminGlyph name="arrow" /></span>}
       </div>
     </>
   )
-  const cardClass = 'group rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-blue-100/75 via-blue-50/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-blue-300 hover:shadow-lg hover:shadow-blue-950/15 sm:p-4'
+  const cardClass = 'group rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-[#e0e4fa]/75 via-[#eef0fd]/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-[#a9b3e8] hover:shadow-lg hover:shadow-[#152866]/15 sm:p-4'
 
   return href ? (
-    <a href={href} className={`${cardClass} block transition hover:-translate-y-0.5 hover:border-blue-200`}>{body}</a>
+    <a href={href} className={`${cardClass} block transition hover:-translate-y-0.5 hover:border-[#c3c8f0]`}>{body}</a>
   ) : (
     <article className={cardClass}>{body}</article>
   )

@@ -96,12 +96,12 @@ export default function GsoHeadESignature() {
   return (
     <GsoHeadPageFrame activePage="esignature">
       <div className="mx-auto max-w-3xl">
-        <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+          
           <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-200/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">GSO Head workspace</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> GSO Head workspace</span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">E-Signature</h1>
-            <p className="mt-2 text-sm font-medium leading-relaxed text-blue-100">Upload your signature once. It is placed on the purchase requisitions GSO Staff print for Finance. Replace it only when it changes.</p>
+            <p className="mt-2 text-sm font-medium leading-relaxed text-[#e0e4fa]">Upload your signature once. It is placed on the purchase requisitions GSO Staff print for Finance. Replace it only when it changes.</p>
           </div>
         </section>
 
@@ -122,7 +122,7 @@ export default function GsoHeadESignature() {
               </div>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
                 <p className="max-w-md text-[0.68rem] leading-relaxed text-slate-500">Added automatically to the requisition PDFs GSO Staff print for Finance. You do not need to upload it again.</p>
-                <button type="button" onClick={() => { setReplacing(true); setMessage(null) }} className="rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-xs font-extrabold text-blue-700 transition hover:bg-blue-50">Replace signature</button>
+                <button type="button" onClick={() => { setReplacing(true); setMessage(null) }} className="rounded-xl border border-[#c3c8f0] bg-white px-4 py-2.5 text-xs font-extrabold text-[#182f74] transition hover:bg-[#eef0fd]">Replace signature</button>
               </div>
             </div>
           ) : (
@@ -144,20 +144,20 @@ export default function GsoHeadESignature() {
                     <p className="text-[0.62rem] font-extrabold uppercase tracking-wide text-slate-500">{signature ? 'New' : 'Signature image'}</p>
                     {pending && (
                       <div role="group" aria-label="Preview" className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5">
-                        <button type="button" aria-pressed={!showOriginal} onClick={() => setShowOriginal(false)} className={`rounded-md px-2 py-1 text-[0.6rem] font-extrabold transition ${!showOriginal ? 'bg-blue-600 text-white' : 'text-slate-500 hover:text-slate-800'}`}>Cleaned</button>
-                        <button type="button" aria-pressed={showOriginal} onClick={() => setShowOriginal(true)} className={`rounded-md px-2 py-1 text-[0.6rem] font-extrabold transition ${showOriginal ? 'bg-blue-600 text-white' : 'text-slate-500 hover:text-slate-800'}`}>Original</button>
+                        <button type="button" aria-pressed={!showOriginal} onClick={() => setShowOriginal(false)} className={`rounded-md px-2 py-1 text-[0.6rem] font-extrabold transition ${!showOriginal ? 'bg-[#1e3a8a] text-white' : 'text-slate-500 hover:text-slate-800'}`}>Cleaned</button>
+                        <button type="button" aria-pressed={showOriginal} onClick={() => setShowOriginal(true)} className={`rounded-md px-2 py-1 text-[0.6rem] font-extrabold transition ${showOriginal ? 'bg-[#1e3a8a] text-white' : 'text-slate-500 hover:text-slate-800'}`}>Original</button>
                       </div>
                     )}
                   </div>
                   <label
-                    className={`mt-2 grid h-40 cursor-pointer place-items-center overflow-hidden rounded-xl border-2 border-dashed p-3 text-center transition focus-within:ring-4 focus-within:ring-blue-100 ${pending ? 'border-slate-200 bg-white hover:border-blue-400' : 'border-blue-200 bg-blue-50/50 hover:border-blue-400'} ${busy || cleaning ? 'pointer-events-none opacity-70' : ''}`}
+                    className={`mt-2 grid h-40 cursor-pointer place-items-center overflow-hidden rounded-xl border-2 border-dashed p-3 text-center transition focus-within:ring-4 focus-within:ring-[#e0e4fa] ${pending ? 'border-slate-200 bg-white hover:border-[#8b98de]' : 'border-[#c3c8f0] bg-[#eef0fd]/50 hover:border-[#8b98de]'} ${busy || cleaning ? 'pointer-events-none opacity-70' : ''}`}
                     style={pending && !showOriginal ? checkerboard : undefined}
                   >
                     {cleaning
-                      ? <span className="text-xs font-extrabold text-blue-700">Removing the background…</span>
+                      ? <span className="text-xs font-extrabold text-[#182f74]">Removing the background…</span>
                       : pending
                         ? <img src={showOriginal ? pending.originalDataUrl : pending.dataUrl} alt={showOriginal ? 'Original photo' : 'Cleaned signature'} className="max-h-full max-w-full object-contain" />
-                        : <span className="text-xs font-extrabold text-blue-700">Choose an image</span>}
+                        : <span className="text-xs font-extrabold text-[#182f74]">Choose an image</span>}
                     <input ref={fileInput} type="file" accept={SIGNATURE_IMAGE_TYPES.join(',')} className="sr-only" disabled={busy || cleaning} onChange={(event) => void chooseFile(event.target.files?.[0])} />
                   </label>
                   <p className="mt-2 text-[0.65rem] leading-relaxed text-slate-500">PNG, JPG, or WebP. The paper background is removed automatically. Photograph only the signature, on plain paper, in good light.</p>
@@ -172,7 +172,7 @@ export default function GsoHeadESignature() {
                   type="button"
                   onClick={() => void save()}
                   disabled={!pending || busy || cleaning}
-                  className="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-xl bg-[#1e3a8a] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {busy ? 'Saving…' : signature ? 'Save new signature' : 'Save signature'}
                 </button>

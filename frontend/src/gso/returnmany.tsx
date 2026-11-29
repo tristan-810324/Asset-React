@@ -25,7 +25,7 @@ const conditionGroups = [
   { title: 'Back to stock', conditions: ['New', 'Good', 'Fair'], dot: 'bg-emerald-500' },
   { title: 'For repair', conditions: ['Needs Repair'], dot: 'bg-amber-500' },
 ]
-const historyDotTones = { blue: 'bg-blue-500', emerald: 'bg-emerald-500', amber: 'bg-amber-500' }
+const historyDotTones = { blue: 'bg-[#24409a]', emerald: 'bg-emerald-500', amber: 'bg-amber-500' }
 
 type Unit = {
   tag: AssetTagInspectionRecord
@@ -76,13 +76,13 @@ function formatDate(value: string | null) {
   return new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Manila' }).format(date)
 }
 
-const fieldClass = 'h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:opacity-60'
+const fieldClass = 'h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 shadow-sm outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa] disabled:opacity-60'
 
 // Same step header as Main Issuance: a numbered badge, the step label, a title, and a short description.
 type StepStatus = 'done' | 'current' | 'upcoming'
 const stepStyles: Record<StepStatus, { badge: string; label: string; suffix: string }> = {
   done: { badge: 'bg-emerald-600 text-white', label: 'text-emerald-700', suffix: ' · Done' },
-  current: { badge: 'bg-blue-600 text-white ring-4 ring-blue-100', label: 'text-blue-700', suffix: '' },
+  current: { badge: 'bg-[#1e3a8a] text-white ring-4 ring-[#e0e4fa]', label: 'text-[#182f74]', suffix: '' },
   upcoming: { badge: 'bg-slate-200 text-slate-700', label: 'text-slate-600', suffix: '' },
 }
 
@@ -357,9 +357,9 @@ export function ReturnManyPanel({ active }: { active: boolean }) {
     <div className="space-y-5">
       <section className="space-y-5 rounded-2xl border-2 border-slate-300/80 bg-white p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-6">
         <StepHeader step={1} status={stepStatus(1)} title="Scan and inspect each unit" description="Scan a unit's label and complete its inspection. Save it to add it to this return; the scanner unlocks for the next unit." />
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-blue-200 bg-blue-50/70 px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-[#c3c8f0] bg-[#eef0fd]/70 px-5 py-4">
         <div>
-          <p className="flex items-center gap-2.5 text-sm font-extrabold text-blue-900" role="status" aria-live="polite">
+          <p className="flex items-center gap-2.5 text-sm font-extrabold text-[#152866]" role="status" aria-live="polite">
             <span className={`h-3 w-3 rounded-full ${isLookingUp ? 'animate-pulse bg-amber-500' : inspecting ? 'bg-slate-400' : 'bg-emerald-500'}`} />
             {isLookingUp ? 'Reading barcode...' : inspecting ? 'Finish this unit first' : `Ready for the next unit (${units.length} in this return)`}
           </p>
@@ -381,9 +381,9 @@ export function ReturnManyPanel({ active }: { active: boolean }) {
           placeholder="Scan the barcode here…"
           aria-label="Scan an individually tracked item barcode"
           disabled={busy || inspecting || isConfirming}
-          className="h-16 min-w-0 flex-1 rounded-xl border-2 border-dashed border-blue-300 bg-white px-5 font-mono text-lg font-bold uppercase tracking-wider text-slate-800 outline-none transition placeholder:font-sans placeholder:font-semibold placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-solid focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
+          className="h-16 min-w-0 flex-1 rounded-xl border-2 border-dashed border-[#a9b3e8] bg-white px-5 font-mono text-lg font-bold uppercase tracking-wider text-slate-800 outline-none transition placeholder:font-sans placeholder:font-semibold placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-solid focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
         />
-        <button type="submit" disabled={busy || inspecting || !scannerCode.trim()} className="h-16 shrink-0 rounded-xl bg-blue-600 px-8 text-sm font-extrabold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
+        <button type="submit" disabled={busy || inspecting || !scannerCode.trim()} className="h-16 shrink-0 rounded-xl bg-[#1e3a8a] px-8 text-sm font-extrabold text-white shadow-md shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50">
           {isLookingUp ? 'Reading…' : 'Find'}
         </button>
       </form>
@@ -392,14 +392,14 @@ export function ReturnManyPanel({ active }: { active: boolean }) {
       </section>
 
       {draft && inspectTag && (
-        <section aria-labelledby="many-inspect-title" className="overflow-hidden rounded-2xl border-2 border-blue-200 bg-white shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
+        <section aria-labelledby="many-inspect-title" className="overflow-hidden rounded-2xl border-2 border-[#c3c8f0] bg-white shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
           <header className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 bg-slate-50/70 px-5 py-4">
             <div className="min-w-0">
-              <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">
+              <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">
                 {editingIndex === null ? 'Inspecting unit' : 'Editing unit'} · <span className="font-mono tracking-normal">{inspectTag.tagCode}</span>
               </p>
               <h3 id="many-inspect-title" className="mt-1 truncate text-base font-black text-slate-950">{inspectTag.itemName}</h3>
-              {currentAssignment && <span className="mt-2 inline-flex rounded-full bg-blue-50 px-2.5 py-1 text-[0.62rem] font-extrabold text-blue-700">Issued</span>}
+              {currentAssignment && <span className="mt-2 inline-flex rounded-full bg-[#eef0fd] px-2.5 py-1 text-[0.62rem] font-extrabold text-[#182f74]">Issued</span>}
               <p className="mt-0.5 text-xs text-slate-500">From <span className="font-bold text-slate-700">{inspectTag.employeeName}</span></p>
             </div>
             {draft.entryMethod === 'typed' && (
@@ -463,7 +463,7 @@ export function ReturnManyPanel({ active }: { active: boolean }) {
                         {group.conditions.map((condition) => (
                           <label key={condition} className="cursor-pointer">
                             <input type="radio" name="many-return-condition" value={condition} checked={draft.condition === condition} onChange={() => patchDraft({ condition })} className="peer sr-only" />
-                            <span className="inline-flex rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:text-slate-800 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-blue-100">
+                            <span className="inline-flex rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:text-slate-800 peer-checked:border-[#1e3a8a] peer-checked:bg-[#1e3a8a] peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-[#e0e4fa]">
                               {condition === 'Needs Repair' ? 'To check' : condition}
                             </span>
                           </label>
@@ -505,7 +505,7 @@ export function ReturnManyPanel({ active }: { active: boolean }) {
               {!isRepair(draft.condition) && (
                 <label className="block">
                   <span className="mb-1.5 block text-[0.65rem] font-extrabold uppercase tracking-wide text-slate-500">Reason for return</span>
-                  <select value={draft.reason} onChange={(event) => patchDraft({ reason: event.target.value })} className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100">
+                  <select value={draft.reason} onChange={(event) => patchDraft({ reason: event.target.value })} className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 outline-none focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]">
                     <option value="">Select a reason</option>
                     {returnReasons.map((reason) => <option key={reason} value={reason}>{returnReasonLabels[reason]}</option>)}
                   </select>
@@ -513,7 +513,7 @@ export function ReturnManyPanel({ active }: { active: boolean }) {
               )}
 
               {tail > 0 && (
-                <label className="block rounded-xl border border-blue-100 bg-blue-50/50 p-3">
+                <label className="block rounded-xl border border-[#e0e4fa] bg-[#eef0fd]/50 p-3">
                   <span className="block text-[0.65rem] font-extrabold uppercase tracking-wide text-slate-500">Serial number check</span>
                   <span className="mt-1 block text-xs leading-relaxed text-slate-600">Type the last {tail} characters of the serial printed on the unit itself, not on the barcode label.</span>
                   <input
@@ -525,13 +525,13 @@ export function ReturnManyPanel({ active }: { active: boolean }) {
                     spellCheck={false}
                     placeholder={'•'.repeat(tail)}
                     aria-label="Last characters of the unit's serial number"
-                    className="mt-2 h-10 w-32 rounded-xl border border-slate-200 bg-white px-3 text-center font-mono text-sm font-bold uppercase tracking-[0.3em] outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+                    className="mt-2 h-10 w-32 rounded-xl border border-slate-200 bg-white px-3 text-center font-mono text-sm font-bold uppercase tracking-[0.3em] outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]"
                   />
                 </label>
               )}
 
               <label className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-xs font-semibold leading-relaxed text-slate-700">
-                <input type="checkbox" checked={draft.hasPhysicalCheck} onChange={(event) => patchDraft({ hasPhysicalCheck: event.target.checked })} className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600" />
+                <input type="checkbox" checked={draft.hasPhysicalCheck} onChange={(event) => patchDraft({ hasPhysicalCheck: event.target.checked })} className="mt-0.5 h-4 w-4 shrink-0 accent-[#1e3a8a]" />
                 <span>I have the item, and the barcode matches.</span>
               </label>
             </div>
@@ -541,7 +541,7 @@ export function ReturnManyPanel({ active }: { active: boolean }) {
             <p className="text-xs font-semibold text-slate-500" aria-live="polite">{missing || 'Ready to save this unit.'}</p>
             <div className="flex gap-2">
               <button type="button" onClick={cancelDraft} className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50">Cancel</button>
-              <button type="button" onClick={saveDraft} disabled={Boolean(missing)} className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
+              <button type="button" onClick={saveDraft} disabled={Boolean(missing)} className="rounded-xl bg-[#1e3a8a] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50">
                 {editingIndex === null ? 'Save unit and scan next' : 'Save changes'}
               </button>
             </div>
@@ -575,7 +575,7 @@ export function ReturnManyPanel({ active }: { active: boolean }) {
       <div className="grid gap-5 lg:grid-cols-2">
       <section className="flex flex-col rounded-2xl border-2 border-slate-300/80 bg-white p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-6">
         <StepHeader step={2} status={stepStatus(2)} title="Brought in by" description="Optional. One name for all the units in this return, if someone other than the borrower brings them." />
-        <input type="text" maxLength={200} value={returnedBy} onChange={(event) => setReturnedBy(event.target.value)} disabled={isConfirming} placeholder="Name of the person at the counter" className="mt-3 h-11 w-full max-w-md rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 placeholder:text-slate-500 outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100 disabled:bg-slate-50" />
+        <input type="text" maxLength={200} value={returnedBy} onChange={(event) => setReturnedBy(event.target.value)} disabled={isConfirming} placeholder="Name of the person at the counter" className="mt-3 h-11 w-full max-w-md rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 placeholder:text-slate-500 outline-none focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa] disabled:bg-slate-50" />
       </section>
 
       <section className="flex flex-col rounded-2xl border-2 border-slate-300/80 bg-white p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-6">
@@ -583,7 +583,7 @@ export function ReturnManyPanel({ active }: { active: boolean }) {
         {!challenge ? (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs font-medium text-slate-500">One code is sent to the employee for all these units.</p>
-            <button type="button" onClick={() => void sendCode()} disabled={busy || inspecting || units.length === 0} className="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-50">
+            <button type="button" onClick={() => void sendCode()} disabled={busy || inspecting || units.length === 0} className="rounded-xl bg-[#1e3a8a] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#182f74] disabled:opacity-50">
               {isSendingOtp ? 'Sending code…' : 'Send code to employee'}
             </button>
           </div>

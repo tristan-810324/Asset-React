@@ -7,13 +7,13 @@ const pageSize = 25
 type FlagFilter = 'all' | 'any' | AuditLogFlag
 
 const actionOptions: Array<{ value: AuditLogAction; label: string; tone: string }> = [
-  { value: 'created', label: 'Added', tone: 'bg-blue-50 text-blue-700' },
+  { value: 'created', label: 'Added', tone: 'bg-[#eef0fd] text-[#182f74]' },
   { value: 'updated', label: 'Edited', tone: 'bg-amber-50 text-amber-700' },
   { value: 'renamed', label: 'Renamed', tone: 'bg-violet-50 text-violet-700' },
   { value: 'requested', label: 'Requested', tone: 'bg-sky-50 text-sky-700' },
   { value: 'issued', label: 'Issued', tone: 'bg-emerald-50 text-emerald-700' },
   { value: 'returned', label: 'Returned', tone: 'bg-teal-50 text-teal-700' },
-  { value: 'received', label: 'Received', tone: 'bg-indigo-50 text-indigo-700' },
+  { value: 'received', label: 'Received', tone: 'bg-[#eef0fd] text-[#152866]' },
   { value: 'approved', label: 'Approved', tone: 'bg-emerald-50 text-emerald-700' },
   { value: 'rejected', label: 'Declined', tone: 'bg-rose-50 text-rose-700' },
   { value: 'cancelled', label: 'Cancelled', tone: 'bg-slate-100 text-slate-600' },
@@ -219,7 +219,7 @@ function AuditReceipt({ log }: { log: AuditLogEntry }) {
       {attachment.isImage ? (
         <img src={attachment.src} alt={`${attachment.label} for ${log.entityName}`} className="mt-2 max-h-96 w-full rounded-xl border border-slate-200 bg-white object-contain" />
       ) : (
-        <a href={attachment.src} download={attachment.name || 'signed-waiver.pdf'} className="mt-2 inline-flex rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-blue-700">Open PDF</a>
+        <a href={attachment.src} download={attachment.name || 'signed-waiver.pdf'} className="mt-2 inline-flex rounded-xl bg-[#1e3a8a] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#182f74]">Open PDF</a>
       )}
       <p className="mt-2 text-xs font-semibold text-slate-600">{attachment.name || attachment.label} · uploaded by {attachment.by || 'GSO Staff'} on {formatDate(attachment.at)}</p>
     </div>
@@ -293,27 +293,27 @@ export default function AuditLogView({ frame, variant = 'table', defaultSearch =
   }
 
   const labelClass = 'mb-1.5 block text-[0.62rem] font-extrabold uppercase tracking-wide text-slate-500'
-  const selectClass = 'h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-blue-500'
+  const selectClass = 'h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-[#24409a]'
   const activityLabel = 'mb-1 block text-[0.62rem] font-extrabold text-slate-700'
-  const activityField = 'h-10 w-full rounded-xl border-2 border-slate-300 bg-white px-3 text-xs font-semibold text-slate-900 shadow-sm outline-none transition hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100'
+  const activityField = 'h-10 w-full rounded-xl border-2 border-slate-300 bg-white px-3 text-xs font-semibold text-slate-900 shadow-sm outline-none transition hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]'
 
   return frame(
     <>
-      {!compact && (<section className={compact ? 'rounded-2xl border-2 border-slate-300/80 bg-white p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-6' : 'relative overflow-hidden rounded-2xl bg-[#09244a] px-4 py-5 text-white shadow-xl shadow-blue-950/15 sm:rounded-3xl sm:px-7 sm:py-7'}>
-        {!compact && <><div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" /></>}
+      {!compact && (<section className={compact ? 'rounded-2xl border-2 border-slate-300/80 bg-white p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-6' : 'relative overflow-hidden rounded-2xl bg-[#152866] px-4 py-5 text-white shadow-xl shadow-[#152866]/15 sm:rounded-3xl sm:px-7 sm:py-7'}><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        {!compact && <></>}
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className={compact ? 'inline-flex rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-slate-500' : 'inline-flex rounded-full border border-blue-300/20 bg-white/8 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100'}>Activity history</span>
+            <span className={compact ? 'inline-flex rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-slate-500' : 'inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]'}>{!compact && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />} Activity history</span>
             <h1 className={`mt-2 text-xl font-black tracking-tight sm:mt-3 sm:text-3xl ${compact ? 'text-slate-900' : ''}`}>Audit Logs</h1>
-            <p className={`mt-2 hidden max-w-2xl text-sm font-medium leading-relaxed sm:block ${compact ? 'text-slate-500' : 'text-blue-100'}`}>{intro ?? 'Read-only record of who added, issued, returned, or changed each item, with the reason. Entries marked ⚠ need a look.'}</p>
+            <p className={`mt-2 hidden max-w-2xl text-sm font-medium leading-relaxed sm:block ${compact ? 'text-slate-500' : 'text-[#e0e4fa]'}`}>{intro ?? 'Read-only record of who added, issued, returned, or changed each item, with the reason. Entries marked ⚠ need a look.'}</p>
           </div>
           <div className="flex gap-2 sm:gap-3">
-            {!hideRedFlags && <button type="button" onClick={showRedFlags} aria-pressed={flag === 'any'} className="rounded-xl border border-amber-300/30 bg-amber-400/10 px-3 py-2 text-left transition hover:bg-amber-400/20 sm:px-4 sm:py-3">
-              <span className="block text-[0.6rem] font-extrabold uppercase tracking-wide text-amber-100">Red flags · 30 days</span>
+            {!hideRedFlags && <button type="button" onClick={showRedFlags} aria-pressed={flag === 'any'} className="rounded-xl border border-[#f9cc50]/35 bg-[#f9cc50]/10 px-3 py-2 text-left transition hover:bg-[#f9cc50]/20 sm:px-4 sm:py-3">
+              <span className="block text-[0.6rem] font-extrabold uppercase tracking-wide text-[#fff1c2]">Red flags · 30 days</span>
               <span className="mt-1 block text-xl font-black text-white">{isLoading ? '—' : flaggedCount}</span>
             </button>}
             <div className={compact ? 'rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 sm:px-4 sm:py-3' : 'rounded-xl border border-white/10 bg-white/8 px-3 py-2 sm:px-4 sm:py-3'}>
-              <span className={`block text-[0.6rem] font-extrabold uppercase tracking-wide ${compact ? 'text-slate-500' : 'text-blue-200'}`}>Matching entries</span>
+              <span className={`block text-[0.6rem] font-extrabold uppercase tracking-wide ${compact ? 'text-slate-500' : 'text-[#c3c8f0]'}`}>Matching entries</span>
               <span className={`mt-1 block text-xl font-black ${compact ? 'text-slate-900' : 'text-white'}`}>{isLoading ? '—' : total}</span>
             </div>
           </div>
@@ -321,9 +321,9 @@ export default function AuditLogView({ frame, variant = 'table', defaultSearch =
       </section>)}
 
       {!hideRedFlags && flaggedCount > 0 && flag !== 'any' && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 sm:mt-5 sm:gap-3 sm:rounded-2xl sm:px-5 sm:py-4">
-          <p className="text-xs font-bold leading-relaxed text-amber-900"><span className="sm:hidden">{flaggedCount} need a look.</span><span className="hidden sm:inline">{flaggedCount} flagged {flaggedCount === 1 ? 'entry' : 'entries'} in the last 30 days. Check {flaggedCount === 1 ? 'it' : 'them'} first.</span></p>
-          <button type="button" onClick={showRedFlags} className="rounded-lg bg-amber-500 px-3 py-1.5 text-[0.7rem] font-extrabold text-white hover:bg-amber-600 sm:px-3.5 sm:py-2 sm:text-xs">Show red flags</button>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#f9cc50]/60 bg-[#fff8e1] px-3.5 py-3 sm:mt-5 sm:gap-3 sm:rounded-2xl sm:px-5 sm:py-4">
+          <p className="text-xs font-bold leading-relaxed text-[#6b4f00]"><span className="sm:hidden">{flaggedCount} need a look.</span><span className="hidden sm:inline">{flaggedCount} flagged {flaggedCount === 1 ? 'entry' : 'entries'} in the last 30 days. Check {flaggedCount === 1 ? 'it' : 'them'} first.</span></p>
+          <button type="button" onClick={showRedFlags} className="rounded-lg bg-[#f9cc50] px-3 py-1.5 text-[0.7rem] font-extrabold text-[#1e3a8a] shadow-sm hover:bg-[#f0bb35] sm:px-3.5 sm:py-2 sm:text-xs">Show red flags</button>
         </div>
       )}
 
@@ -331,7 +331,7 @@ export default function AuditLogView({ frame, variant = 'table', defaultSearch =
         <form onSubmit={handleSearch} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1.4fr_0.8fr_0.8fr_0.9fr_0.7fr_0.7fr_auto]">
           <label className="block">
             <span className={labelClass}>Search</span>
-            <input type="search" value={searchDraft} onChange={(event) => setSearchDraft(event.target.value)} placeholder="Name, code, reason, or person" className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium outline-none focus:border-blue-500 focus:ring-3 focus:ring-blue-500/10" />
+            <input type="search" value={searchDraft} onChange={(event) => setSearchDraft(event.target.value)} placeholder="Name, code, reason, or person" className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium outline-none focus:border-[#24409a] focus:ring-3 focus:ring-[#24409a]/10" />
           </label>
           <label className="block">
             <span className={labelClass}>What happened</span>
@@ -364,7 +364,7 @@ export default function AuditLogView({ frame, variant = 'table', defaultSearch =
             <input type="date" value={to} onChange={(event) => { setTo(event.target.value); setPage(0) }} className={selectClass} />
           </label>
           <div className="flex items-end gap-2">
-            <button type="submit" className="inline-flex h-10 items-center justify-center rounded-xl bg-blue-600 px-4 text-xs font-extrabold text-white hover:bg-blue-700">Search</button>
+            <button type="submit" className="inline-flex h-10 items-center justify-center rounded-xl bg-[#1e3a8a] px-4 text-xs font-extrabold text-white hover:bg-[#182f74]">Search</button>
             <button type="button" onClick={clearFilters} className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-bold text-slate-600 hover:bg-slate-50">Clear</button>
           </div>
         </form>
@@ -399,7 +399,7 @@ export default function AuditLogView({ frame, variant = 'table', defaultSearch =
                     <td className="px-5 py-4"><p className="font-extrabold text-slate-800">{log.entityName}</p><p className="mt-1 text-[0.65rem] font-semibold text-slate-400">{entityLabels[log.entityType]} · {log.entityId}</p></td>
                     <td className="px-5 py-4"><span className={`inline-flex rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold ${info.tone}`}>{info.label}</span>{log.flag && <div className="mt-2"><FlagBadge flag={log.flag} /></div>}</td>
                     <td className="max-w-sm px-5 py-4 text-slate-600"><p className="line-clamp-3 leading-relaxed">{log.reason}</p></td>
-                    <td className="px-5 py-4 sm:px-6"><button type="button" onClick={() => setSelectedLog(log)} className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-[0.68rem] font-extrabold text-blue-700 hover:bg-blue-100">View details</button></td>
+                    <td className="px-5 py-4 sm:px-6"><button type="button" onClick={() => setSelectedLog(log)} className="rounded-lg border border-[#c3c8f0] bg-[#eef0fd] px-3 py-1.5 text-[0.68rem] font-extrabold text-[#182f74] hover:bg-[#e0e4fa]">View details</button></td>
                   </tr>
                 )
               })}
@@ -431,7 +431,7 @@ export default function AuditLogView({ frame, variant = 'table', defaultSearch =
                 <span className={activityLabel}>Search</span>
                 <input type="search" value={searchDraft} onChange={(event) => setSearchDraft(event.target.value)} placeholder="Name, code, reason, or person" className={activityField} />
               </label>
-              <button type="submit" className="h-10 shrink-0 rounded-xl bg-blue-600 px-3.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700 sm:hidden">Go</button>
+              <button type="submit" className="h-10 shrink-0 rounded-xl bg-[#1e3a8a] px-3.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#182f74] sm:hidden">Go</button>
               {!compact && (<div className={`${filtersOpen ? 'grid' : 'hidden'} w-full grid-cols-2 gap-2 sm:contents`}>
                 <label className="block">
                   <span className={activityLabel}>Action</span>
@@ -464,7 +464,7 @@ export default function AuditLogView({ frame, variant = 'table', defaultSearch =
                   <input type="date" value={to} onChange={(event) => { setTo(event.target.value); setPage(0) }} className={activityField} />
                 </label>
                 <div className="col-span-2 flex gap-2 sm:contents">
-                  <button type="submit" className="hidden h-10 items-center justify-center rounded-xl bg-blue-600 px-4 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700 sm:inline-flex">Search</button>
+                  <button type="submit" className="hidden h-10 items-center justify-center rounded-xl bg-[#1e3a8a] px-4 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#182f74] sm:inline-flex">Search</button>
                   <button type="button" onClick={clearFilters} className="inline-flex h-10 flex-1 items-center justify-center rounded-xl border-2 border-slate-300 bg-white px-3 text-xs font-extrabold text-slate-700 shadow-sm hover:bg-slate-50 sm:flex-none">Clear</button>
                 </div>
               </div>)}
@@ -482,7 +482,7 @@ export default function AuditLogView({ frame, variant = 'table', defaultSearch =
             ) : (
               <ol className="inventory-list-scrollbar max-h-88 space-y-2 overflow-y-auto px-0.5 py-0.5 sm:max-h-120 sm:space-y-2.5 sm:px-1 sm:py-1">
                 {logs.map((log) => (
-                  <li key={log.id} className="rounded-xl border border-slate-300/80 bg-white p-3 shadow-sm sm:border-2 sm:p-4">
+                  <li key={log.id} className="rounded-2xl border-2 border-slate-300/80 bg-white p-3.5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-5">
                     <div className="flex items-start justify-between gap-2">
                       <p className="text-[0.8rem] font-black text-slate-900 sm:text-sm">{actionInfo(log.action).label}</p>
                       <div className="flex flex-wrap justify-end gap-1">
@@ -490,11 +490,11 @@ export default function AuditLogView({ frame, variant = 'table', defaultSearch =
                         {log.flag && <FlagBadge flag={log.flag} />}
                       </div>
                     </div>
-                    <p className="mt-0.5 line-clamp-1 text-[0.7rem] font-bold text-blue-700 sm:mt-1 sm:line-clamp-none sm:text-xs">{log.entityName}<span className="hidden sm:inline"> · {entityLabels[log.entityType]} {log.entityId}</span></p>
+                    <p className="mt-0.5 line-clamp-1 text-[0.7rem] font-bold text-[#182f74] sm:mt-1 sm:line-clamp-none sm:text-xs">{log.entityName}<span className="hidden sm:inline"> · {entityLabels[log.entityType]} {log.entityId}</span></p>
                     <p title={compact ? stripFileNames(log.reason) : log.reason} className="mt-1 line-clamp-1 text-[0.7rem] text-slate-500 sm:line-clamp-2 sm:text-xs">{compact ? stripFileNames(log.reason) : log.reason}</p>
                     <div className="mt-2 flex items-center justify-between gap-2 border-t border-slate-100 pt-2 sm:mt-3 sm:pt-3">
                       <p className="min-w-0 truncate text-[0.6rem] font-medium text-slate-400 sm:text-[0.62rem]"><span className="sm:hidden">{formatShortDate(log.changedAt)}</span><span className="hidden sm:inline">{formatDate(log.changedAt)}</span> · {log.changedBy || 'System'}</p>
-                      <button type="button" onClick={() => setSelectedLog(log)} className="shrink-0 rounded-lg bg-blue-600 px-2.5 py-1 text-[0.6rem] font-extrabold text-white shadow-sm transition hover:bg-blue-700 sm:px-3 sm:py-1.5 sm:text-[0.65rem]">View details</button>
+                      <button type="button" onClick={() => setSelectedLog(log)} className="shrink-0 rounded-lg bg-[#1e3a8a] px-2.5 py-1 text-[0.6rem] font-extrabold text-white shadow-sm transition hover:bg-[#182f74] sm:px-3 sm:py-1.5 sm:text-[0.65rem]">View details</button>
                     </div>
                   </li>
                 ))}
@@ -521,7 +521,7 @@ export default function AuditLogView({ frame, variant = 'table', defaultSearch =
                   {(selectedLog.changedBy || 'GS').split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase()}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">Audit record</p>
+                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Audit record</p>
                   <h3 id="audit-detail-title" className="mt-0.5 truncate text-base font-black text-slate-900 sm:text-lg">{selectedLog.entityName}</h3>
                   <p className="mt-0.5 text-xs font-semibold text-slate-500">{entityLabels[selectedLog.entityType]} · {selectedLog.entityId}</p>
                 </div>

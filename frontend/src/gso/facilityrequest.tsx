@@ -60,7 +60,7 @@ const SETTLEMENT_CHOICES: Array<{ value: FacilitySettlement; detail: string }> =
 ]
 
 const STATUS_CHIPS: Record<string, { label: string; tone: string }> = {
-  Submitted: { label: 'New', tone: 'bg-blue-50 text-blue-700' },
+  Submitted: { label: 'New', tone: 'bg-[#eef0fd] text-[#182f74]' },
   'Under Review': { label: 'Under review', tone: 'bg-amber-50 text-amber-800' },
   'Needs Information': { label: 'With requester', tone: 'bg-amber-50 text-amber-800' },
   Approved: { label: 'Approved', tone: 'bg-emerald-50 text-emerald-700' },
@@ -74,19 +74,19 @@ const NATURE_LABELS: Record<string, string> = { CURRICULAR: 'Curricular', CO_CUR
 
 const stepStyles: Record<StepStatus, { badge: string; label: string; suffix: string }> = {
   done: { badge: 'bg-emerald-600 text-white', label: 'text-emerald-700', suffix: ' · Done' },
-  current: { badge: 'bg-blue-600 text-white ring-4 ring-blue-100', label: 'text-blue-700', suffix: '' },
+  current: { badge: 'bg-[#1e3a8a] text-white ring-4 ring-[#e0e4fa]', label: 'text-[#182f74]', suffix: '' },
   upcoming: { badge: 'bg-slate-200 text-slate-700', label: 'text-slate-600', suffix: '' },
 }
 
-const primaryButton = 'rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50'
-const quietButton = 'rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 disabled:cursor-not-allowed disabled:opacity-50'
-const inputClass = 'h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
+const primaryButton = 'rounded-xl bg-[#1e3a8a] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50'
+const quietButton = 'rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-[#a9b3e8] hover:bg-[#eef0fd] hover:text-[#182f74] disabled:cursor-not-allowed disabled:opacity-50'
+const inputClass = 'h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-900 outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]'
 // Pop-up styles shared with the Item Master Data pop-ups, so every GSO pop-up looks the same.
 const dialogSectionClass = 'rounded-2xl border-2 border-slate-300/80 bg-white p-4 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-5'
 const dialogLabelClass = 'mb-2 block text-sm font-extrabold text-slate-900'
-const dialogControlClass = 'h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base font-medium text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100'
+const dialogControlClass = 'h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base font-medium text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]'
 // Pop-up footer buttons: one primary action on the right, Cancel on the left.
-const dialogPrimaryButton = 'rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-50'
+const dialogPrimaryButton = 'rounded-xl bg-[#1e3a8a] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:cursor-not-allowed disabled:opacity-50'
 const dialogCancelButton = 'rounded-xl border-2 border-slate-300 bg-white px-5 py-2.5 text-sm font-extrabold text-slate-700 shadow-sm transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-100 disabled:cursor-not-allowed disabled:opacity-50'
 
 // Field readers for a facility request. The form stores each answer as its own key.
@@ -149,7 +149,7 @@ function chipFor(request: ServiceRequest, now: number) {
   if (request.status === 'Approved' && hasItems(request)) {
     return request.slipPrintedAt ? { label: 'Ready to release', tone: 'bg-emerald-50 text-emerald-700' } : { label: 'Print slip', tone: 'bg-amber-50 text-amber-800' }
   }
-  if (request.status === 'Issued') return isOverdue(request, now) ? { label: 'Overdue', tone: 'bg-rose-50 text-rose-700' } : { label: 'Out', tone: 'bg-blue-50 text-blue-700' }
+  if (request.status === 'Issued') return isOverdue(request, now) ? { label: 'Overdue', tone: 'bg-rose-50 text-rose-700' } : { label: 'Out', tone: 'bg-[#eef0fd] text-[#182f74]' }
   if (request.status === 'For Repair' && pendingDamageAssets(request).length > 0) return { label: 'Decision needed', tone: 'bg-amber-50 text-amber-800' }
   if (request.status === 'Returned' && pendingAssets(request).length > 0) return { label: 'Missing items', tone: 'bg-rose-50 text-rose-700' }
   return STATUS_CHIPS[request.status] ?? { label: request.status, tone: 'bg-slate-100 text-slate-600' }
@@ -421,12 +421,12 @@ export default function FacilityRequests() {
   return <GsoPageFrame activePage="Facilities and equipment" searchPlaceholder="Search reference, requester, venue...">
     <style>{SLIP_PRINT_CSS}</style>
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-200/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> GSO staff checks first</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> GSO staff checks first</span>
           <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Facility Requests</h1>
-          <p className="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-blue-100">Check, release, and take back facility items in order.</p>
+          <p className="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-[#e0e4fa]">Check, release, and take back facility items in order.</p>
           <FacilitiesShortcuts active="requests" />
         </div>
       </section>
@@ -442,24 +442,24 @@ export default function FacilityRequests() {
         <section className="flex min-w-0 flex-col rounded-2xl border-2 border-slate-300/80 bg-white shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
           <div className="p-4 sm:p-5">
             <StepHeader step={1} total={2} status={selected ? 'done' : 'current'} titleId="facility-queue-title" title="Choose a request" description="Scan a slip, or pick a request from the list.">
-              <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[0.62rem] font-extrabold text-blue-700">{visible.length} request{visible.length === 1 ? '' : 's'}</span>
+              <span className="rounded-full bg-[#eef0fd] px-2.5 py-1 text-[0.62rem] font-extrabold text-[#182f74]">{visible.length} request{visible.length === 1 ? '' : 's'}</span>
             </StepHeader>
 
-            <form onSubmit={handleScan} className="mt-4 rounded-xl border-2 border-blue-200 bg-blue-50/60 p-3">
+            <form onSubmit={handleScan} className="mt-4 rounded-xl border-2 border-[#c3c8f0] bg-[#eef0fd]/60 p-3">
               <label htmlFor="facility-slip-scan" className={fieldLabel}>Scan slip</label>
               <div className="flex gap-2">
                 <div className="relative min-w-0 flex-1">
-                  <BarcodeIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-blue-600" />
-                  <input id="facility-slip-scan" ref={scanInputRef} autoFocus autoComplete="off" value={scanCode} onChange={(event) => handleScanInput(event.target.value)} placeholder="Scan or type the REQ number" className="h-11 w-full rounded-xl border border-blue-300 bg-white pl-9 pr-3 text-xs font-bold uppercase tracking-wide text-slate-900 outline-none transition placeholder:font-medium placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-500 focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                  <BarcodeIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1e3a8a]" />
+                  <input id="facility-slip-scan" ref={scanInputRef} autoFocus autoComplete="off" value={scanCode} onChange={(event) => handleScanInput(event.target.value)} placeholder="Scan or type the REQ number" className="h-11 w-full rounded-xl border border-[#a9b3e8] bg-white pl-9 pr-3 text-xs font-bold uppercase tracking-wide text-slate-900 outline-none transition placeholder:font-medium placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-500 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]" />
                 </div>
-                <button type="submit" disabled={!scanCode.trim()} className="h-11 shrink-0 rounded-xl bg-blue-600 px-4 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">Open</button>
+                <button type="submit" disabled={!scanCode.trim()} className="h-11 shrink-0 rounded-xl bg-[#1e3a8a] px-4 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50">Open</button>
               </div>
               {scanError && <p role="alert" className="mt-2 text-[0.68rem] font-bold text-rose-700">{scanError}</p>}
             </form>
 
             <div className="mt-3 flex w-full gap-2">
-              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search reference, requester, venue, or activity" aria-label="Search facility requests" className="h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
-              <button type="button" onClick={() => { setLoading(true); void loadRequests() }} disabled={loading} className="h-11 shrink-0 rounded-xl border border-slate-300 bg-white px-4 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 disabled:cursor-wait disabled:opacity-60">{loading ? 'Loading…' : 'Refresh'}</button>
+              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search reference, requester, venue, or activity" aria-label="Search facility requests" className="h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]" />
+              <button type="button" onClick={() => { setLoading(true); void loadRequests() }} disabled={loading} className="h-11 shrink-0 rounded-xl border border-slate-300 bg-white px-4 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-[#a9b3e8] hover:bg-[#eef0fd] hover:text-[#182f74] disabled:cursor-wait disabled:opacity-60">{loading ? 'Loading…' : 'Refresh'}</button>
             </div>
 
 
@@ -469,7 +469,7 @@ export default function FacilityRequests() {
                   : visible.map((request) => {
                     const chip = chipFor(request, now)
                     const isSelected = selected?.id === request.id
-                    return <button key={request.id} type="button" onClick={() => { setSelectedId(request.id); setNotice('') }} aria-current={isSelected ? 'true' : undefined} className={`block w-full rounded-xl border p-3.5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 ${isSelected ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-100' : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40'}`}>
+                    return <button key={request.id} type="button" onClick={() => { setSelectedId(request.id); setNotice('') }} aria-current={isSelected ? 'true' : undefined} className={`block w-full rounded-xl border p-3.5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] ${isSelected ? 'border-[#24409a] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : 'border-slate-200 bg-white hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}>
                       <span className="flex items-center justify-between gap-2"><span className="text-sm font-extrabold text-slate-900">{request.referenceNo}</span><span className={`shrink-0 rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold ${chip.tone}`}>{chip.label}</span></span>
                       <span className="mt-1.5 block truncate text-xs font-semibold text-slate-700">{requesterName(request)} · {formText(request.formData.departmentOrganization) || request.requesterEmail}</span>
                       <span className="mt-1 block truncate text-xs text-slate-500">{venueOf(request) || 'Venue not set'} · {dateOf(request) ? formatDate(dateOf(request)) : 'Date not set'} · {timeRangeOf(request)}</span>
@@ -482,8 +482,8 @@ export default function FacilityRequests() {
 
         <section className="flex min-w-0 flex-col rounded-2xl border-2 border-slate-300/80 bg-white p-4 sm:p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
           <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
-            <div className="min-w-0"><p className="text-xs font-extrabold uppercase tracking-wide text-blue-700">Request</p><h2 className="mt-0.5 text-base font-black leading-tight text-slate-900">Request details</h2><p className="mt-1 text-sm leading-snug text-slate-600">Follow the steps from left to right.</p></div>
-            <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-[0.62rem] font-extrabold text-blue-700">{TABS[tab].label}</span>
+            <div className="min-w-0"><p className="text-xs font-extrabold uppercase tracking-wide text-[#182f74]">Request</p><h2 className="mt-0.5 text-base font-black leading-tight text-slate-900">Request details</h2><p className="mt-1 text-sm leading-snug text-slate-600">Follow the steps from left to right.</p></div>
+            <span className="shrink-0 rounded-full bg-[#eef0fd] px-2.5 py-1 text-[0.62rem] font-extrabold text-[#182f74]">{TABS[tab].label}</span>
           </div>
           {!selected
             ? <EmptyState title={TABS[tab].empty} detail="Scan a slip or choose another stage." />
@@ -594,7 +594,7 @@ function ReleaseDialog({ request, entryMethod, onClose, onReleased }: { request:
             <p className="mt-1 text-xs font-semibold text-slate-500">{[venueOf(request), dateOf(request) ? formatDate(dateOf(request)) : '', timeRangeOf(request)].filter(Boolean).join(' · ')}</p>
           </div>
         </div>
-        <button type="button" onClick={onClose} disabled={busy} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:opacity-50">Close</button>
+        <button type="button" onClick={onClose} disabled={busy} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:opacity-50">Close</button>
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-slate-50/70 px-4 py-5 sm:px-7 sm:py-6">
@@ -603,7 +603,7 @@ function ReleaseDialog({ request, entryMethod, onClose, onReleased }: { request:
           <section aria-labelledby="release-requester" className={dialogSectionClass}>
             <DialogSectionHeader id="release-requester" title="1. Requester" detail="Release the items only when the requester is here." />
             <div className="flex items-center gap-3 rounded-xl border-2 border-slate-200 bg-slate-50/70 p-3.5">
-              <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-blue-100 text-xs font-black text-blue-800">{initialsOf(fullName)}</span>
+              <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#e0e4fa] text-xs font-black text-[#182f74]">{initialsOf(fullName)}</span>
               <div className="min-w-0">
                 <p className="truncate text-sm font-extrabold text-slate-900">{fullName}</p>
                 <p className="truncate text-xs font-semibold text-slate-500">{[formText(request.formData.departmentOrganization), request.requesterEmail].filter(Boolean).join(' · ')}</p>
@@ -622,7 +622,7 @@ function ReleaseDialog({ request, entryMethod, onClose, onReleased }: { request:
             <ul className="space-y-2">
               {request.assets.map((asset) => <li key={asset.id} className="flex items-center justify-between gap-3 rounded-xl border-2 border-slate-200 bg-white px-4 py-3">
                 <span className="min-w-0"><span className="block truncate text-sm font-extrabold text-slate-900">{asset.itemName}</span><span className="block text-xs text-slate-500">{asset.itemCode}</span></span>
-                <span className="shrink-0 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-extrabold text-blue-800">{asset.quantity} {asset.unitOfMeasure}</span>
+                <span className="shrink-0 rounded-lg bg-[#eef0fd] px-2.5 py-1 text-xs font-extrabold text-[#182f74]">{asset.quantity} {asset.unitOfMeasure}</span>
               </li>)}
             </ul>
           </section>
@@ -646,7 +646,7 @@ function ReleaseDialog({ request, entryMethod, onClose, onReleased }: { request:
 }
 
 function EntryEyebrow({ method, action }: { method: EntryMethod; action: string }) {
-  return <p className={`inline-flex items-center gap-1.5 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] ${method === 'typed' ? 'text-amber-700' : 'text-blue-600'}`}>
+  return <p className={`inline-flex items-center gap-1.5 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] ${method === 'typed' ? 'text-amber-700' : 'text-[#1e3a8a]'}`}>
     <BarcodeIcon className="h-3.5 w-3.5" /> {method === 'typed' ? 'REQ number typed' : 'Slip scanned'} · {action}
   </p>
 }
@@ -691,8 +691,8 @@ function CheckCard({ checked, onChange, title, detail, inputRef }: {
   detail: string
   inputRef?: RefObject<HTMLInputElement | null>
 }) {
-  return <label className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-4 transition ${checked ? 'border-blue-400 bg-blue-50/70 ring-2 ring-blue-100' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
-    <input ref={inputRef} type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600" />
+  return <label className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-4 transition ${checked ? 'border-[#8b98de] bg-[#eef0fd]/70 ring-2 ring-[#e0e4fa]' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
+    <input ref={inputRef} type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#1e3a8a]" />
     <span>
       <span className="block text-sm font-extrabold text-slate-900">{title}</span>
       <span className="mt-1 block text-xs leading-relaxed text-slate-600">{detail}</span>
@@ -795,7 +795,7 @@ function ReturnDialog({ request, entryMethod, now, onClose, onReturned }: { requ
             <p className="mt-1 text-xs font-semibold text-slate-500">{[venueOf(request), dateOf(request) ? formatDate(dateOf(request)) : '', timeRangeOf(request)].filter(Boolean).join(' · ')}</p>
           </div>
         </div>
-        <button type="button" onClick={onClose} disabled={busy} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:opacity-50">Close</button>
+        <button type="button" onClick={onClose} disabled={busy} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:opacity-50">Close</button>
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-slate-50/70 px-4 py-5 sm:px-7 sm:py-6">
@@ -805,7 +805,7 @@ function ReturnDialog({ request, entryMethod, now, onClose, onReturned }: { requ
             <DialogSectionHeader id="return-who" title="1. Returning the items" detail="Confirm that the items are being returned now." />
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-slate-200 bg-slate-50/70 p-3.5">
               <div className="flex min-w-0 items-center gap-3">
-                <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-blue-100 text-xs font-black text-blue-800">{initialsOf(fullName)}</span>
+                <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#e0e4fa] text-xs font-black text-[#182f74]">{initialsOf(fullName)}</span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-extrabold text-slate-900">{fullName}</p>
                   <p className="truncate text-xs font-semibold text-slate-500">{[formText(request.formData.departmentOrganization), request.requesterEmail].filter(Boolean).join(' · ')}</p>
@@ -827,7 +827,7 @@ function ReturnDialog({ request, entryMethod, now, onClose, onReturned }: { requ
                 <h3 id="return-check" className="text-sm font-extrabold text-slate-900">2. Check each item</h3>
                 <p className="mt-1 text-sm text-slate-600">Count what came back. Items that need repair go to Repair &amp; Maintenance, where the repair check is done.</p>
               </div>
-              <button type="button" onClick={() => { setCounts(Object.fromEntries(open.map((asset) => [String(asset.id), completeCount(asset)]))); setCheckedAll(false) }} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800">Mark all complete</button>
+              <button type="button" onClick={() => { setCounts(Object.fromEntries(open.map((asset) => [String(asset.id), completeCount(asset)]))); setCheckedAll(false) }} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:border-[#a9b3e8] hover:bg-[#eef0fd] hover:text-[#182f74]">Mark all complete</button>
             </div>
             <div className="space-y-3">
               {lines.map((line) => {
@@ -860,7 +860,7 @@ function ReturnDialog({ request, entryMethod, now, onClose, onReturned }: { requ
                     <div role="radiogroup" aria-label={`Who checks ${line.asset.itemName}`} className="mt-2 grid gap-2 sm:grid-cols-2">
                       {REPAIR_OWNERS.map((owner) => {
                         const chosen = line.entry.repairBy === owner.value
-                        return <button key={owner.value} type="button" role="radio" aria-checked={chosen} onClick={() => setCount(id, { repairBy: owner.value })} className={`rounded-xl border-2 px-3.5 py-2.5 text-left transition ${chosen ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white hover:border-blue-300'}`}>
+                        return <button key={owner.value} type="button" role="radio" aria-checked={chosen} onClick={() => setCount(id, { repairBy: owner.value })} className={`rounded-xl border-2 px-3.5 py-2.5 text-left transition ${chosen ? 'border-[#1e3a8a] bg-[#eef0fd]' : 'border-slate-200 bg-white hover:border-[#a9b3e8]'}`}>
                           <span className="block text-xs font-extrabold text-slate-900">{owner.label}</span>
                           <span className="mt-0.5 block text-[0.68rem] font-medium text-slate-500">{owner.detail}</span>
                         </button>
@@ -993,9 +993,9 @@ function ReviewPanel({ request, clashing, stockById, scanned, entryMethod, now, 
         </div>}
         <p className={fieldLabel}>Reject reason</p>
         <div className="mb-2 flex flex-wrap gap-2" role="group" aria-label="Quick reasons">
-          {rejectReasons.map((reason) => <button key={reason.label} type="button" onClick={() => { setNote(reason.text); setError('') }} className={`rounded-full border px-3 py-1.5 text-[0.68rem] font-extrabold transition ${note === reason.text ? 'border-blue-500 bg-blue-50 text-blue-800' : 'border-slate-300 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50'}`}>{reason.label}</button>)}
+          {rejectReasons.map((reason) => <button key={reason.label} type="button" onClick={() => { setNote(reason.text); setError('') }} className={`rounded-full border px-3 py-1.5 text-[0.68rem] font-extrabold transition ${note === reason.text ? 'border-[#24409a] bg-[#eef0fd] text-[#182f74]' : 'border-slate-300 bg-white text-slate-700 hover:border-[#a9b3e8] hover:bg-[#eef0fd]'}`}>{reason.label}</button>)}
         </div>
-        <textarea ref={noteRef} value={note} onChange={(event) => { setNote(event.target.value); setError('') }} maxLength={2000} aria-label="Reason" className="min-h-20 w-full resize-y rounded-xl border border-slate-300 bg-white p-3 text-xs font-medium outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" placeholder="Pick one above or type it." />
+        <textarea ref={noteRef} value={note} onChange={(event) => { setNote(event.target.value); setError('') }} maxLength={2000} aria-label="Reason" className="min-h-20 w-full resize-y rounded-xl border border-slate-300 bg-white p-3 text-xs font-medium outline-none focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]" placeholder="Pick one above or type it." />
         <ActionBar error={error}>
           <button type="button" disabled={busy} onClick={reject} className="rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-xs font-extrabold text-rose-700 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-50">Reject</button>
           <button type="button" disabled={busy || clashing.length > 0 || stockProblems.length > 0} onClick={() => void changeStatus('Approved', rows.length > 0 ? `${reference} approved. Print its slip next.` : `${reference} approved.`)} className={primaryButton}>{busy ? 'Saving…' : 'Approve'}</button>
@@ -1126,7 +1126,7 @@ function SettleRow({ request, asset, onSettled }: { request: ServiceRequest; ass
     <div role="radiogroup" aria-label={`Settle ${asset.itemName}`} className="mt-3 grid gap-2 sm:grid-cols-3">
       {SETTLEMENT_CHOICES.map((option) => {
         const picked = choice === option.value
-        return <button key={option.value} type="button" role="radio" aria-checked={picked} onClick={() => setChoice(option.value)} className={`rounded-xl border-2 p-2.5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 ${picked ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-100' : 'border-slate-200 bg-white hover:border-blue-300'}`}>
+        return <button key={option.value} type="button" role="radio" aria-checked={picked} onClick={() => setChoice(option.value)} className={`rounded-xl border-2 p-2.5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] ${picked ? 'border-[#24409a] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : 'border-slate-200 bg-white hover:border-[#a9b3e8]'}`}>
           <span className="block text-xs font-extrabold text-slate-900">{option.value}</span>
           <span className="mt-0.5 block text-[0.62rem] leading-snug text-slate-600">{option.detail}</span>
         </button>
@@ -1161,7 +1161,7 @@ function SlipPrinted({ request, printing, onReprint }: { request: ServiceRequest
   return <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <p className="text-[0.68rem] font-semibold text-slate-600"><span className="font-extrabold text-slate-800">Slip printed</span>{request.slipPrintedBy ? ` by ${request.slipPrintedBy}` : ''}{request.slipPrintedAt ? ` · ${formatDateTime(request.slipPrintedAt)}` : ''}</p>
-      <button type="button" onClick={() => setOpen((current) => !current)} aria-expanded={open} className="text-[0.68rem] font-extrabold text-blue-700 hover:text-blue-900">{open ? 'Cancel reprint' : 'Reprint'}</button>
+      <button type="button" onClick={() => setOpen((current) => !current)} aria-expanded={open} className="text-[0.68rem] font-extrabold text-[#182f74] hover:text-[#152866]">{open ? 'Cancel reprint' : 'Reprint'}</button>
     </div>
     {open && <div className="mt-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
       <label className="block">
@@ -1245,14 +1245,14 @@ function FacilitySummary({ request, now }: { request: ServiceRequest; now: numbe
   return <div>
     <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
       <div className="min-w-0">
-        <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.14em] text-blue-700">{request.referenceNo}</p>
+        <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.14em] text-[#182f74]">{request.referenceNo}</p>
         <h3 className="mt-1 text-lg font-black text-slate-900">{requesterName(request)}</h3>
         <p className="mt-0.5 text-xs font-semibold text-slate-600">{[formText(request.formData.requesterEmployeeCode), formText(request.formData.departmentOrganization) || 'Department not set'].filter(Boolean).join(' · ')}</p>
         <p className="mt-0.5 text-[0.65rem] text-slate-500">{request.requesterEmail}</p>
       </div>
       <span className={`rounded-full px-2.5 py-1.5 text-[0.62rem] font-extrabold ${chip.tone}`}>{chip.label}</span>
     </div>
-    <div className="mt-2 rounded-xl border border-blue-100 bg-white px-3.5 py-3">
+    <div className="mt-2 rounded-xl border border-[#e0e4fa] bg-white px-3.5 py-3">
       <p className="text-sm font-black leading-snug text-slate-900">{formText(request.formData.venue) || 'Venue not set'} <span className="font-semibold text-slate-400">·</span> {dateOf(request) ? formatDate(dateOf(request)) : 'Date not set'} <span className="font-semibold text-slate-400">·</span> {timeRangeOf(request) || 'Time not set'}</p>
       <p className="mt-1 text-xs font-semibold leading-relaxed text-slate-600">{participantsOf(request)} <span className="text-slate-300">·</span> {natureOf(request)} <span className="text-slate-300">·</span> {itemCount > 0 ? `${itemCount} item${itemCount === 1 ? '' : 's'}` : 'Venue only'}</p>
     </div>
@@ -1272,7 +1272,7 @@ function FlowTrail({ steps, current }: { steps: string[]; current: number }) {
       const active = index === current
       return <li key={step} aria-current={active ? 'step' : undefined} className="flex min-w-0 flex-1 items-start last:flex-none">
         <div className="flex shrink-0 flex-col items-center gap-1">
-          <span className={`grid h-6 w-6 place-items-center rounded-full border-2 text-[0.6rem] font-black ${done ? 'border-emerald-500 bg-emerald-500 text-white' : active ? 'border-blue-600 bg-white text-blue-700 ring-4 ring-blue-100' : 'border-slate-300 bg-white text-slate-400'}`}>{done ? '✓' : index + 1}</span>
+          <span className={`grid h-6 w-6 place-items-center rounded-full border-2 text-[0.6rem] font-black ${done ? 'border-emerald-500 bg-emerald-500 text-white' : active ? 'border-[#1e3a8a] bg-white text-[#182f74] ring-4 ring-[#e0e4fa]' : 'border-slate-300 bg-white text-slate-400'}`}>{done ? '✓' : index + 1}</span>
           <span className={`whitespace-nowrap text-[0.6rem] font-extrabold ${done || active ? 'text-slate-800' : 'text-slate-400'}`}>{step}</span>
         </div>
         {index < steps.length - 1 && <span aria-hidden="true" className={`mx-1.5 mt-3 h-0.5 min-w-4 flex-1 rounded-full ${done ? 'bg-emerald-500' : 'bg-slate-200'}`} />}
@@ -1350,9 +1350,9 @@ function StageSelector({ active, counts, onChange }: { active: Tab; counts: Reco
   return <div className="grid grid-cols-2 gap-2 lg:grid-cols-4" role="group" aria-label="Facility request stages">
     {TAB_ORDER.map((key, index) => {
       const selected = key === active
-      return <button key={key} type="button" aria-pressed={selected} onClick={() => onChange(key)} className={`rounded-xl border-2 p-3 text-left shadow-md transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 ${selected ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-100' : 'border-slate-300/80 bg-white shadow-slate-300/35 ring-1 ring-slate-900/5 hover:border-blue-300 hover:bg-blue-50/40'}`}>
-        <span className={`block text-xs font-extrabold ${selected ? 'text-blue-800' : 'text-slate-900'}`}><span className={selected ? 'text-blue-600' : 'text-slate-400'}>{index + 1}.</span> {TABS[key].label}</span>
-        <span className={`mt-1 block text-[0.68rem] font-semibold ${selected ? 'text-blue-700' : 'text-slate-500'}`}>{counts[key]} request{counts[key] === 1 ? '' : 's'}</span>
+      return <button key={key} type="button" aria-pressed={selected} onClick={() => onChange(key)} className={`rounded-xl border-2 p-3 text-left shadow-md transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] ${selected ? 'border-[#24409a] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : 'border-slate-300/80 bg-white shadow-slate-300/35 ring-1 ring-slate-900/5 hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}>
+        <span className={`block text-xs font-extrabold ${selected ? 'text-[#182f74]' : 'text-slate-900'}`}><span className={selected ? 'text-[#1e3a8a]' : 'text-slate-400'}>{index + 1}.</span> {TABS[key].label}</span>
+        <span className={`mt-1 block text-[0.68rem] font-semibold ${selected ? 'text-[#182f74]' : 'text-slate-500'}`}>{counts[key]} request{counts[key] === 1 ? '' : 's'}</span>
       </button>
     })}
   </div>

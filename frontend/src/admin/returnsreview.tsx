@@ -34,13 +34,13 @@ const actionDetails: Record<ApprovalAction, { label: string; tone: string; effec
   },
   Replaced: {
     label: 'Settle as replaced',
-    tone: 'bg-blue-50 text-blue-700 ring-blue-200',
+    tone: 'bg-[#eef0fd] text-[#182f74] ring-[#c3c8f0]',
     effect: 'Approving adds the replacement to stock and clears the employee.',
     approveLabel: 'Approve replacement',
   },
 }
 
-const fieldClass = 'h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100'
+const fieldClass = 'h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]'
 
 export default function ReturnsReview() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -122,20 +122,19 @@ export default function ReturnsReview() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f4f7fb] font-['Plus_Jakarta_Sans'] text-slate-900 selection:bg-blue-200">
+    <main className="min-h-screen bg-[#f4f7fb] font-['Plus_Jakarta_Sans'] text-slate-900 selection:bg-[#c3c8f0]">
       <AdminNavbar activePath="/admin/returns" mobileMenuOpen={mobileMenuOpen} onMobileMenuClose={() => setMobileMenuOpen(false)} />
       <section className="min-h-screen lg:pl-72">
         <AdminPageHeader pageName="Returns review" subtitle="Approvals and lost-item waivers" onOpenMenu={() => setMobileMenuOpen(true)} onSignOut={handleSignOut} />
 
         <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-9">
-          <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-            <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+          <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+            
             <div className="relative">
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-white/8 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
-                <span className="h-1.5 w-1.5 rounded-full bg-blue-400" /> IT Admin workspace
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> IT Admin workspace
               </span>
               <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Returns review</h1>
-              <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-blue-100">Approve write-offs and settle lost items. Check each request before you decide.</p>
+              <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#e0e4fa]">Approve write-offs and settle lost items. Check each request before you decide.</p>
             </div>
           </section>
 
@@ -173,7 +172,7 @@ export default function ReturnsReview() {
                       {!isOpen && !request.requestedByYou && (
                         <div className="flex gap-2">
                           <button type="button" onClick={() => openDecision(request.returnId, 'reject')} className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50">Decline</button>
-                          <button type="button" onClick={() => openDecision(request.returnId, 'approve')} className="rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-blue-700">Review &amp; approve</button>
+                          <button type="button" onClick={() => openDecision(request.returnId, 'approve')} className="rounded-xl bg-[#1e3a8a] px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-[#182f74]">Review &amp; approve</button>
                         </div>
                       )}
                     </div>
@@ -190,7 +189,7 @@ export default function ReturnsReview() {
                     )}
 
                     {isOpen && decision && (
-                      <form onSubmit={(event) => handleDecision(event, request)} className={`mt-3 rounded-xl border p-3.5 ${decision.kind === 'approve' ? 'border-blue-100 bg-blue-50/50' : 'border-rose-100 bg-rose-50/50'}`}>
+                      <form onSubmit={(event) => handleDecision(event, request)} className={`mt-3 rounded-xl border p-3.5 ${decision.kind === 'approve' ? 'border-[#e0e4fa] bg-[#eef0fd]/50' : 'border-rose-100 bg-rose-50/50'}`}>
                         <p className="text-xs font-semibold text-slate-700">
                           {decision.kind === 'approve' ? details.effect : 'The request is closed and GSO sees your reason. Nothing else changes.'}
                         </p>
@@ -213,7 +212,7 @@ export default function ReturnsReview() {
                           <button
                             type="submit"
                             disabled={isBusy || (decision.kind === 'reject' && !decisionNote.trim())}
-                            className={`rounded-xl px-3.5 py-2 text-xs font-extrabold text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${decision.kind === 'approve' ? 'bg-blue-600 hover:bg-blue-700' : 'bg-rose-600 hover:bg-rose-700'}`}
+                            className={`rounded-xl px-3.5 py-2 text-xs font-extrabold text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${decision.kind === 'approve' ? 'bg-[#1e3a8a] hover:bg-[#182f74]' : 'bg-rose-600 hover:bg-rose-700'}`}
                           >
                             {isBusy ? 'Saving…' : decision.kind === 'approve' ? details.approveLabel : 'Decline request'}
                           </button>

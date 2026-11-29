@@ -63,7 +63,7 @@ function prepareReceipt(file: File) {
 
 const PANEL_CARD = 'rounded-2xl border border-slate-200 bg-white p-5'
 const FIELD_LABEL = 'mb-1.5 block text-xs font-extrabold text-slate-700'
-const FIELD_INPUT = 'h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
+const FIELD_INPUT = 'h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]'
 const PANEL_CLOSE = 'shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50'
 const ERROR_BOX = 'rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700'
 
@@ -172,7 +172,7 @@ function ChargePanel({ charge, onClose, onPaid }: { charge: ChargeRow; onClose: 
       <div role="dialog" aria-modal="true" aria-labelledby="charge-panel-title" onClick={(event) => event.stopPropagation()} className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-950/30">
         <header className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4 sm:px-6">
           <div className="min-w-0">
-            <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-blue-600">{CHARGE_SOURCE_LABEL[charge.kind]}</p>
+            <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-[#1e3a8a]">{CHARGE_SOURCE_LABEL[charge.kind]}</p>
             <h2 id="charge-panel-title" className="mt-0.5 truncate text-lg font-black text-slate-900">{charge.itemName}</h2>
             <p className="mt-0.5 truncate text-xs font-semibold text-slate-500">{charge.referenceNo} · {charge.personName}</p>
           </div>
@@ -251,8 +251,8 @@ function ChargePanel({ charge, onClose, onPaid }: { charge: ChargeRow; onClose: 
                       <img src={preview} alt="Receipt preview" className="max-h-72 w-full object-contain p-2" />
                     </div>
                   ) : (
-                    <button type="button" disabled={busy || checking} onClick={() => fileInput.current?.click()} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); void chooseFile(event.dataTransfer.files.item(0)) }} className="flex w-full flex-col items-center gap-1 rounded-xl border-2 border-dashed border-blue-200 bg-blue-50/40 px-4 py-6 text-center transition hover:border-blue-400 hover:bg-blue-50 disabled:cursor-wait">
-                      <span className="text-sm font-extrabold text-blue-800">{checking ? 'Checking the picture…' : 'Choose a receipt photo'}</span>
+                    <button type="button" disabled={busy || checking} onClick={() => fileInput.current?.click()} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); void chooseFile(event.dataTransfer.files.item(0)) }} className="flex w-full flex-col items-center gap-1 rounded-xl border-2 border-dashed border-[#c3c8f0] bg-[#eef0fd]/40 px-4 py-6 text-center transition hover:border-[#8b98de] hover:bg-[#eef0fd] disabled:cursor-wait">
+                      <span className="text-sm font-extrabold text-[#182f74]">{checking ? 'Checking the picture…' : 'Choose a receipt photo'}</span>
                       <span className="text-[0.7rem] font-semibold text-slate-600">Click here, or drop the file on this box</span>
                       <span className="text-[0.65rem] text-slate-500">JPG, PNG, or WebP. Big phone photos are resized for you.</span>
                     </button>
@@ -358,7 +358,7 @@ function WaiverPanel({ waiver, onClose, onSaved }: { waiver: WaivedRow; onClose:
       <div role="dialog" aria-modal="true" aria-labelledby="charge-panel-title" onClick={(event) => event.stopPropagation()} className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-950/30">
         <header className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4 sm:px-6">
           <div className="min-w-0">
-            <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-blue-600">{CHARGE_SOURCE_LABEL[waiver.kind]} · Waived</p>
+            <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-[#1e3a8a]">{CHARGE_SOURCE_LABEL[waiver.kind]} · Waived</p>
             <h2 id="charge-panel-title" className="mt-0.5 truncate text-lg font-black text-slate-900">{waiver.itemName}</h2>
             <p className="mt-0.5 truncate text-xs font-semibold text-slate-500">{waiver.referenceNo} · {waiver.personName}</p>
           </div>
@@ -391,7 +391,7 @@ function WaiverPanel({ waiver, onClose, onSaved }: { waiver: WaivedRow; onClose:
                         <p className="truncate text-sm font-bold text-slate-900">{proof.proofName || 'Signed waiver.pdf'}</p>
                         <p className="text-xs font-semibold text-slate-500">PDF file</p>
                       </div>
-                      <a href={proof.proofData} download={proof.proofName || 'signed-waiver.pdf'} className="shrink-0 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-blue-700">Open file</a>
+                      <a href={proof.proofData} download={proof.proofName || 'signed-waiver.pdf'} className="shrink-0 rounded-xl bg-[#1e3a8a] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#182f74]">Open file</a>
                     </div>
                   )}
                   <dl className="grid gap-3 sm:grid-cols-2">
@@ -424,8 +424,8 @@ function WaiverPanel({ waiver, onClose, onSaved }: { waiver: WaivedRow; onClose:
                   )}
                 </div>
               ) : (
-                <button type="button" disabled={busy || checking} onClick={() => fileInput.current?.click()} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); void chooseFile(event.dataTransfer.files.item(0)) }} className="flex w-full flex-col items-center gap-1 rounded-xl border-2 border-dashed border-blue-200 bg-blue-50/40 px-4 py-6 text-center transition hover:border-blue-400 hover:bg-blue-50 disabled:cursor-wait">
-                  <span className="text-sm font-extrabold text-blue-800">{checking ? 'Checking the file…' : 'Choose a file or picture'}</span>
+                <button type="button" disabled={busy || checking} onClick={() => fileInput.current?.click()} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); void chooseFile(event.dataTransfer.files.item(0)) }} className="flex w-full flex-col items-center gap-1 rounded-xl border-2 border-dashed border-[#c3c8f0] bg-[#eef0fd]/40 px-4 py-6 text-center transition hover:border-[#8b98de] hover:bg-[#eef0fd] disabled:cursor-wait">
+                  <span className="text-sm font-extrabold text-[#182f74]">{checking ? 'Checking the file…' : 'Choose a file or picture'}</span>
                   <span className="text-[0.7rem] font-semibold text-slate-600">Click here, or drop the file on this box</span>
                   <span className="text-[0.65rem] text-slate-500">PDF, JPG, PNG, or WebP. Up to 1 MB.</span>
                 </button>
@@ -446,7 +446,7 @@ function WaiverPanel({ waiver, onClose, onSaved }: { waiver: WaivedRow; onClose:
         </div>
 
         <footer className="shrink-0 space-y-2 border-t border-slate-200 bg-white px-4 py-4 sm:px-6">
-          <button type="button" disabled={busy || checking || !file || !preview} onClick={() => { void submit() }} className="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
+          <button type="button" disabled={busy || checking || !file || !preview} onClick={() => { void submit() }} className="w-full rounded-xl bg-[#1e3a8a] px-4 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50">
             {busy ? 'Saving…' : proof ? 'Replace proof' : 'Save proof'}
           </button>
           <p className="text-center text-[0.7rem] font-semibold text-slate-500">{buttonHint}</p>
@@ -496,17 +496,16 @@ export default function GsoPayments() {
 
   return (
     <GsoPageFrame activePage="Proof of Settlements" searchPlaceholder="Search requester, item, or reference...">
-      <section className="isolate relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
-        <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-white/8 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
-          <span className="h-1.5 w-1.5 rounded-full bg-blue-400" /> Proof of settlements
+      <section className="isolate relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Proof of settlements
         </span>
         <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Proof of Settlements</h1>
-        <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-blue-100">Charged items waiting for payment, and waived items waiting for their signed waiver.</p>
+        <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#e0e4fa]">Charged items waiting for payment, and waived items waiting for their signed waiver.</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-xl bg-white/10 px-4 py-3"><p className="text-[0.6rem] font-extrabold uppercase tracking-wide text-blue-100">To pay</p><p className="mt-1 text-xl font-black">{toPay.length}</p></div>
-          <div className="rounded-xl bg-white/10 px-4 py-3"><p className="text-[0.6rem] font-extrabold uppercase tracking-wide text-blue-100">Estimated to collect</p><p className="mt-1 text-xl font-black">{money(totalToPay)}</p></div>
-          <div className="rounded-xl bg-white/10 px-4 py-3"><p className="text-[0.6rem] font-extrabold uppercase tracking-wide text-blue-100">Paid</p><p className="mt-1 text-xl font-black">{paidCount}</p></div>
-          <div className="rounded-xl bg-white/10 px-4 py-3"><p className="text-[0.6rem] font-extrabold uppercase tracking-wide text-blue-100">Waived</p><p className="mt-1 text-xl font-black">{waivers.length}</p></div>
+          <div className="rounded-xl bg-white/10 px-4 py-3"><p className="text-[0.6rem] font-extrabold uppercase tracking-wide text-[#e0e4fa]">To pay</p><p className="mt-1 text-xl font-black">{toPay.length}</p></div>
+          <div className="rounded-xl bg-white/10 px-4 py-3"><p className="text-[0.6rem] font-extrabold uppercase tracking-wide text-[#e0e4fa]">Estimated to collect</p><p className="mt-1 text-xl font-black">{money(totalToPay)}</p></div>
+          <div className="rounded-xl bg-white/10 px-4 py-3"><p className="text-[0.6rem] font-extrabold uppercase tracking-wide text-[#e0e4fa]">Paid</p><p className="mt-1 text-xl font-black">{paidCount}</p></div>
+          <div className="rounded-xl bg-white/10 px-4 py-3"><p className="text-[0.6rem] font-extrabold uppercase tracking-wide text-[#e0e4fa]">Waived</p><p className="mt-1 text-xl font-black">{waivers.length}</p></div>
         </div>
       </section>
 
@@ -517,12 +516,12 @@ export default function GsoPayments() {
         <div className="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
             {(['All', 'Waived', 'Paid', 'To pay'] as const).map((option) => (
-              <button key={option} type="button" aria-pressed={filter === option} onClick={() => setFilter(option)} className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${filter === option ? 'bg-blue-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
+              <button key={option} type="button" aria-pressed={filter === option} onClick={() => setFilter(option)} className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${filter === option ? 'bg-[#1e3a8a] text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
                 {option}
               </button>
             ))}
           </div>
-          <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search requester, item, or reference…" className="h-10 w-full rounded-xl border border-slate-300 px-3 text-xs font-medium outline-none focus:border-blue-500 sm:w-72" />
+          <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search requester, item, or reference…" className="h-10 w-full rounded-xl border border-slate-300 px-3 text-xs font-medium outline-none focus:border-[#24409a] sm:w-72" />
         </div>
         {loading ? (
           <p className="px-5 py-10 text-center text-xs font-semibold text-slate-500">Loading charges…</p>
@@ -544,7 +543,7 @@ export default function GsoPayments() {
               </thead>
               <tbody>
                 {visible.map(({ row }) => row.type === 'charge' ? (
-                  <tr key={`charge-${row.charge.kind}-${row.charge.ref}`} onClick={() => setSelected(row)} className="cursor-pointer border-t border-slate-100 text-slate-700 transition hover:bg-blue-50/50">
+                  <tr key={`charge-${row.charge.kind}-${row.charge.ref}`} onClick={() => setSelected(row)} className="cursor-pointer border-t border-slate-100 text-slate-700 transition hover:bg-[#eef0fd]/50">
                     <td className="px-5 py-3.5 font-semibold text-slate-800">{row.charge.personName}</td>
                     <td className="max-w-xs truncate px-5 py-3.5">{row.charge.itemName}</td>
                     <td className="px-5 py-3.5">{CHARGE_SOURCE_LABEL[row.charge.kind]}</td>
@@ -560,7 +559,7 @@ export default function GsoPayments() {
                     </td>
                   </tr>
                 ) : (
-                  <tr key={`waiver-${row.waiver.kind}-${row.waiver.ref}`} onClick={() => setSelected(row)} className="cursor-pointer border-t border-slate-100 text-slate-700 transition hover:bg-blue-50/50">
+                  <tr key={`waiver-${row.waiver.kind}-${row.waiver.ref}`} onClick={() => setSelected(row)} className="cursor-pointer border-t border-slate-100 text-slate-700 transition hover:bg-[#eef0fd]/50">
                     <td className="px-5 py-3.5 font-semibold text-slate-800">{row.waiver.personName}</td>
                     <td className="max-w-xs truncate px-5 py-3.5">{row.waiver.itemName}</td>
                     <td className="px-5 py-3.5">{CHARGE_SOURCE_LABEL[row.waiver.kind]}</td>

@@ -41,7 +41,7 @@ export default function ComputerLabSupportPanel({ queueHref }: { queueHref: stri
 
   // "In progress" has no tab of its own on the workboard, so it opens the queue without a filter.
   const metrics = [
-    { label: 'New', value: summary?.new ?? 0, tone: 'text-blue-700', href: `${queueHref}?queue=new` },
+    { label: 'New', value: summary?.new ?? 0, tone: 'text-[#182f74]', href: `${queueHref}?queue=new` },
     { label: 'In progress', value: summary?.inProgress ?? 0, tone: 'text-violet-700', href: queueHref },
     { label: 'Overdue', value: summary?.overdue ?? 0, tone: 'text-rose-700', href: `${queueHref}?queue=overdue` },
   ]
@@ -50,13 +50,13 @@ export default function ComputerLabSupportPanel({ queueHref }: { queueHref: stri
     <section className={`overflow-hidden ${boxClass}`} aria-labelledby="computer-lab-support-title">
       <div className="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700"><Icon name="tool" /></span>
+          <span className="grid h-9 w-9 place-items-center rounded-xl border border-[#e0e4fa] bg-[#eef0fd] text-[#182f74]"><Icon name="tool" /></span>
           <div>
             <h2 id="computer-lab-support-title" className="text-sm font-black tracking-tight text-slate-900">Computer Lab Support</h2>
             <p className="mt-0.5 text-[0.68rem] font-medium text-slate-500">Jobs routed to ITSS Support</p>
           </div>
         </div>
-        <a href={queueHref} className="inline-flex min-h-9 items-center justify-center gap-1.5 self-start rounded-xl border border-slate-300 bg-white px-3 py-2 text-[0.68rem] font-extrabold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 sm:self-auto">
+        <a href={queueHref} className="inline-flex min-h-9 items-center justify-center gap-1.5 self-start rounded-xl border border-slate-300 bg-white px-3 py-2 text-[0.68rem] font-extrabold text-slate-700 shadow-sm transition hover:border-[#a9b3e8] hover:bg-[#eef0fd] hover:text-[#182f74] sm:self-auto">
           Open queue <Icon name="arrow" className="h-3.5 w-3.5" />
         </a>
       </div>
@@ -76,8 +76,8 @@ export default function ComputerLabSupportPanel({ queueHref }: { queueHref: stri
       {jobs.length > 0 && (
         <div className="divide-y divide-slate-100 border-t border-slate-100">
           {jobs.map((job) => (
-            <a key={job.id} href={`${queueHref}?request=${encodeURIComponent(job.id)}`} className="group flex items-center gap-3 px-5 py-3 transition hover:bg-blue-50/50 sm:px-6">
-              <span className={`h-2 w-2 shrink-0 rounded-full ${job.isOverdue ? 'bg-rose-500' : job.priority === 'Urgent' ? 'bg-amber-500' : 'bg-blue-500'}`} />
+            <a key={job.id} href={`${queueHref}?request=${encodeURIComponent(job.id)}`} className="group flex items-center gap-3 px-5 py-3 transition hover:bg-[#eef0fd]/50 sm:px-6">
+              <span className={`h-2 w-2 shrink-0 rounded-full ${job.isOverdue ? 'bg-rose-500' : job.priority === 'Urgent' ? 'bg-amber-500' : 'bg-[#24409a]'}`} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-xs font-extrabold text-slate-800">{job.title || 'Service request'}</span>
                 <span className="mt-0.5 block truncate text-[0.62rem] font-semibold text-slate-500">{job.referenceNo} · {job.location || 'Location not set'}</span>
@@ -86,7 +86,7 @@ export default function ComputerLabSupportPanel({ queueHref }: { queueHref: stri
                 {job.isOverdue && <Icon name="warning" className="h-3 w-3" />}
                 {job.deadlineLabel || 'Open'}
               </span>
-              <Icon name="arrow" className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-700" />
+              <Icon name="arrow" className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#182f74]" />
             </a>
           ))}
         </div>

@@ -4,7 +4,7 @@ import { formatDate, formatDateTime } from '../requesters/requesterrequestutils'
 import { LINE_STATUS, ROUTES, formText, linesOf } from './requisitionFlow'
 
 export const fieldLabel = 'mb-1.5 block text-[0.62rem] font-extrabold uppercase tracking-wide text-slate-600'
-export const fieldInput = 'h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100'
+export const fieldInput = 'h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-900 outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e4e8fb]'
 
 const routeOrder: StaffRoute[] = ['ISSUE', 'HEAD_ISSUE', 'PURCHASE']
 
@@ -27,11 +27,11 @@ export function RouteLegend({ onDark = false }: { onDark?: boolean }) {
       const info = ROUTES[route]
       return <div key={route} className={onDark ? 'rounded-2xl border border-white/10 bg-white/8 px-4 py-3' : `rounded-xl border p-3 ${info.tone}`}>
         <div className="flex items-center gap-2">
-          <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-lg text-[0.62rem] font-black ${onDark ? 'bg-white/10 text-blue-100' : info.solid}`}>{info.step}</span>
+          <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-lg text-[0.62rem] font-black ${onDark ? 'bg-white/10 text-[#e0e4fa]' : info.solid}`}>{info.step}</span>
           <p className={`text-xs font-black ${onDark ? 'text-white' : ''}`}>{info.label}</p>
         </div>
-        <p className={`mt-1.5 text-[0.65rem] font-semibold leading-relaxed ${onDark ? 'text-blue-100' : 'opacity-90'}`}>{info.rule}</p>
-        <p className={`mt-1 text-[0.56rem] font-extrabold uppercase tracking-[0.12em] ${onDark ? 'text-blue-200/80' : 'opacity-70'}`}>{info.who}</p>
+        <p className={`mt-1.5 text-[0.65rem] font-semibold leading-relaxed ${onDark ? 'text-[#e0e4fa]' : 'opacity-90'}`}>{info.rule}</p>
+        <p className={`mt-1 text-[0.56rem] font-extrabold uppercase tracking-[0.12em] ${onDark ? 'text-[#c3c8f0]/80' : 'opacity-70'}`}>{info.who}</p>
       </div>
     })}
   </div>
@@ -46,12 +46,12 @@ export function TabBar<T extends string>({ tabs, active, onChange, label, accent
   label: string
   accent?: 'blue' | 'indigo'
 }) {
-  const on = accent === 'blue' ? 'border-blue-600 bg-blue-600 shadow-blue-600/20' : 'border-indigo-600 bg-indigo-600 shadow-indigo-600/20'
-  const badge = accent === 'blue' ? 'bg-blue-50 text-blue-700' : 'bg-indigo-50 text-indigo-700'
+  const on = accent === 'blue' ? 'border-[#1e3a8a] bg-[#1e3a8a] shadow-[#1e3a8a]/20' : 'border-[#1e3a8a] bg-[#1e3a8a] shadow-[#1e3a8a]/20'
+  const badge = accent === 'blue' ? 'bg-[#eef0fd] text-[#182f74]' : 'bg-[#eef0fd] text-[#152866]'
   return <div role="tablist" aria-label={label} className="flex gap-2 overflow-x-auto pb-1">
     {tabs.map((tab) => {
       const selected = tab.key === active
-      return <button key={tab.key} type="button" role="tab" aria-selected={selected} onClick={() => onChange(tab.key)} className={`flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 ${selected ? `${on} text-white shadow-sm` : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'}`}>
+      return <button key={tab.key} type="button" role="tab" aria-selected={selected} onClick={() => onChange(tab.key)} className={`flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] ${selected ? `${on} text-white shadow-sm` : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'}`}>
         {tab.label}
         <span className={`min-w-5 rounded-full px-1.5 py-0.5 text-center text-[0.58rem] ${selected ? 'bg-white/20 text-white' : tab.needsAction && tab.count ? badge : 'bg-slate-100 text-slate-500'}`}>{tab.count}</span>
       </button>
@@ -74,7 +74,7 @@ export function RequestSummary({ request, statusLabel, statusTone }: { request: 
   return <div>
     <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
       <div className="min-w-0">
-        <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.14em] text-blue-700">{request.referenceNo}</p>
+        <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.14em] text-[#182f74]">{request.referenceNo}</p>
         <h3 className="mt-1 text-lg font-black text-slate-900">{formText(form.requesterName) || request.requesterName}</h3>
         <p className="mt-1 text-xs font-semibold text-slate-600">{[formText(form.requesterEmployeeCode), formText(form.departmentOrganization) || 'Department not set'].filter(Boolean).join(' · ')}</p>
         {formText(form.requesterPosition) && <p className="mt-0.5 text-[0.65rem] text-slate-500">{formText(form.requesterPosition)}</p>}
@@ -105,8 +105,8 @@ export function QuantityChips({ line }: { line: PurchaseRequisitionLine }) {
   return <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
     <QuantityTile label="Requested" value={line.requestedQuantity} tone="border-slate-200 bg-slate-50 text-slate-800" />
     {line.reservedQuantity > 0 && <QuantityTile label="Reserved" value={line.reservedQuantity} tone="border-emerald-100 bg-emerald-50 text-emerald-800" />}
-    {line.financeQuantity > 0 && <QuantityTile label="To buy" value={line.financeQuantity} tone="border-indigo-100 bg-indigo-50 text-indigo-800" />}
-    {line.issuedQuantity > 0 && <QuantityTile label="Issued" value={line.issuedQuantity} tone="border-blue-100 bg-blue-50 text-blue-800" />}
+    {line.financeQuantity > 0 && <QuantityTile label="To buy" value={line.financeQuantity} tone="border-[#e4e8fb] bg-[#eef0fd] text-[#182f74]" />}
+    {line.issuedQuantity > 0 && <QuantityTile label="Issued" value={line.issuedQuantity} tone="border-[#e0e4fa] bg-[#eef0fd] text-[#182f74]" />}
   </div>
 }
 
@@ -207,7 +207,7 @@ export function DeliveryRecords({ line, onUndo }: { line: PurchaseRequisitionLin
               Receipt/invoice: <span className="font-bold text-slate-800">{first.receiptReference || 'Not recorded'}</span>
               <span className="text-slate-400"> · </span>Recorded by {first.receivedBy || 'GSO Staff'}
             </p>
-            <button type="button" aria-expanded={isOpen} onClick={() => setOpenGroups((current) => ({ ...current, [entry.key]: !isOpen }))} className="rounded-md px-1.5 py-0.5 text-[0.62rem] font-extrabold text-blue-700 transition hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100">
+            <button type="button" aria-expanded={isOpen} onClick={() => setOpenGroups((current) => ({ ...current, [entry.key]: !isOpen }))} className="rounded-md px-1.5 py-0.5 text-[0.62rem] font-extrabold text-[#182f74] transition hover:bg-[#eef0fd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]">
               {isOpen ? 'Hide units' : `Show all ${group.length} units`}
             </button>
           </div>
@@ -222,7 +222,7 @@ export function Banner({ tone, children }: { tone: 'error' | 'success' | 'info' 
   const tones = {
     error: 'border-rose-200 bg-rose-50 text-rose-700',
     success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-    info: 'border-blue-200 bg-blue-50 text-blue-800',
+    info: 'border-[#c3c8f0] bg-[#eef0fd] text-[#182f74]',
     warning: 'border-amber-200 bg-amber-50 text-amber-900',
   }
   return <p role={tone === 'error' ? 'alert' : 'status'} className={`rounded-xl border px-3 py-2.5 text-xs font-semibold leading-relaxed ${tones[tone]}`}>{children}</p>

@@ -24,10 +24,10 @@ export default function RequesterReturnItems() {
   }, [])
 
   return <RequesterLayout title="Return Items" subtitle="Items your department returned to GSO.">
-    <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+    <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div><span className="inline-flex items-center gap-2 rounded-full border border-blue-200/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">Returns</span><h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Return Items</h1><p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-blue-100">Track the returns and the condition GSO recorded for each item.</p></div>
+        <div><span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#dbe2ff]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Returns</span><h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Return Items</h1><p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#dbe2ff]">Track the returns and the condition GSO recorded for each item.</p></div>
       </div>
     </section>
 
@@ -46,7 +46,7 @@ export default function RequesterReturnItems() {
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-sm font-black text-slate-900">{row.itemName}{Number(row.quantity) > 1 ? <span className="font-semibold text-slate-500"> · {row.quantity} {row.unitOfMeasure}</span> : null}</p>
-                  <p className="mt-1 text-xs font-bold text-blue-700">{row.source === 'BORROWING' ? `Borrowed by ${row.employeeName}` : `Assigned to ${row.employeeName} · ${row.employeeCode}`}</p>
+                  <p className="mt-1 text-xs font-bold text-[#1e3a8a]">{row.source === 'BORROWING' ? `Borrowed by ${row.employeeName}` : `Assigned to ${row.employeeName} · ${row.employeeCode}`}</p>
                   <p className="mt-0.5 text-xs text-slate-500">{row.recipientLocation || 'Location not recorded'}</p>
                 </div>
                 <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[0.6rem] font-extrabold ${row.status === 'Returned' ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-slate-200 bg-slate-50 text-slate-700'}`}>{row.status}</span>

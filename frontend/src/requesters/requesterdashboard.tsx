@@ -112,75 +112,74 @@ function RequesterDashboardContent() {
     {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-700">{error}</p>}
 
     <section className="grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.85fr)]" aria-label="Requester overview" aria-busy={loading || departmentIssuanceLoading}>
-      <article className="relative isolate overflow-hidden rounded-2xl bg-[#09244a] p-4 text-white shadow-xl shadow-blue-950/15 sm:p-5"><div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
-        <div className="absolute -right-12 -top-10 h-40 w-40 rounded-full border-16 border-white/5 sm:-right-16 sm:-top-14 sm:h-52 sm:w-52 sm:border-22" />
-        <div className="absolute -bottom-24 right-16 h-36 w-36 rounded-full border-14 border-blue-300/10 sm:-bottom-28 sm:right-24 sm:h-48 sm:w-48 sm:border-18" />
+      <article className="relative isolate overflow-hidden rounded-2xl bg-[#152866] p-4 text-white shadow-xl shadow-[#152866]/15 sm:p-5"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
+        <div className="absolute -bottom-24 right-16 h-36 w-36 rounded-full border-14 border-[#a9b3e8]/10 sm:-bottom-28 sm:right-24 sm:h-48 sm:w-48 sm:border-18" />
         <div className="relative flex flex-col justify-between">
           <div>
             <div className="mb-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-200/20 bg-white/10 px-2.5 py-1 text-[0.55rem] font-extrabold uppercase tracking-[0.12em] text-blue-100 sm:px-3 sm:text-[0.6rem] sm:tracking-[0.16em]">
-                <span className={`h-1.5 w-1.5 rounded-full ${identity?.status === 'Verified' ? 'bg-emerald-300' : 'bg-amber-300'}`} /><span className="sm:hidden">Workspace</span><span className="hidden sm:inline">EmployeeHead workspace</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#dbe2ff]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> <span className="sm:hidden">Workspace</span><span className="hidden sm:inline">EmployeeHead workspace</span>
               </span>
               <h1 className="mt-2 text-lg font-black leading-tight tracking-tight sm:text-2xl">Welcome{user?.name ? `, ${user.name.split(' ')[0]}` : ''}.</h1>
-              <p className="mt-1 max-w-xl text-[0.62rem] font-medium leading-relaxed text-blue-100 sm:text-xs">Track requests, recipients, and returns.</p>
+              <p className="mt-1 max-w-xl text-[0.62rem] font-medium leading-relaxed text-[#dbe2ff] sm:text-xs">Track requests, recipients, and returns.</p>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/8 px-3 py-1.5">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/10 text-blue-100"><MetricIcon name="shield" className="h-4 w-4" /></span>
-                  <span><span className="block text-[0.5rem] font-extrabold uppercase tracking-widest text-blue-200"><span className="sm:hidden">Status</span><span className="hidden sm:inline">Account status</span></span><span className="mt-0.5 block text-[0.68rem] font-black text-white sm:text-xs">{identity?.status || 'Checking'}</span></span>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/10 text-[#dbe2ff]"><MetricIcon name="shield" className="h-4 w-4" /></span>
+                  <span><span className="block text-[0.5rem] font-extrabold uppercase tracking-widest text-[#c3cdf7]"><span className="sm:hidden">Status</span><span className="hidden sm:inline">Account status</span></span><span className="mt-0.5 block text-[0.68rem] font-black text-white sm:text-xs">{identity?.status || 'Checking'}</span></span>
                 </div>
                 <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/8 px-3 py-1.5">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/10 text-blue-100"><MetricIcon name="id" className="h-4 w-4" /></span>
-                  <span><span className="block text-[0.5rem] font-extrabold uppercase tracking-widest text-blue-200"><span className="sm:hidden">ID</span><span className="hidden sm:inline">Employee ID</span></span><span className="mt-0.5 block truncate text-[0.68rem] font-black text-white sm:text-xs">{identity?.employeeCode || 'Not linked yet'}</span></span>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/10 text-[#dbe2ff]"><MetricIcon name="id" className="h-4 w-4" /></span>
+                  <span><span className="block text-[0.5rem] font-extrabold uppercase tracking-widest text-[#c3cdf7]"><span className="sm:hidden">ID</span><span className="hidden sm:inline">Employee ID</span></span><span className="mt-0.5 block truncate text-[0.68rem] font-black text-white sm:text-xs">{identity?.employeeCode || 'Not linked yet'}</span></span>
                 </div>
               </div>
             </div>
-            <div className="flex items-start justify-between gap-4 border-t border-blue-200/20 pt-3">
+            <div className="flex items-start justify-between gap-4 border-t border-[#c3c8f0]/20 pt-3">
               <div>
-                <p className="text-[0.55rem] font-extrabold uppercase tracking-[0.12em] text-blue-200 sm:text-[0.62rem] sm:tracking-[0.16em]"><span className="sm:hidden">Assigned</span><span className="hidden sm:inline">Department assignment</span></p>
+                <p className="text-[0.55rem] font-extrabold uppercase tracking-[0.12em] text-[#c3cdf7] sm:text-[0.62rem] sm:tracking-[0.16em]"><span className="sm:hidden">Assigned</span><span className="hidden sm:inline">Department assignment</span></p>
                 <h2 className="mt-1 text-sm font-black tracking-tight text-white sm:text-base">Total assigned</h2>
               </div>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 text-blue-100 sm:h-11 sm:w-11"><MetricIcon name="requests" className="h-4 w-4 sm:h-5 sm:w-5" /></span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 text-[#dbe2ff] sm:h-11 sm:w-11"><MetricIcon name="requests" className="h-4 w-4 sm:h-5 sm:w-5" /></span>
             </div>
             <p aria-live="polite" className="mt-3 text-4xl font-black leading-none tracking-tight">{departmentIssuanceLoading || Boolean(departmentIssuanceError) ? '—' : (departmentIssuedUnits ?? 0).toLocaleString('en-PH')}</p>
-            <p className="mt-1 text-xs font-medium text-blue-100 sm:mt-2 sm:text-sm">units assigned to your staff</p>
+            <p className="mt-1 text-xs font-medium text-[#dbe2ff] sm:mt-2 sm:text-sm">units assigned to your staff</p>
             <p className="mt-2 inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-xs font-bold text-white">Still assigned <span className="text-sm font-black">{departmentIssuanceLoading || Boolean(departmentIssuanceError) ? '—' : (departmentRemainingUnits ?? 0).toLocaleString('en-PH')}</span></p>
           </div>
         </div>
       </article>
 
       <div className="grid w-full grid-cols-2 gap-2 sm:gap-3 lg:h-full lg:grid-cols-1 lg:grid-rows-2 lg:gap-4">
-        <article className="flex flex-col justify-between rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-blue-100/75 via-blue-50/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-blue-300 hover:shadow-lg hover:shadow-blue-950/15 sm:p-4 lg:h-full">
+        <article className="flex flex-col justify-between rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-[#e4e8fb]/75 via-[#eef0fd]/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-[#a9b3e8] hover:shadow-lg hover:shadow-[#152866]/15 sm:p-4 lg:h-full">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[0.65rem] font-bold text-slate-500 sm:text-xs">In review / process</p>
               <p aria-live="polite" className="mt-1 text-xl font-black tracking-tight text-slate-900 sm:mt-2 sm:text-3xl">{loading ? '—' : inProgressCount.toLocaleString('en-PH')}</p>
             </div>
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-blue-100 bg-white text-blue-700 shadow-sm shadow-blue-900/5 sm:h-10 sm:w-10"><MetricIcon name="progress" className="h-4 w-4 sm:h-5 sm:w-5" /></span>
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[#e0e4fa] bg-white text-[#1e3a8a] shadow-sm shadow-[#152866]/5 sm:h-10 sm:w-10"><MetricIcon name="progress" className="h-4 w-4 sm:h-5 sm:w-5" /></span>
           </div>
-          <div className="mt-2 border-t border-blue-200/50 pt-2 text-[0.62rem] font-medium text-slate-500 sm:mt-4 sm:pt-3 sm:text-[0.68rem]">Open requests being handled</div>
+          <div className="mt-2 border-t border-[#c3c8f0]/50 pt-2 text-[0.62rem] font-medium text-slate-500 sm:mt-4 sm:pt-3 sm:text-[0.68rem]">Open requests being handled</div>
         </article>
 
-        <article className="flex flex-col justify-between rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-blue-100/75 via-blue-50/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-blue-300 hover:shadow-lg hover:shadow-blue-950/15 sm:p-4 lg:h-full">
+        <article className="flex flex-col justify-between rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-[#e4e8fb]/75 via-[#eef0fd]/25 to-white p-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-[#a9b3e8] hover:shadow-lg hover:shadow-[#152866]/15 sm:p-4 lg:h-full">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[0.65rem] font-bold text-slate-500 sm:text-xs">Total issuance</p>
               <p aria-live="polite" className="mt-1 text-xl font-black tracking-tight text-slate-900 sm:mt-2 sm:text-3xl">{departmentIssuanceLoading || Boolean(departmentIssuanceError) ? '—' : (departmentIssuedUnits ?? 0).toLocaleString('en-PH')}</p>
             </div>
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-blue-100 bg-white text-blue-700 shadow-sm shadow-blue-900/5 sm:h-10 sm:w-10"><MetricIcon name="issuance" className="h-4 w-4 sm:h-5 sm:w-5" /></span>
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[#e0e4fa] bg-white text-[#1e3a8a] shadow-sm shadow-[#152866]/5 sm:h-10 sm:w-10"><MetricIcon name="issuance" className="h-4 w-4 sm:h-5 sm:w-5" /></span>
           </div>
-          <div className={`mt-2 border-t border-blue-200/50 pt-2 text-[0.62rem] font-medium sm:mt-4 sm:pt-3 sm:text-[0.68rem] ${departmentIssuanceError ? 'text-rose-700' : 'text-slate-500'}`}>{departmentIssuanceError || 'Units issued across active staff in your department'}</div>
+          <div className={`mt-2 border-t border-[#c3c8f0]/50 pt-2 text-[0.62rem] font-medium sm:mt-4 sm:pt-3 sm:text-[0.68rem] ${departmentIssuanceError ? 'text-rose-700' : 'text-slate-500'}`}>{departmentIssuanceError || 'Units issued across active staff in your department'}</div>
         </article>
       </div>
     </section>
 
     <nav className="grid gap-2.5 sm:grid-cols-2 lg:hidden" aria-label="Requester activity navigation">
-      <a href="/requester/my-requests" className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border-2 border-slate-300/80 bg-white px-4 py-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-blue-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-100">
+      <a href="/requester/my-requests" className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border-2 border-slate-300/80 bg-white px-4 py-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-[#a9b3e8] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]">
         <span className="min-w-0"><span className="block text-sm font-black text-slate-900">Recent requests</span><span className="mt-0.5 block text-xs font-medium text-slate-500">{loading ? 'Loading' : `${requests.length} total`}</span></span>
-        <MetricIcon name="arrow-right" className="h-4 w-4 shrink-0 text-blue-700" />
+        <MetricIcon name="arrow-right" className="h-4 w-4 shrink-0 text-[#1e3a8a]" />
       </a>
-      <a href="/requester/return-items" className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border-2 border-slate-300/80 bg-white px-4 py-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-blue-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-100">
+      <a href="/requester/return-items" className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border-2 border-slate-300/80 bg-white px-4 py-3 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:border-[#a9b3e8] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]">
         <span className="min-w-0"><span className="block text-sm font-black text-slate-900">Recent returns</span><span className="mt-0.5 block text-xs font-medium text-slate-500">{departmentReturnsLoading ? 'Loading' : `${departmentReturns.length} records`}</span></span>
-        <MetricIcon name="arrow-right" className="h-4 w-4 shrink-0 text-blue-700" />
+        <MetricIcon name="arrow-right" className="h-4 w-4 shrink-0 text-[#1e3a8a]" />
       </a>
     </nav>
 
@@ -193,27 +192,27 @@ function RequesterDashboardContent() {
           </div>
           <div className="flex items-center gap-3 text-xs font-bold text-slate-500">
             <span>{loading ? 'Loading' : `${requests.length} total`}</span>
-            <a href="/requester/my-requests" className="font-extrabold text-blue-600 hover:underline">View all</a>
+            <a href="/requester/my-requests" className="font-extrabold text-[#1e3a8a] hover:underline">View all</a>
           </div>
         </div>
 
         {loading ? <div className="grid min-h-40 place-items-center text-sm font-semibold text-slate-400">Loading recent requests…</div>
-          : recentRequests.length === 0 ? <div className="grid min-h-40 place-items-center px-4 text-center"><div><p className="text-sm font-bold text-slate-700">No requests yet</p><p className="mt-1 text-xs text-slate-400">Start a purchase requisition or another GSO request.</p><a href="/requester/request-center" className="mt-3 inline-flex text-xs font-extrabold text-blue-600 hover:underline">Open Request Center →</a></div></div>
+          : recentRequests.length === 0 ? <div className="grid min-h-40 place-items-center px-4 text-center"><div><p className="text-sm font-bold text-slate-700">No requests yet</p><p className="mt-1 text-xs text-slate-400">Start a purchase requisition or another GSO request.</p><a href="/requester/request-center" className="mt-3 inline-flex text-xs font-extrabold text-[#1e3a8a] hover:underline">Open Request Center →</a></div></div>
              : <ul className="max-h-120 space-y-2.5 overflow-y-auto p-4 sm:px-5">{recentRequests.map((request) => {
               const items = getRequestItems(request)
               const [firstItem] = items
               return <li key={request.id}>
-                <div className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-blue-300 hover:bg-blue-50/40">
+                <div className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40">
                   <div className="flex items-start justify-between gap-3">
                     <span className="text-sm font-black text-slate-900">{request.referenceNo}</span>
                     <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[0.6rem] font-extrabold ${dashboardRequestTone(request)}`}>{requestStatusLabel(request)}</span>
                   </div>
-                  <p className="mt-1 text-xs font-bold text-blue-700">{request.title}</p>
+                  <p className="mt-1 text-xs font-bold text-[#1e3a8a]">{request.title}</p>
                   {firstItem && <p className="mt-1 text-xs text-slate-500">{firstItem.quantity} × {firstItem.itemName}{items.length > 1 ? ` · +${items.length - 1} more` : ''}</p>}
                   {request.status === 'Needs Information' && <p className="mt-2 text-xs font-bold text-amber-700">GSO needs more information.</p>}
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
                     <p className="text-[0.62rem] font-medium text-slate-400">Updated {formatDateTime(request.updatedAt)}</p>
-                    <a href={`/requester/requests/${request.id}`} aria-label={`Request details for ${request.referenceNo}`} className="inline-flex min-h-8 items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-[0.65rem] font-extrabold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100">
+                    <a href={`/requester/requests/${request.id}`} aria-label={`Request details for ${request.referenceNo}`} className="inline-flex min-h-8 items-center gap-1.5 rounded-lg bg-[#1e3a8a] px-3 py-1.5 text-[0.65rem] font-extrabold text-white shadow-sm transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]">
                       Request details
                       <MetricIcon name="arrow-right" className="h-3 w-3" />
                     </a>
@@ -237,25 +236,25 @@ function RequesterDashboardContent() {
           </div>
           <div className="flex items-center gap-3 text-xs font-bold text-slate-500">
             <span>{departmentReturnsLoading ? 'Loading' : `${departmentReturns.length} records`}</span>
-            <a href="/requester/return-items" className="font-extrabold text-blue-600 hover:underline">View returns</a>
+            <a href="/requester/return-items" className="font-extrabold text-[#1e3a8a] hover:underline">View returns</a>
           </div>
         </div>
 
         {departmentReturnsError && <p role="alert" className="mx-5 mb-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs font-bold text-rose-700 sm:mx-6">{departmentReturnsError}</p>}
         {departmentReturnsLoading ? <div className="grid min-h-40 place-items-center text-sm font-semibold text-slate-400">Loading department returns…</div>
             : recentReturns.length === 0 ? <div className="grid min-h-40 place-items-center px-4 text-center"><div><p className="text-sm font-bold text-slate-700">No recent returns</p><p className="mt-1 max-w-xs text-xs leading-relaxed text-slate-400">GSO return records for staff in your verified department will appear here.</p></div></div>
-             : <ul className="max-h-120 space-y-2.5 overflow-y-auto p-4 sm:px-5">{recentReturns.map((returnRecord) => <li key={returnRecord.id} className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-blue-200">
+             : <ul className="max-h-120 space-y-2.5 overflow-y-auto p-4 sm:px-5">{recentReturns.map((returnRecord) => <li key={returnRecord.id} className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#c3c8f0]">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-sm font-black text-slate-900">{returnRecord.tagCode || returnRecord.itemCode}</p>
-                  <p className="mt-1 text-xs font-bold text-blue-700">{returnRecord.itemName}{Number(returnRecord.quantity) > 1 ? ` · ${returnRecord.quantity} ${returnRecord.unitOfMeasure}` : ''}</p>
+                  <p className="mt-1 text-xs font-bold text-[#1e3a8a]">{returnRecord.itemName}{Number(returnRecord.quantity) > 1 ? ` · ${returnRecord.quantity} ${returnRecord.unitOfMeasure}` : ''}</p>
                 </div>
                 <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[0.6rem] font-extrabold ${returnStatusTone(returnRecord.status)}`}>{returnRecord.status}</span>
               </div>
               <p className="mt-1 text-xs text-slate-500">{returnRecord.recipientLocation || 'Location not recorded'} · {returnRecord.employeeName}</p>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
                 <p className="text-[0.62rem] font-medium text-slate-400">Brought in by {returnRecord.returnedByName || 'Not recorded'} · {formatDateTime(returnRecord.decidedAt || returnRecord.requestedAt)}</p>
-                <a href={returnRecord.requestId ? `/requester/requests/${returnRecord.requestId}` : '/requester/return-items#return-records'} aria-label={`View details for ${returnRecord.tagCode || returnRecord.itemCode}`} className="inline-flex min-h-8 items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-[0.65rem] font-extrabold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100">View details</a>
+                <a href={returnRecord.requestId ? `/requester/requests/${returnRecord.requestId}` : '/requester/return-items#return-records'} aria-label={`View details for ${returnRecord.tagCode || returnRecord.itemCode}`} className="inline-flex min-h-8 items-center gap-1.5 rounded-lg bg-[#1e3a8a] px-3 py-1.5 text-[0.65rem] font-extrabold text-white shadow-sm transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]">View details</a>
               </div>
 
             </li>)}</ul>}

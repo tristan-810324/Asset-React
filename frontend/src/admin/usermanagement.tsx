@@ -13,9 +13,9 @@ import {
   type UserAccountRole,
 } from './userManagementApi'
 
-const fieldClass = 'h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/10 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400'
+const fieldClass = 'h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium outline-none transition placeholder:text-slate-400 focus:border-[#24409a] focus:ring-3 focus:ring-[#24409a]/10 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400'
 const editFieldLabelClass = 'mb-2 block text-sm font-extrabold text-slate-900'
-const editControlClass = 'h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base font-medium text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100'
+const editControlClass = 'h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base font-medium text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]'
 
 const OTHER_DEPARTMENT = '__other_department__'
 type AccountType = 'IT' | 'GSO' | 'REQUESTER'
@@ -260,30 +260,29 @@ export default function UserManagement() {
 
   return (
     <AdminPageFrame activePath="/admin/users" pageName="User management" subtitle="All system accounts, roles, and positions">
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-white/8 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
-            <span className="h-1.5 w-1.5 rounded-full bg-blue-400" /> IT Admin workspace
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> IT Admin workspace
           </span>
           <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">User management</h1>
-          <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-blue-100">View every account, add IT Staff, GSO Staff, GSO Head, or requester logins, edit names and positions, and deactivate accounts.</p>
+          <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#e0e4fa]">View every account, add IT Staff, GSO Staff, GSO Head, or requester logins, edit names and positions, and deactivate accounts.</p>
         </div>
-        <nav className="relative mt-5 flex flex-wrap gap-2 border-t border-blue-300/20 pt-4" aria-label="User management pages">
+        <nav className="relative mt-5 flex flex-wrap gap-2 border-t border-[#a9b3e8]/20 pt-4" aria-label="User management pages">
           <button
             type="button"
             onClick={openAddModal}
-            className="rounded-xl border border-white bg-white px-4 py-2 text-xs font-extrabold text-blue-950 shadow-md transition hover:bg-blue-50"
+            className="rounded-xl border border-white bg-white px-4 py-2 text-xs font-extrabold text-[#152866] shadow-md transition hover:bg-[#eef0fd]"
           >
             + Add user account
           </button>
-          <a href="/admin/requester-verification" className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-extrabold text-blue-100 transition hover:bg-white/12">Requester Verification</a>
+          <a href="/admin/requester-verification" className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-extrabold text-[#e0e4fa] transition hover:bg-white/12">Requester Verification</a>
         </nav>
       </section>
 
       <section className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-4" aria-label="System user summary">
         <AdminMetricCard label="Total users" value={isLoading ? undefined : accounts.length} detail="All roles" icon="users" />
-        <AdminMetricCard label="Active accounts" value={isLoading ? undefined : activeCount} detail="Allowed to sign in" icon="check" badgeTone="bg-blue-50 text-blue-800" valueTone="text-blue-700" />
+        <AdminMetricCard label="Active accounts" value={isLoading ? undefined : activeCount} detail="Allowed to sign in" icon="check" badgeTone="bg-[#eef0fd] text-[#182f74]" valueTone="text-[#182f74]" />
         <AdminMetricCard label="Email verified" value={isLoading ? undefined : verifiedCount} detail="Ready for sign-in" icon="check" badgeTone="bg-emerald-50 text-emerald-700" valueTone="text-emerald-700" />
       </section>
 
@@ -295,7 +294,7 @@ export default function UserManagement() {
           <div>
             <h2 className="text-base font-black tracking-tight text-slate-900">All system users</h2>
             <p className="mt-1 text-xs font-medium text-slate-500">Accounts across every role, including seeded and admin-created users.</p>
-            <span className="mt-2 inline-flex rounded-lg bg-blue-50 px-3 py-2 text-[0.65rem] font-extrabold text-blue-700">
+            <span className="mt-2 inline-flex rounded-lg bg-[#eef0fd] px-3 py-2 text-[0.65rem] font-extrabold text-[#182f74]">
               {isLoading ? 'Loading…' : `${filteredAccounts.length} user(s) found`}
             </span>
           </div>
@@ -331,7 +330,7 @@ export default function UserManagement() {
                   <td className="px-4 py-3.5">
                     <div className="flex flex-wrap gap-1">
                       {account.roles.length
-                        ? account.roles.map((role) => <span key={role} className="inline-flex rounded-lg bg-blue-50 px-2 py-0.5 text-[0.62rem] font-extrabold text-blue-700">{roleLabel(role)}</span>)
+                        ? account.roles.map((role) => <span key={role} className="inline-flex rounded-lg bg-[#eef0fd] px-2 py-0.5 text-[0.62rem] font-extrabold text-[#182f74]">{roleLabel(role)}</span>)
                         : <span className="text-slate-400">No role assigned</span>}
                     </div>
                   </td>
@@ -343,7 +342,7 @@ export default function UserManagement() {
                     </span>
                   </td>
                   <td className="px-4 py-3.5">
-                    <span className={`inline-flex rounded-lg px-2 py-0.5 text-[0.62rem] font-extrabold ${account.isActive ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-500'}`}>{account.isActive ? 'Active' : 'Inactive'}</span>
+                    <span className={`inline-flex rounded-lg px-2 py-0.5 text-[0.62rem] font-extrabold ${account.isActive ? 'bg-[#eef0fd] text-[#182f74]' : 'bg-slate-100 text-slate-500'}`}>{account.isActive ? 'Active' : 'Inactive'}</span>
                   </td>
                   <td className="whitespace-nowrap px-4 py-3.5 text-right">
                     <div className="flex justify-end gap-1.5">
@@ -380,7 +379,7 @@ export default function UserManagement() {
                   ✎
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">User management</p>
+                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">User management</p>
                   <h2 id="edit-user-modal-title" className="mt-0.5 text-base font-black text-slate-900 sm:text-lg">Edit user account</h2>
                   <p className="mt-1 text-xs font-semibold text-slate-500">{editingAccount.name} · {editingAccount.email}</p>
                   <p className="text-xs font-semibold text-slate-500">Fields marked * are required. Every change needs a reason and is flagged in the audit log.</p>
@@ -390,7 +389,7 @@ export default function UserManagement() {
                 type="button"
                 onClick={() => setEditingAccount(null)}
                 disabled={isSavingEdit}
-                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:opacity-50"
+                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:opacity-50"
               >
                 Close
               </button>
@@ -398,7 +397,7 @@ export default function UserManagement() {
 
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-slate-50/70 px-4 py-5 sm:px-7 sm:py-6">
               <form id="edit-user-form" className="mx-auto max-w-4xl space-y-4" onSubmit={saveEdit}>
-                {editLoading && <p className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-800">Loading the account details…</p>}
+                {editLoading && <p className="rounded-xl border border-[#c3c8f0] bg-[#eef0fd] px-4 py-3 text-sm font-semibold text-[#182f74]">Loading the account details…</p>}
                 {editMissingDetails && !editLoading && (
                   <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold leading-relaxed text-amber-900">
                     No staff details are saved for this account yet. Its account name is "{editingAccount.name}". Fill in the details below and save to add them.
@@ -507,7 +506,7 @@ export default function UserManagement() {
                   </div>
                   <label className="block">
                     <span className={editFieldLabelClass}>Reason <span className="text-rose-600">*</span></span>
-                    <textarea value={editForm.reason} onChange={(event) => setEditForm((current) => ({ ...current, reason: event.target.value }))} required minLength={10} maxLength={500} rows={3} placeholder="Why is this account being changed?" className="w-full rounded-xl border-2 border-slate-300 bg-white px-4 py-3 text-base font-medium text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100" />
+                    <textarea value={editForm.reason} onChange={(event) => setEditForm((current) => ({ ...current, reason: event.target.value }))} required minLength={10} maxLength={500} rows={3} placeholder="Why is this account being changed?" className="w-full rounded-xl border-2 border-slate-300 bg-white px-4 py-3 text-base font-medium text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]" />
                   </label>
                 </section>
               </form>
@@ -527,7 +526,7 @@ export default function UserManagement() {
                 form="edit-user-form"
                 disabled={isSavingEdit || editLoading}
                 aria-busy={isSavingEdit}
-                className="rounded-xl bg-blue-600 px-6 py-3.5 text-base font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-xl bg-[#1e3a8a] px-6 py-3.5 text-base font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSavingEdit ? 'Saving…' : 'Save changes'}
               </button>
@@ -554,7 +553,7 @@ export default function UserManagement() {
                   +
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">User management</p>
+                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">User management</p>
                   <h2 id="add-user-modal-title" className="mt-0.5 text-base font-black text-slate-900 sm:text-lg">Add a user account</h2>
                   <p className="mt-1 text-xs font-semibold text-slate-500">Fields marked * are required. The account is approved as soon as it is created.</p>
                 </div>
@@ -563,7 +562,7 @@ export default function UserManagement() {
                 type="button"
                 onClick={() => setShowAddModal(false)}
                 disabled={isCreating}
-                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:opacity-50"
+                className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:opacity-50"
               >
                 Close
               </button>
@@ -686,7 +685,7 @@ export default function UserManagement() {
                 form="create-user-form"
                 disabled={isCreating}
                 aria-busy={isCreating}
-                className="rounded-xl bg-blue-600 px-6 py-3.5 text-base font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-xl bg-[#1e3a8a] px-6 py-3.5 text-base font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isCreating ? 'Creating account…' : 'Create account'}
               </button>

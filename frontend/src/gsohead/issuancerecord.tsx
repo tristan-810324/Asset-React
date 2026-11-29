@@ -14,7 +14,7 @@ const damagedConditions = ['Needs Repair', 'Under Maintenance', 'Unserviceable']
 
 const statusTones: Record<IssuanceRecordStatus, string> = {
   'Pending acknowledgment': 'bg-amber-50 text-amber-700',
-  Issued: 'bg-blue-50 text-blue-700',
+  Issued: 'bg-[#eef0fd] text-[#182f74]',
   Overdue: 'bg-rose-50 text-rose-700',
   'Partially returned': 'bg-sky-50 text-sky-700',
   Returned: 'bg-emerald-50 text-emerald-700',
@@ -27,7 +27,7 @@ const statusTones: Record<IssuanceRecordStatus, string> = {
 
 const statusReportColors: Partial<Record<IssuanceRecordStatus, string>> = {
   'Pending acknowledgment': '#b45309',
-  Issued: '#1d4ed8',
+  Issued: '#182f74',
   Overdue: '#be123c',
   'Partially returned': '#0369a1',
   Returned: '#047857',
@@ -58,7 +58,7 @@ const decisionTitles: Partial<Record<IssuanceRecord['issuanceStatus'], string>> 
 }
 
 const dotTones = {
-  blue: 'bg-blue-500',
+  blue: 'bg-[#24409a]',
   emerald: 'bg-emerald-500',
   amber: 'bg-amber-500',
   rose: 'bg-rose-500',
@@ -152,7 +152,7 @@ function downloadReport(kind: 'excel' | 'word', records: IssuanceRecord[], filte
   const generatedAt = new Intl.DateTimeFormat('en-PH', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Manila' }).format(new Date())
   const summary: [string, number, string][] = [
     ['Records', records.length, '#09244a'],
-    ['Still out', records.filter((record) => record.outQuantity > 0).length, '#1d4ed8'],
+    ['Still out', records.filter((record) => record.outQuantity > 0).length, '#182f74'],
     ['Overdue', records.filter((record) => record.isOverdue).length, '#be123c'],
     ['Returned', records.filter((record) => record.status === 'Returned').length, '#047857'],
   ]
@@ -279,14 +279,14 @@ export default function GsoHeadIssuanceRecord() {
 
   return (
     <GsoHeadPageFrame activePage="issuance">
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-white/8 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> 
             Asset Custody &amp; Tracking
           </span>
           <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Issuance Records</h1>
-          <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-blue-100">
+          <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#e0e4fa]">
             Every issuance in one place: who has what, when it is due, and how it came back. Click a row for its full history.
           </p>
         </div>
@@ -302,7 +302,7 @@ export default function GsoHeadIssuanceRecord() {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Item, barcode, employee name or code…"
-              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 outline-none placeholder:font-medium placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 outline-none placeholder:font-medium placeholder:text-slate-400 focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]"
             />
           </label>
           <label className="block">
@@ -310,7 +310,7 @@ export default function GsoHeadIssuanceRecord() {
             <select
               value={departmentFilter}
               onChange={(event) => setDepartmentFilter(event.target.value)}
-              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]"
             >
               <option value="all">All departments</option>
               {departments.map((department) => <option key={department} value={department}>{department}</option>)}
@@ -323,7 +323,7 @@ export default function GsoHeadIssuanceRecord() {
               value={fromDate}
               max={toDate || undefined}
               onChange={(event) => setFromDate(event.target.value)}
-              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]"
             />
           </label>
           <label className="block">
@@ -333,7 +333,7 @@ export default function GsoHeadIssuanceRecord() {
               value={toDate}
               min={fromDate || undefined}
               onChange={(event) => setToDate(event.target.value)}
-              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]"
             />
           </label>
         </div>
@@ -350,7 +350,7 @@ export default function GsoHeadIssuanceRecord() {
             </button>
           ))}
           {hasFilters && (
-            <button type="button" onClick={clearFilters} className="ml-auto text-[0.68rem] font-bold text-blue-700 hover:underline">
+            <button type="button" onClick={clearFilters} className="ml-auto text-[0.68rem] font-bold text-[#182f74] hover:underline">
               Clear filters
             </button>
           )}
@@ -374,11 +374,11 @@ export default function GsoHeadIssuanceRecord() {
             <button
               type="button"
               onClick={() => exportReport('word')}
-              className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-[#2d5aa3] px-4 py-2 text-[0.65rem] font-extrabold uppercase tracking-wide text-white shadow-md transition hover:bg-[#264e8e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
+              className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-[#2d5aa3] px-4 py-2 text-[0.65rem] font-extrabold uppercase tracking-wide text-white shadow-md transition hover:bg-[#264e8e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a9b3e8] focus-visible:ring-offset-2"
             >
               Generate Word
             </button>
-            <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-[0.65rem] font-extrabold text-blue-700" role="status">
+            <span className="rounded-lg bg-[#eef0fd] px-3 py-1.5 text-[0.65rem] font-extrabold text-[#182f74]" role="status">
               {isLoading ? 'Loading…' : `${filteredRecords.length} record(s)`}
             </span>
           </div>
@@ -399,19 +399,19 @@ export default function GsoHeadIssuanceRecord() {
                 key={record.id}
                 type="button"
                 onClick={() => setSelectedRecord(record)}
-                className="block w-full rounded-xl border-2 border-slate-300/80 bg-white p-4 text-left shadow-sm transition hover:border-blue-300 hover:bg-blue-50/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
+                className="block w-full rounded-xl border-2 border-slate-300/80 bg-white p-4 text-left shadow-sm transition hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
               >
                 <span className="flex items-start justify-between gap-3">
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-black text-slate-900">{record.itemName}</span>
-                    <span className="mt-1 block truncate text-xs font-bold text-blue-700">{record.employeeName} · {record.employeeCode}</span>
+                    <span className="mt-1 block truncate text-xs font-bold text-[#182f74]">{record.employeeName} · {record.employeeCode}</span>
                     <span className="mt-1 block truncate text-xs text-slate-500">{record.quantity} {record.unitOfMeasure} · {record.recipientLocation || 'No location'}</span>
                   </span>
                   <span className={`shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[0.6rem] font-extrabold ${statusTones[record.status]}`}>{record.status}</span>
                 </span>
                 <span className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
                   <span className="text-[0.62rem] font-medium text-slate-400">Issued {formatDateTime(issuedAt(record))} · {last ? `Returned ${formatDateTime(last.returnedAt)}` : 'Not yet returned'}</span>
-                  <span className="inline-flex min-h-8 items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-[0.65rem] font-extrabold text-white shadow-sm">View details →</span>
+                  <span className="inline-flex min-h-8 items-center gap-1.5 rounded-lg bg-[#1e3a8a] px-3 py-1.5 text-[0.65rem] font-extrabold text-white shadow-sm">View details →</span>
                 </span>
               </button>
             )
@@ -433,7 +433,7 @@ export default function GsoHeadIssuanceRecord() {
           >
             <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-slate-100 bg-white px-5 py-4">
               <div>
-                <p className="text-[0.6rem] font-extrabold uppercase tracking-wide text-blue-600">Issuance #{selectedRecord.id}</p>
+                <p className="text-[0.6rem] font-extrabold uppercase tracking-wide text-[#1e3a8a]">Issuance #{selectedRecord.id}</p>
                 <h2 id="issuance-record-title" className="mt-1 text-base font-black text-slate-900">{selectedRecord.itemName}</h2>
                 <span className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold ${statusTones[selectedRecord.status]}`}>{selectedRecord.status}</span>
               </div>

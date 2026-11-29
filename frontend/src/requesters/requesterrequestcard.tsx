@@ -21,19 +21,19 @@ export function MetricIcon({ name, className = 'h-5 w-5' }: { name: MetricIconNa
 export function RequestItemPreview({ item, index, requestType }: { item: DashboardRequestItem; index: number; requestType: ServiceRequest['requestType'] }) {
   const hasSpecifications = item.description.trim() && item.description.trim().toLowerCase() !== item.itemName.trim().toLowerCase()
   const hasAssignment = requestType === 'PURCHASE_REQUISITION'
-  return <div className="rounded-xl border-2 border-blue-100 bg-linear-to-br from-blue-50/75 via-white to-white p-3.5 shadow-sm shadow-blue-900/5 sm:p-4">
+  return <div className="rounded-xl border-2 border-[#e0e4fa] bg-linear-to-br from-[#eef0fd]/75 via-white to-white p-3.5 shadow-sm shadow-[#152866]/5 sm:p-4">
     <div className="flex items-start gap-3">
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-blue-100 bg-white text-blue-600 shadow-sm sm:h-10 sm:w-10"><MetricIcon name="box" className="h-4 w-4 sm:h-5 sm:w-5" /></span>
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#e0e4fa] bg-white text-[#1e3a8a] shadow-sm sm:h-10 sm:w-10"><MetricIcon name="box" className="h-4 w-4 sm:h-5 sm:w-5" /></span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="min-w-0"><p className="text-[0.58rem] font-extrabold uppercase tracking-[0.14em] text-blue-700">Requested item {index + 1}</p><p className="mt-1 text-sm font-black leading-snug text-slate-900 sm:text-base">{item.quantity ? `${item.quantity} × ` : ''}{item.itemName}</p></div>
+          <div className="min-w-0"><p className="text-[0.58rem] font-extrabold uppercase tracking-[0.14em] text-[#1e3a8a]">Requested item {index + 1}</p><p className="mt-1 text-sm font-black leading-snug text-slate-900 sm:text-base">{item.quantity ? `${item.quantity} × ` : ''}{item.itemName}</p></div>
           {item.catalogItemCode && <span className="shrink-0 rounded-lg bg-white px-2 py-1 text-[0.58rem] font-extrabold text-slate-500 shadow-sm">{item.catalogItemCode}</span>}
         </div>
         {(item.category || hasSpecifications) && <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {item.category && <div className="rounded-lg border border-blue-100 bg-white/80 px-3 py-2"><p className="text-[0.56rem] font-extrabold uppercase tracking-wide text-slate-400">Category</p><p className="mt-1 text-xs font-bold text-slate-700">{item.category.replace(/_/g, ' ')}</p></div>}
-          {hasSpecifications && <div className={`rounded-lg border border-blue-100 bg-white/80 px-3 py-2 ${!item.category ? 'sm:col-span-2' : ''}`}><p className="text-[0.56rem] font-extrabold uppercase tracking-wide text-slate-400">Specifications</p><p className="mt-1 text-xs font-semibold leading-relaxed text-slate-700">{item.description}</p></div>}
+          {item.category && <div className="rounded-lg border border-[#e0e4fa] bg-white/80 px-3 py-2"><p className="text-[0.56rem] font-extrabold uppercase tracking-wide text-slate-400">Category</p><p className="mt-1 text-xs font-bold text-slate-700">{item.category.replace(/_/g, ' ')}</p></div>}
+          {hasSpecifications && <div className={`rounded-lg border border-[#e0e4fa] bg-white/80 px-3 py-2 ${!item.category ? 'sm:col-span-2' : ''}`}><p className="text-[0.56rem] font-extrabold uppercase tracking-wide text-slate-400">Specifications</p><p className="mt-1 text-xs font-semibold leading-relaxed text-slate-700">{item.description}</p></div>}
         </div>}
-        {hasAssignment && <div className="mt-2 rounded-lg border border-dashed border-blue-200 bg-blue-50/70 px-3 py-2.5"><p className="text-[0.56rem] font-extrabold uppercase tracking-wide text-blue-700">Final assignment</p><p className="mt-1 text-xs font-semibold leading-relaxed text-slate-700">{item.intendedStaff.length > 0 ? item.intendedStaff.join(', ') : 'Final recipient will be assigned before handover.'}</p></div>}
+        {hasAssignment && <div className="mt-2 rounded-lg border border-dashed border-[#c3c8f0] bg-[#eef0fd]/70 px-3 py-2.5"><p className="text-[0.56rem] font-extrabold uppercase tracking-wide text-[#1e3a8a]">Final assignment</p><p className="mt-1 text-xs font-semibold leading-relaxed text-slate-700">{item.intendedStaff.length > 0 ? item.intendedStaff.join(', ') : 'Final recipient will be assigned before handover.'}</p></div>}
       </div>
     </div>
   </div>

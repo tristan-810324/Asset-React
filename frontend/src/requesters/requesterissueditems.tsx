@@ -145,20 +145,19 @@ export default function RequesterIssuedItems() {
 
   return <RequesterLayout title="My Issued Items" subtitle="View items issued to your department, staff recipient assignments, supplies, and reusable stock.">
     <div className="space-y-6">
-      <section className="relative isolate overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" />
-        <div className="absolute -right-12 top-1/2 -z-10 hidden h-52 w-52 -translate-y-1/2 rounded-full border-22 border-white/5 lg:block" />
+      <section className="relative isolate overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
+        
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-white/10 px-3 py-1 text-[0.62rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Requester workspace
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#dbe2ff]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Requester workspace
             </span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">My Issued Items</h1>
-            <p className="mt-2 max-w-xl text-sm font-medium leading-relaxed text-blue-100">Equipment issued to your department, actual staff recipients, distributed supplies, and reusable-stock loans.</p>
+            <p className="mt-2 max-w-xl text-sm font-medium leading-relaxed text-[#dbe2ff]">Equipment issued to your department, actual staff recipients, distributed supplies, and reusable-stock loans.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <a href="/requester/my-requests" className="inline-flex h-10 items-center justify-center rounded-xl border border-white/20 bg-white/10 px-4 text-xs font-extrabold text-white transition hover:bg-white/15">My requests</a>
-            <a href="/requester/return-items" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-white px-4 text-xs font-extrabold text-blue-950 shadow-lg transition hover:bg-blue-50">
+            <a href="/requester/return-items" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-white px-4 text-xs font-extrabold text-[#152866] shadow-lg transition hover:bg-[#eef0fd]">
               Return items <UiIcon name="arrow" className="h-4 w-4" />
             </a>
           </div>
@@ -169,11 +168,11 @@ export default function RequesterIssuedItems() {
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Issued items summary" aria-busy={loading}>
         {[
-          { label: 'Assigned items', value: activePerUnitCount, detail: 'Individually tracked equipment assigned across your department', tone: 'border-blue-100 bg-blue-50 text-blue-700', icon: 'asset' as const },
-          { label: 'Consumables issued', value: distributedConsumableCount, detail: 'Units distributed for your department', tone: 'border-blue-100 bg-blue-50 text-blue-700', icon: 'supplies' as const },
-          { label: 'Reusable stock to return', value: reusableOutstandingCount, detail: 'Outstanding quantity from GSO', tone: 'border-blue-100 bg-blue-50 text-blue-700', icon: 'return' as const },
-          { label: 'Records', value: totalRecords, detail: 'Issuance line items', tone: 'border-blue-100 bg-blue-50 text-blue-700', icon: 'records' as const },
-        ].map((metric) => <article key={metric.label} className="rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-blue-50/60 via-white to-white p-5 transition hover:-translate-y-0.5 hover:shadow-md shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
+          { label: 'Assigned items', value: activePerUnitCount, detail: 'Individually tracked equipment assigned across your department', tone: 'border-[#e0e4fa] bg-[#eef0fd] text-[#1e3a8a]', icon: 'asset' as const },
+          { label: 'Consumables issued', value: distributedConsumableCount, detail: 'Units distributed for your department', tone: 'border-[#e0e4fa] bg-[#eef0fd] text-[#1e3a8a]', icon: 'supplies' as const },
+          { label: 'Reusable stock to return', value: reusableOutstandingCount, detail: 'Outstanding quantity from GSO', tone: 'border-[#e0e4fa] bg-[#eef0fd] text-[#1e3a8a]', icon: 'return' as const },
+          { label: 'Records', value: totalRecords, detail: 'Issuance line items', tone: 'border-[#e0e4fa] bg-[#eef0fd] text-[#1e3a8a]', icon: 'records' as const },
+        ].map((metric) => <article key={metric.label} className="rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-[#eef0fd]/60 via-white to-white p-5 transition hover:-translate-y-0.5 hover:shadow-md shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
           <div className="flex items-start justify-between gap-3">
             <div><p className="text-xs font-bold text-slate-500">{metric.label}</p><p className="mt-2 text-3xl font-black tracking-tight text-slate-900">{loading ? '—' : metric.value.toLocaleString('en-PH')}</p></div>
             <span className={'grid h-11 w-11 place-items-center rounded-xl border shadow-sm shadow-slate-900/5 ' + metric.tone}><UiIcon name={metric.icon} /></span>
@@ -185,28 +184,28 @@ export default function RequesterIssuedItems() {
       <section className="rounded-2xl border-2 border-slate-300/80 bg-white p-4 sm:p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
         <div className="flex flex-col gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <span className="text-[0.62rem] font-extrabold uppercase tracking-[0.14em] text-blue-700">GSO issuance</span>
+            <span className="text-[0.62rem] font-extrabold uppercase tracking-[0.14em] text-[#1e3a8a]">GSO issuance</span>
             <h2 className="mt-1 text-lg font-black tracking-tight text-slate-900">Issuance history</h2>
             <p className="mt-1 text-xs text-slate-500">Items issued to you.</p>
           </div>
-          <span className="w-fit rounded-lg bg-blue-50 px-3 py-2 text-[0.68rem] font-extrabold text-blue-700">{loading ? 'Loading records' : issuanceItems.length + ' item records'}</span>
+          <span className="w-fit rounded-lg bg-[#eef0fd] px-3 py-2 text-[0.68rem] font-extrabold text-[#1e3a8a]">{loading ? 'Loading records' : issuanceItems.length + ' item records'}</span>
         </div>
 
         <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div className="inline-flex max-w-full flex-wrap gap-1 rounded-2xl bg-slate-100 p-1" role="group" aria-label="Filter issuance items">
-          {filters.map((option) => <button key={option} type="button" onClick={() => setFilter(option)} aria-pressed={filter === option} className={'rounded-xl border px-3 py-2 text-[0.68rem] font-extrabold transition ' + (filter === option ? 'border-blue-100 bg-blue-600 text-white shadow-sm' : 'border-transparent text-slate-600 hover:bg-white hover:text-slate-900')}>{option}</button>)}
+          {filters.map((option) => <button key={option} type="button" onClick={() => setFilter(option)} aria-pressed={filter === option} className={'rounded-xl border px-3 py-2 text-[0.68rem] font-extrabold transition ' + (filter === option ? 'border-[#e0e4fa] bg-[#1e3a8a] text-white shadow-sm' : 'border-transparent text-slate-600 hover:bg-white hover:text-slate-900')}>{option}</button>)}
         </div>
         <div className="flex flex-wrap items-end gap-2">
           <label className="block w-full sm:w-56">
             <span className="mb-1 block text-[0.62rem] font-extrabold text-slate-700">Search</span>
             <span className="relative block">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Item, code, or staff" className="h-10 w-full rounded-xl border-2 border-slate-300 bg-white pl-9 pr-3 text-xs font-medium text-slate-900 shadow-sm outline-none transition hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100" />
+              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Item, code, or staff" className="h-10 w-full rounded-xl border-2 border-slate-300 bg-white pl-9 pr-3 text-xs font-medium text-slate-900 shadow-sm outline-none transition hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]" />
             </span>
           </label>
           <label className="block">
             <span className="mb-1 block text-[0.62rem] font-extrabold text-slate-700">Filter by date</span>
-            <input type="date" value={dateFilter} onChange={(event) => setDateFilter(event.target.value)} aria-label="Filter issuances by date" className="h-10 w-full rounded-xl border-2 border-slate-300 bg-white px-3 text-xs font-semibold text-slate-900 shadow-sm outline-none transition hover:border-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100" />
+            <input type="date" value={dateFilter} onChange={(event) => setDateFilter(event.target.value)} aria-label="Filter issuances by date" className="h-10 w-full rounded-xl border-2 border-slate-300 bg-white px-3 text-xs font-semibold text-slate-900 shadow-sm outline-none transition hover:border-slate-400 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa]" />
           </label>
           {(search || dateFilter) && <button type="button" onClick={() => { setSearch(''); setDateFilter('') }} className="h-10 rounded-xl border-2 border-slate-300 bg-white px-3 text-xs font-extrabold text-slate-700 shadow-sm hover:bg-slate-50">Clear</button>}
         </div>
@@ -223,7 +222,7 @@ export default function RequesterIssuedItems() {
             : <div className="inventory-list-scrollbar mt-4 max-h-120 space-y-4 overflow-y-auto pr-1">{visibleBatches.map((batch) => <article key={batch.id} className="overflow-hidden rounded-2xl border-2 border-slate-300/80 bg-white shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/80 px-4 py-3.5 sm:px-5">
                 <div>
-                  <p className="text-sm font-extrabold text-slate-900">Issuance record <span className="text-blue-700">#{batch.id}</span></p>
+                  <p className="text-sm font-extrabold text-slate-900">Issuance record <span className="text-[#1e3a8a]">#{batch.id}</span></p>
                   <p className="mt-1 text-[0.68rem] font-semibold text-slate-500">{formatDate(batch.decidedAt || batch.requestedAt)}{batch.requestedBy ? <> <span className="px-1 text-slate-300">·</span> Recorded by {batch.requestedBy}</> : null}</p>
                 </div>
                 <span className={'rounded-full px-3 py-1.5 text-[0.62rem] font-extrabold ' + statusTone(batch.status)}>{batch.status}</span>
@@ -233,7 +232,7 @@ export default function RequesterIssuedItems() {
                 const currentStatus = itemStatus(batch, item)
                 const isReturned = currentStatus === 'Returned'
                 const remaining = Math.max(Number(item.quantity) - Number(item.returnedQuantity || 0), 0)
-                return <div key={item.issuanceId} className={`rounded-xl border-2 p-3.5 shadow-sm transition ${isReturned ? 'border-dashed border-slate-300 bg-slate-50/80' : 'border-slate-300/80 bg-white hover:border-blue-200'}`}>
+                return <div key={item.issuanceId} className={`rounded-xl border-2 p-3.5 shadow-sm transition ${isReturned ? 'border-dashed border-slate-300 bg-slate-50/80' : 'border-slate-300/80 bg-white hover:border-[#c3c8f0]'}`}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
@@ -241,7 +240,7 @@ export default function RequesterIssuedItems() {
                         
                       </div>
                       <p className="mt-1.5 wrap-break-word text-xs font-semibold text-slate-600">{quantity} {item.unitOfMeasure}{item.issueBehavior === 'returnable' && item.trackingMode === 'quantity' ? <span className="text-amber-700"><span className="px-1.5 text-slate-300">·</span>{remaining} remaining</span> : null}</p>
-                      <p className="mt-1 text-xs font-bold text-blue-700">Assigned to {item.recipientEmployeeName} · {item.recipientEmployeeCode}</p>
+                      <p className="mt-1 text-xs font-bold text-[#1e3a8a]">Assigned to {item.recipientEmployeeName} · {item.recipientEmployeeCode}</p>
                       {(item.recipientLocation || item.recipientPurpose) && <p className="mt-1 text-[0.68rem] leading-relaxed text-slate-500">{[item.recipientLocation, item.recipientPurpose].filter(Boolean).join(' · ')}</p>}
                     </div>
                     <span className={'shrink-0 rounded-full border px-2.5 py-0.5 text-[0.6rem] font-extrabold ' + statusTone(currentStatus)}>{currentStatus}</span>

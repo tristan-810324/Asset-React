@@ -63,8 +63,8 @@ export function LandingNavbar({
   const linkClass = (active: boolean) => {
     if (isHero) {
       return active
-        ? 'bg-white/12 text-white'
-        : 'text-slate-200 hover:bg-white/10 hover:text-white'
+        ? 'bg-[#f9cc50]/20 text-[#1e3a8a]'
+        : 'text-slate-700 hover:bg-slate-100 hover:text-[#1e3a8a]'
     }
     return active
       ? 'bg-blue-50 text-blue-800'
@@ -80,39 +80,48 @@ export function LandingNavbar({
     <header
       className={
         isHero
-          ? 'fixed inset-x-0 top-0 z-100 px-4 pt-4 sm:px-6 sm:pt-5 lg:px-8'
+          ? 'fixed inset-x-0 top-0 z-100 bg-white shadow-md shadow-[#1e3a8a]/10'
           : 'fixed inset-x-0 top-0 z-100 border-b border-slate-200/80 bg-white/95 px-4 py-3 shadow-sm shadow-slate-900/3 backdrop-blur-xl sm:px-6 lg:px-8'
       }
     >
+      {isHero && (
+        <div className="hidden bg-[#1e3a8a] text-[0.7rem] font-semibold text-white/85 sm:block">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-8 lg:px-12">
+            <span>DYCI equipment tracking</span>
+          </div>
+        </div>
+      )}
+
       <nav
         aria-label="Main navigation"
         className={`mx-auto max-w-7xl ${
-          isHero
-            ? 'rounded-3xl border border-white/15 bg-slate-950/85 px-4 py-3 shadow-xl shadow-blue-950/25 backdrop-blur-xl sm:px-6 lg:px-7'
-            : 'px-0'
+          isHero ? 'px-4 sm:px-8 lg:px-12' : 'px-0'
         }`}
       >
-        <div className="flex min-h-12 items-center justify-between gap-3">
+        <div className={`flex items-center justify-between gap-3 ${isHero ? 'min-h-16 py-2.5' : 'min-h-12'}`}>
           <a
             href={isHero ? '#home' : '/#home'}
             onClick={() => handleNavigationClick('home')}
             className="flex min-w-0 items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             aria-label="ASSET home"
           >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200/80 sm:h-11 sm:w-11">
-              <img src="/dyci_img/final_assetlogo.webp" alt="" className="h-full w-full object-contain" />
+            <span className="flex shrink-0 items-center gap-2.5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white shadow-sm ring-1 ring-slate-200/80 sm:h-11 sm:w-11">
+                <img src="/dyci_img/school-seal.png" alt="" className="h-full w-full object-contain p-0.5" />
+              </span>
+              <img src="/dyci_img/dr-yanga-name.png" alt="" className="hidden h-7 w-auto md:block lg:h-8" />
             </span>
-            <span className="min-w-0">
-              <span className={`block truncate text-sm font-black tracking-[0.18em] sm:text-base ${isHero ? 'text-white' : 'text-slate-950'}`}>
+            <span className="min-w-0 border-l border-slate-200 pl-3">
+              <span className={`block truncate text-sm font-black tracking-[0.18em] sm:text-base ${isHero ? 'text-[#1e3a8a]' : 'text-slate-950'}`}>
                 ASSET
               </span>
-              <span className={`mt-0.5 hidden text-[0.58rem] font-bold uppercase tracking-[0.12em] sm:block ${isHero ? 'text-blue-100/80' : 'text-slate-500'}`}>
-                DYCI equipment tracking
+              <span className="mt-0.5 hidden text-[0.58rem] font-bold uppercase tracking-[0.12em] text-slate-500 sm:block">
+                Equipment tracking
               </span>
             </span>
           </a>
 
-          <div className={`hidden items-center gap-0.5 rounded-full p-1 lg:flex ${isHero ? 'border border-white/10 bg-white/5' : 'border border-slate-200/80 bg-slate-50/80'}`}>
+          <div className="hidden items-center gap-1 lg:flex">
             {landingNavigationItems.map((item) => {
               const active = item.section === activeSection
 
@@ -122,7 +131,9 @@ export function LandingNavbar({
                   href={isHero ? `#${item.section}` : `/#${item.section}`}
                   aria-current={active ? 'location' : undefined}
                   onClick={() => handleNavigationClick(item.section)}
-                  className={`whitespace-nowrap rounded-full px-2.5 py-2.5 text-[0.68rem] font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 xl:px-3 xl:text-xs ${linkClass(active)}`}
+                  className={`whitespace-nowrap rounded-md px-2.5 py-2 text-[0.7rem] font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 xl:px-3 xl:text-xs ${linkClass(active)} ${
+                    isHero && active ? 'border-b-[3px] border-[#f9cc50] rounded-b-none' : ''
+                  }`}
                 >
                   {item.label}
                 </a>
@@ -133,9 +144,9 @@ export function LandingNavbar({
           <div className="flex shrink-0 items-center gap-2">
             <a
               href="/login"
-              className={`hidden min-h-10 items-center justify-center rounded-full px-4 py-2.5 text-[0.65rem] font-extrabold uppercase tracking-widest shadow-sm transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 sm:inline-flex ${
+              className={`hidden min-h-10 items-center justify-center rounded-md px-4 py-2.5 text-[0.65rem] font-extrabold uppercase tracking-widest shadow-sm transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 sm:inline-flex ${
                 isHero
-                  ? 'bg-blue-600 text-white shadow-blue-950/20 hover:bg-blue-500 focus-visible:ring-offset-slate-950'
+                  ? 'bg-[#f9cc50] text-[#1e3a8a] hover:bg-[#f0bb35] focus-visible:ring-offset-white'
                   : 'bg-slate-950 text-white hover:bg-blue-700 focus-visible:ring-offset-white'
               }`}
             >
@@ -148,9 +159,9 @@ export function LandingNavbar({
               aria-expanded={isMenuOpen}
               aria-controls="landing-mobile-navigation"
               onClick={() => setIsMenuOpen((open) => !open)}
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 lg:hidden ${
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-md border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 lg:hidden ${
                 isHero
-                  ? 'border-white/15 bg-white/5 text-white hover:bg-white/10'
+                  ? 'border-[#1e3a8a]/20 bg-white text-[#1e3a8a] hover:bg-slate-50'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
               }`}
             >
@@ -167,7 +178,7 @@ export function LandingNavbar({
         <div
           id="landing-mobile-navigation"
           hidden={!isMenuOpen}
-          className={`mt-3 border-t pt-3 lg:hidden ${isHero ? 'border-white/10' : 'border-slate-100'}`}
+          className={`mt-2 border-t pt-3 pb-3 lg:hidden ${isHero ? 'border-slate-200' : 'border-slate-100'}`}
         >
           <div className="flex flex-col gap-1">
             {landingNavigationItems.map((item) => {
@@ -188,7 +199,7 @@ export function LandingNavbar({
             <a
               href="/login"
               onClick={closeMenu}
-              className="mt-1 rounded-xl bg-blue-600 px-4 py-3 text-center text-xs font-extrabold uppercase tracking-[0.12em] text-white transition hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+              className="mt-1 rounded-xl bg-[#f9cc50] px-4 py-3 text-center text-xs font-extrabold uppercase tracking-[0.12em] text-[#1e3a8a] transition hover:bg-[#f0bb35] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               Login portal
             </a>

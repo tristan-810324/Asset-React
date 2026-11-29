@@ -199,7 +199,7 @@ export default function GsoNavbar({ currentPage, mobileMenuOpen, onClose }: GsoN
   return (
     <>
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col overflow-y-auto bg-[#071b35] px-5 py-6 text-slate-300 shadow-2xl shadow-slate-900/20 transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col overflow-y-auto bg-[#152866] px-5 py-6 text-slate-300 shadow-2xl shadow-slate-900/20 transition-transform duration-300 lg:translate-x-0 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         aria-label="GSO navigation"
@@ -211,7 +211,7 @@ export default function GsoNavbar({ currentPage, mobileMenuOpen, onClose }: GsoN
   </span>
   <span>
     <span className="block text-sm font-black tracking-tight text-white">ASSET</span>
-    <span className="block text-[0.62rem] font-bold uppercase tracking-[0.17em] text-blue-200">GSO Staff Portal</span>
+    <span className="block text-[0.62rem] font-bold uppercase tracking-[0.17em] text-[#c3c8f0]">GSO Staff Portal</span>
   </span>
 </a>
           <button
@@ -224,7 +224,7 @@ export default function GsoNavbar({ currentPage, mobileMenuOpen, onClose }: GsoN
           </button>
         </div>
 
-        <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-blue-200/60">GSO Staff</div>
+        <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#c3c8f0]/60">GSO Staff</div>
         <nav className="mt-3 space-y-1" aria-label="Primary navigation">
           {navigation.map((item) => {
             const isActive = item.kind === 'group'
@@ -237,12 +237,12 @@ export default function GsoNavbar({ currentPage, mobileMenuOpen, onClose }: GsoN
                 onClick={onClose}
                 className={`group flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-[0.85rem] font-bold transition ${
                   isActive
-                    ? 'bg-linear-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-950/35'
+                    ? 'bg-[#f9cc50] text-[#1e3a8a] shadow-lg shadow-[#f9cc50]/30'
                     : 'text-slate-300 hover:bg-white/8 hover:text-white'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
               >
-                <NavigationIcon name={item.icon} className={`h-[1.05rem] w-[1.05rem] ${isActive ? 'text-white' : 'text-blue-200 group-hover:text-white'}`} />
+                <NavigationIcon name={item.icon} className={`h-[1.05rem] w-[1.05rem] ${isActive ? 'text-[#1e3a8a]' : 'text-[#c3c8f0] group-hover:text-white'}`} />
                 <span className="flex-1">{item.name}</span>
               </a>
             )
@@ -355,23 +355,23 @@ export function GsoPageHeader({
                 setAccountMenuOpen((isOpen) => !isOpen)
                 onNotificationsOpenChange(false)
               }}
-              className="flex h-10 items-center gap-2.5 rounded-xl border border-slate-300 bg-white py-1 pl-1 pr-2.5 shadow-[0_2px_8px_-2px_rgba(37,99,235,0.2)] transition hover:border-blue-300 hover:bg-blue-50/50 focus:outline-none focus:ring-4 focus:ring-blue-100"
+              className="flex h-10 items-center gap-2.5 rounded-xl border border-slate-300 bg-white py-1 pl-1 pr-2.5 shadow-[0_2px_8px_-2px_rgba(30,58,138,0.2)] transition hover:border-[#a9b3e8] hover:bg-[#eef0fd]/50 focus:outline-none focus:ring-4 focus:ring-[#e0e4fa]"
               aria-label="Open account menu"
               aria-haspopup="menu"
               aria-expanded={accountMenuOpen}
             >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-linear-to-br from-blue-600 to-indigo-700 text-[0.7rem] font-black text-white shadow-sm shadow-blue-900/20">{initials}</span>
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#f9cc50] text-[0.7rem] font-black text-[#1e3a8a] shadow-sm shadow-[#f9cc50]/30">{initials}</span>
               <span className="hidden text-left sm:block">
                 <span className="block text-[0.72rem] font-extrabold leading-none text-slate-900">{accountName}</span>
-                <span className="mt-1 block text-[0.62rem] font-bold leading-none text-blue-600">GSO Staff</span>
+                <span className="mt-1 block text-[0.62rem] font-bold leading-none text-[#1e3a8a]">GSO Staff</span>
               </span>
               <NavigationIcon name="chevron-down" className={`h-3.5 w-3.5 text-slate-400 transition ${accountMenuOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {accountMenuOpen && (
-              <div role="menu" aria-label="Account options" className="absolute right-0 top-12 z-50 w-64 overflow-hidden rounded-2xl border border-sky-200/80 bg-white p-2 shadow-[0_18px_50px_-12px_rgba(37,99,235,0.28)] ring-1 ring-blue-600/5">
+              <div role="menu" aria-label="Account options" className="absolute right-0 top-12 z-50 w-64 overflow-hidden rounded-2xl border border-sky-200/80 bg-white p-2 shadow-[0_18px_50px_-12px_rgba(30,58,138,0.28)] ring-1 ring-[#1e3a8a]/5">
                 <div className="flex items-center gap-3 border-b border-slate-100 px-3 py-3">
-                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-linear-to-br from-blue-600 to-indigo-700 text-[0.62rem] font-black text-white">{initials}</span>
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#f9cc50] text-[0.62rem] font-black text-[#1e3a8a]">{initials}</span>
                   <div className="min-w-0">
                     <p className="truncate text-xs font-extrabold text-slate-800">{accountName}</p>
                     <p className="mt-1 truncate text-[0.65rem] font-semibold text-slate-500">{accountEmail}</p>
@@ -382,20 +382,20 @@ export function GsoPageHeader({
                     type="button"
                     aria-expanded={settingsOpen}
                     onClick={() => setSettingsOpen((open) => !open)}
-                    className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
+                    className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-[#eef0fd] hover:text-[#182f74]"
                   >
                     <NavigationIcon name="user" className="h-4 w-4 text-slate-400" />
                     Settings
                     <NavigationIcon name="chevron-down" className={`ml-auto h-3.5 w-3.5 text-slate-400 transition ${settingsOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {settingsOpen && (
-                    <div className="ml-4 mt-1 space-y-0.5 border-l-2 border-blue-100 pl-2">
+                    <div className="ml-4 mt-1 space-y-0.5 border-l-2 border-[#e0e4fa] pl-2">
                       <a
                         href="/gso/profile"
                         role="menuitem"
                         aria-current={onProfilePage ? 'page' : undefined}
                         onClick={() => setAccountMenuOpen(false)}
-                        className={`flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-xs font-bold transition ${onProfilePage ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-blue-50 hover:text-blue-700'}`}
+                        className={`flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-xs font-bold transition ${onProfilePage ? 'bg-[#eef0fd] text-[#182f74]' : 'text-slate-600 hover:bg-[#eef0fd] hover:text-[#182f74]'}`}
                       >
                         Profile
                       </a>
@@ -403,7 +403,7 @@ export function GsoPageHeader({
                         href="/gso/audit-logs"
                         role="menuitem"
                         onClick={() => setAccountMenuOpen(false)}
-                        className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"
+                        className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-600 transition hover:bg-[#eef0fd] hover:text-[#182f74]"
                       >
                         Recent activity
                       </a>
@@ -457,7 +457,7 @@ export function GsoPageFrame({
   }
 
   return (
-    <main className="min-h-screen bg-[#f4f7fb] font-['Plus_Jakarta_Sans'] text-slate-900 selection:bg-blue-200">
+    <main className="min-h-screen bg-[#f4f7fb] font-['Plus_Jakarta_Sans'] text-slate-900 selection:bg-[#c3c8f0]">
       <GsoNavbar
         currentPage={activePage}
         mobileMenuOpen={mobileMenuOpen}
@@ -478,8 +478,8 @@ export function GsoPageFrame({
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-9">{children}</div>
       </section>
       {notice && (
-        <div role="status" className="fixed bottom-5 right-5 z-50 flex max-w-[calc(100vw-2.5rem)] items-center gap-3 rounded-xl border border-blue-100 bg-white px-4 py-3 text-xs font-bold text-slate-700 shadow-xl shadow-slate-900/15">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-blue-600 text-white"><NavigationIcon name="clipboard" className="h-3.5 w-3.5" /></span>
+        <div role="status" className="fixed bottom-5 right-5 z-50 flex max-w-[calc(100vw-2.5rem)] items-center gap-3 rounded-xl border border-[#e0e4fa] bg-white px-4 py-3 text-xs font-bold text-slate-700 shadow-xl shadow-slate-900/15">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#1e3a8a] text-white"><NavigationIcon name="clipboard" className="h-3.5 w-3.5" /></span>
           <span>{notice}</span>
           <button type="button" onClick={() => setNotice('')} className="ml-1 grid h-6 w-6 shrink-0 place-items-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700" aria-label="Dismiss message"><NavigationIcon name="close" className="h-3.5 w-3.5" /></button>
         </div>

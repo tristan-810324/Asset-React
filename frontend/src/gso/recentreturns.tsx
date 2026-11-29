@@ -64,21 +64,21 @@ export default function RecentReturns() {
 
   return (
     <GsoPageFrame activePage="Return Items" searchPlaceholder="Search returned asset, code, or employee...">
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-white/8 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> 
             Asset Custody &amp; Tracking
           </span>
           <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Recent Returns</h1>
-          <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-blue-100">
+          <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#e0e4fa]">
             The latest items returned to GSO. Check them here after each return.
           </p>
-          <nav className="mt-5 flex flex-wrap gap-2 border-t border-blue-300/20 pt-4" aria-label="Returns and records pages">
-            <a href="/gso/return-items" className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-extrabold text-blue-100 transition hover:bg-white/12">
+          <nav className="mt-5 flex flex-wrap gap-2 border-t border-[#a9b3e8]/20 pt-4" aria-label="Returns and records pages">
+            <a href="/gso/return-items" className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-extrabold text-[#e0e4fa] transition hover:bg-white/12">
               + Return Items
             </a>
-            <a href="/gso/recent-returns" aria-current="page" className="rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-blue-950 shadow-md">
+            <a href="/gso/recent-returns" aria-current="page" className="rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[#152866] shadow-md">
               Recent Returns
             </a>
           </nav>
@@ -91,7 +91,7 @@ export default function RecentReturns() {
             <h2 className="text-base font-black tracking-tight text-slate-900">Latest returns</h2>
             <p className="mt-1 text-xs font-medium text-slate-500">Returns from the last {WINDOW_DAYS} days, newest first. Showing up to {SHOWN}.</p>
           </div>
-          <span className="rounded-lg bg-blue-50 px-3 py-2 text-[0.65rem] font-extrabold text-blue-700">
+          <span className="rounded-lg bg-[#eef0fd] px-3 py-2 text-[0.65rem] font-extrabold text-[#182f74]">
             {loading ? 'Loading…' : `${rows.length} return(s)`}
           </span>
         </div>
@@ -116,7 +116,7 @@ export default function RecentReturns() {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.id} className="border-t border-slate-100 transition hover:bg-blue-50/50">
+                  <tr key={row.id} className="border-t border-slate-100 transition hover:bg-[#eef0fd]/50">
                     <td className="px-5 py-4 sm:px-6">
                       <span className="block text-xs font-extrabold text-slate-900">{row.itemName}</span>
                       <span className="mt-1 block text-[0.62rem] font-bold text-slate-400">{row.itemCode}</span>

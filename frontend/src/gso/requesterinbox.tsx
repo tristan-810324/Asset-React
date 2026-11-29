@@ -38,7 +38,7 @@ const statusTone = (status: string) => ['Approved', 'Ready for Pickup', 'Returne
     ? 'bg-rose-50 text-rose-700'
     : status === 'Needs Information'
       ? 'bg-amber-50 text-amber-800'
-      : 'bg-blue-50 text-blue-700'
+      : 'bg-[#eef0fd] text-[#182f74]'
 
 const dateInputToday = () => {
   const now = new Date()
@@ -166,7 +166,7 @@ export default function RequesterRequestInbox({ initialType = '' }: { initialTyp
   }
 
   const summary = [
-    { label: 'New / in review', count: requests.filter((request) => ['Submitted', 'Under Review'].includes(request.status)).length, tone: 'bg-blue-50 text-blue-700' },
+    { label: 'New / in review', count: requests.filter((request) => ['Submitted', 'Under Review'].includes(request.status)).length, tone: 'bg-[#eef0fd] text-[#182f74]' },
     { label: 'Needs requester info', count: requests.filter((request) => request.status === 'Needs Information').length, tone: 'bg-amber-50 text-amber-800' },
     { label: 'Approved / active', count: requests.filter((request) => ['Approved', 'Ready for Pickup', 'Issued', 'Return Requested', 'In Progress'].includes(request.status)).length, tone: 'bg-emerald-50 text-emerald-700' },
   ]
@@ -176,13 +176,13 @@ export default function RequesterRequestInbox({ initialType = '' }: { initialTyp
       <div className="border-b border-slate-100 bg-slate-50/60 px-5 py-5 sm:px-6">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-2.5 py-1 text-[0.58rem] font-extrabold uppercase tracking-[0.14em] text-blue-700">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0] bg-white px-2.5 py-1 text-[0.58rem] font-extrabold uppercase tracking-[0.14em] text-[#182f74]">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Live database queue
             </span>
             <h2 className="mt-2 text-lg font-black tracking-tight text-slate-900">Requester Submissions</h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500">Review school service requests and track borrowing activity. Item requisitions are handled in <a href="/gso/purchase-requisitions" className="font-extrabold text-blue-700 underline-offset-2 hover:underline">Purchase Requisitions</a>.</p>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">Review school service requests and track borrowing activity. Item requisitions are handled in <a href="/gso/purchase-requisitions" className="font-extrabold text-[#182f74] underline-offset-2 hover:underline">Purchase Requisitions</a>.</p>
           </div>
-          <button type="button" onClick={() => void loadRequests()} disabled={loading} className="self-start rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-extrabold text-slate-600 shadow-sm transition hover:border-blue-200 hover:text-blue-700 disabled:cursor-wait disabled:opacity-60 lg:self-auto">
+          <button type="button" onClick={() => void loadRequests()} disabled={loading} className="self-start rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-extrabold text-slate-600 shadow-sm transition hover:border-[#c3c8f0] hover:text-[#182f74] disabled:cursor-wait disabled:opacity-60 lg:self-auto">
             {loading ? 'Refreshing…' : 'Refresh queue'}
           </button>
         </div>
@@ -199,15 +199,15 @@ export default function RequesterRequestInbox({ initialType = '' }: { initialTyp
       <div className="grid min-w-0 xl:grid-cols-[0.95fr_1.05fr]">
         <div className="min-w-0 border-b border-slate-100 p-4 sm:p-5 xl:border-b-0 xl:border-r">
           <div className="grid gap-2 sm:grid-cols-2 2xl:grid-cols-[1fr_1fr_1.3fr]">
-            <select aria-label="Filter by request type" value={type} onChange={(event) => setType(event.target.value)} className="h-10 min-w-0 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+            <select aria-label="Filter by request type" value={type} onChange={(event) => setType(event.target.value)} className="h-10 min-w-0 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]">
               <option value="">All request types</option>
               {typeOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
-            <select aria-label="Filter by status" value={status} onChange={(event) => setStatus(event.target.value)} className="h-10 min-w-0 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+            <select aria-label="Filter by status" value={status} onChange={(event) => setStatus(event.target.value)} className="h-10 min-w-0 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]">
               <option value="">All statuses</option>
               {['Submitted', 'Under Review', 'Needs Information', 'Approved', 'Rejected', 'Ready for Pickup', 'Issued', 'Return Requested', 'Returned', 'For Repair', 'In Progress', 'Completed', 'Closed', 'Cancelled'].map((item) => <option key={item}>{item}</option>)}
             </select>
-            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search reference or requester" aria-label="Search requests" className="h-10 min-w-0 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none placeholder:font-medium placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-100 sm:col-span-2 2xl:col-span-1" />
+            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search reference or requester" aria-label="Search requests" className="h-10 min-w-0 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none placeholder:font-medium placeholder:text-slate-400 focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa] sm:col-span-2 2xl:col-span-1" />
           </div>
 
           {error && <p role="alert" className="mt-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-bold text-rose-700">{error}</p>}
@@ -219,7 +219,7 @@ export default function RequesterRequestInbox({ initialType = '' }: { initialTyp
             ) : requests.length === 0 ? (
               <div className="grid min-h-40 place-items-center px-5 text-center text-xs font-semibold text-slate-500">No requester submissions match these filters.</div>
             ) : requests.map((request) => (
-              <button key={request.id} type="button" onClick={() => { setSelectedId(request.id); setReviewNote('') }} className={`block w-full border-b border-slate-100 p-3.5 text-left transition last:border-0 hover:bg-blue-50/50 ${selectedId === request.id ? 'bg-blue-50/70' : 'bg-white'}`}>
+              <button key={request.id} type="button" onClick={() => { setSelectedId(request.id); setReviewNote('') }} className={`block w-full border-b border-slate-100 p-3.5 text-left transition last:border-0 hover:bg-[#eef0fd]/50 ${selectedId === request.id ? 'bg-[#eef0fd]/70' : 'bg-white'}`}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="truncate text-xs font-black text-slate-800">{request.referenceNo}</p>
@@ -238,7 +238,7 @@ export default function RequesterRequestInbox({ initialType = '' }: { initialTyp
           {!selected ? (
             <div className="grid min-h-80 place-items-center rounded-xl border border-dashed border-slate-200 bg-slate-50 px-5 text-center">
               <div>
-                <span className="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600">
+                <span className="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-[#eef0fd] text-[#1e3a8a]">
                   <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v14H4z" /><path d="M8 9h8M8 13h5" /></svg>
                 </span>
                 <p className="mt-3 text-sm font-extrabold text-slate-700">Select a request to review</p>
@@ -249,7 +249,7 @@ export default function RequesterRequestInbox({ initialType = '' }: { initialTyp
             <>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.14em] text-blue-700">{REQUEST_TYPE_LABELS[selected.requestType]}</p>
+                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.14em] text-[#182f74]">{REQUEST_TYPE_LABELS[selected.requestType]}</p>
                   <h3 className="mt-1 text-base font-black text-slate-900">{selected.referenceNo}</h3>
                   <p className="mt-1 break-all text-xs font-semibold text-slate-600">{selected.requesterName} · {selected.requesterEmail}</p>
                   <p className="mt-1 text-[0.62rem] text-slate-400">Submitted {new Date(selected.createdAt).toLocaleString('en-PH')}</p>
@@ -277,8 +277,8 @@ export default function RequesterRequestInbox({ initialType = '' }: { initialTyp
               </div>
 
               {selected.assets.length > 0 && (
-                <div className="mt-3 rounded-xl border border-blue-100 bg-blue-50/50 p-3">
-                  <p className="text-[0.6rem] font-extrabold uppercase tracking-wide text-blue-700">Linked inventory</p>
+                <div className="mt-3 rounded-xl border border-[#e0e4fa] bg-[#eef0fd]/50 p-3">
+                  <p className="text-[0.6rem] font-extrabold uppercase tracking-wide text-[#182f74]">Linked inventory</p>
                   {selected.assets.map((asset) => <p key={asset.id} className="mt-1 text-[0.68rem] font-bold text-slate-700">{asset.itemName} ({asset.itemCode}) · {asset.quantity} {asset.unitOfMeasure}{asset.dueDate ? ` · Due ${asset.dueDate}` : ''}</p>)}
                 </div>
               )}
@@ -286,18 +286,18 @@ export default function RequesterRequestInbox({ initialType = '' }: { initialTyp
               <div className="mt-4 border-t border-slate-100 pt-4">
                 <label className="block">
                   <span className="mb-1.5 block text-[0.62rem] font-extrabold uppercase tracking-wide text-slate-500">Review note / decision reason</span>
-                  <textarea value={reviewNote} onChange={(event) => setReviewNote(event.target.value)} maxLength={2000} className="min-h-20 w-full resize-y rounded-xl border border-slate-200 bg-white p-3 text-xs font-medium outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100" placeholder="Required for Needs Information and Rejected; otherwise optional." />
+                  <textarea value={reviewNote} onChange={(event) => setReviewNote(event.target.value)} maxLength={2000} className="min-h-20 w-full resize-y rounded-xl border border-slate-200 bg-white p-3 text-xs font-medium outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]" placeholder="Required for Needs Information and Rejected; otherwise optional." />
                 </label>
 
                 {selectedActions.includes('Issued') && (
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     <label>
                       <span className="mb-1.5 block text-[0.6rem] font-extrabold uppercase tracking-wide text-slate-500">Due date</span>
-                      <input type="date" min={dateInputToday()} value={dueDate || (selectedReturnDate >= dateInputToday() ? selectedReturnDate : '')} onChange={(event) => setDueDate(event.target.value)} required className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-bold outline-none focus:border-blue-400" />
+                      <input type="date" min={dateInputToday()} value={dueDate || (selectedReturnDate >= dateInputToday() ? selectedReturnDate : '')} onChange={(event) => setDueDate(event.target.value)} required className="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs font-bold outline-none focus:border-[#8b98de]" />
                     </label>
                     <label>
                       <span className="mb-1.5 block text-[0.6rem] font-extrabold uppercase tracking-wide text-slate-500">Condition on issue</span>
-                      <select value={conditionOut} onChange={(event) => setConditionOut(event.target.value)} className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold outline-none focus:border-blue-400">{['New', 'Good', 'Fair'].map((item) => <option key={item}>{item}</option>)}</select>
+                      <select value={conditionOut} onChange={(event) => setConditionOut(event.target.value)} className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold outline-none focus:border-[#8b98de]">{['New', 'Good', 'Fair'].map((item) => <option key={item}>{item}</option>)}</select>
                     </label>
                   </div>
                 )}
@@ -313,7 +313,7 @@ export default function RequesterRequestInbox({ initialType = '' }: { initialTyp
                             value={assetConditions[asset.id] || ''}
                             onChange={(event) => setAssetConditions((current) => ({ ...current, [asset.id]: event.target.value }))}
                             aria-label={`Condition of ${asset.itemName} on return`}
-                            className="h-9 rounded-lg border border-slate-200 bg-white px-2 text-xs font-bold outline-none focus:border-blue-400"
+                            className="h-9 rounded-lg border border-slate-200 bg-white px-2 text-xs font-bold outline-none focus:border-[#8b98de]"
                           >
                             <option value="" disabled>Choose condition</option>
                             {['New', 'Good', 'Fair', 'Needs Repair', 'Under Maintenance', 'Unserviceable'].map((item) => <option key={item}>{item}</option>)}
@@ -328,16 +328,16 @@ export default function RequesterRequestInbox({ initialType = '' }: { initialTyp
                 {selected.status !== 'Return Requested' && selectedActions.some((action) => ['Returned', 'For Repair'].includes(action)) && (
                   <label className="mt-3 block">
                     <span className="mb-1.5 block text-[0.6rem] font-extrabold uppercase tracking-wide text-slate-500">Condition on return</span>
-                    <select value={conditionIn} onChange={(event) => setConditionIn(event.target.value)} className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold outline-none focus:border-blue-400">{['New', 'Good', 'Fair', 'Needs Repair', 'Under Maintenance', 'Unserviceable'].map((item) => <option key={item}>{item}</option>)}</select>
+                    <select value={conditionIn} onChange={(event) => setConditionIn(event.target.value)} className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold outline-none focus:border-[#8b98de]">{['New', 'Good', 'Fair', 'Needs Repair', 'Under Maintenance', 'Unserviceable'].map((item) => <option key={item}>{item}</option>)}</select>
                   </label>
                 )}
 
                 {selected?.requestType === 'JOB_REQUEST' && (
-                  <a href={`/gso/service-workboard?request=${encodeURIComponent(selected.id)}`} className="mt-3 inline-flex min-h-10 items-center rounded-xl bg-blue-600 px-3.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700">Open in Service Operations</a>
+                  <a href={`/gso/service-workboard?request=${encodeURIComponent(selected.id)}`} className="mt-3 inline-flex min-h-10 items-center rounded-xl bg-[#1e3a8a] px-3.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#182f74]">Open in Service Operations</a>
                 )}
                 <div className="mt-3 flex flex-wrap gap-2">
                   {selectedActions.map((action) => (
-                    <button key={action} type="button" disabled={Boolean(busyStatus)} onClick={() => void updateStatus(action)} className={`rounded-xl px-3 py-2.5 text-[0.65rem] font-extrabold transition disabled:cursor-wait disabled:opacity-50 ${action === 'Rejected' ? 'border border-rose-100 bg-rose-50 text-rose-700 hover:bg-rose-100' : action === 'Needs Information' ? 'border border-amber-100 bg-amber-50 text-amber-800 hover:bg-amber-100' : 'bg-blue-600 text-white hover:bg-blue-700'}`}>
+                    <button key={action} type="button" disabled={Boolean(busyStatus)} onClick={() => void updateStatus(action)} className={`rounded-xl px-3 py-2.5 text-[0.65rem] font-extrabold transition disabled:cursor-wait disabled:opacity-50 ${action === 'Rejected' ? 'border border-rose-100 bg-rose-50 text-rose-700 hover:bg-rose-100' : action === 'Needs Information' ? 'border border-amber-100 bg-amber-50 text-amber-800 hover:bg-amber-100' : 'bg-[#1e3a8a] text-white hover:bg-[#182f74]'}`}>
                       {busyStatus === action ? 'Saving…' : action}
                     </button>
                   ))}

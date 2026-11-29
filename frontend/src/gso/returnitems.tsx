@@ -52,11 +52,11 @@ function formatBorrowerHistoryDate(value: string | null) {
   }).format(date)
 }
 
-const historyDotTones = { blue: 'bg-blue-500', emerald: 'bg-emerald-500', amber: 'bg-amber-500' }
+const historyDotTones = { blue: 'bg-[#24409a]', emerald: 'bg-emerald-500', amber: 'bg-amber-500' }
 
 function StepBadge({ number, done }: { number: number; done: boolean }) {
   return (
-    <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[0.62rem] font-black ${done ? 'bg-emerald-500 text-white' : 'bg-blue-600 text-white'}`}>
+    <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[0.62rem] font-black ${done ? 'bg-emerald-500 text-white' : 'bg-[#1e3a8a] text-white'}`}>
       {done ? (
         <svg aria-label="Done" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3"><path d="m5 12 5 5 9-10" /></svg>
       ) : number}
@@ -342,25 +342,25 @@ export default function ReturnItems() {
 
   return (
     <GsoPageFrame activePage="Return Items" searchPlaceholder="Search returned asset, code, or employee...">
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-white/8 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> 
               Asset Custody &amp; Tracking
             </span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Return Items</h1>
-            <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-blue-100">
+            <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[#e0e4fa]">
               Scan the unique barcode for an individually tracked item. Record returns for items tracked by quantity by count.
             </p>
           </div>
           
         </div>
-        <nav className="relative mt-6 flex flex-wrap gap-2 border-t border-blue-400/20 pt-4" aria-label="Returns and records pages">
-          <a href="/gso/return-items" aria-current="page" className="rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-blue-950 shadow-md">
+        <nav className="relative mt-6 flex flex-wrap gap-2 border-t border-[#8b98de]/20 pt-4" aria-label="Returns and records pages">
+          <a href="/gso/return-items" aria-current="page" className="rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[#152866] shadow-md">
             + Return Items
           </a>
-          <a href="/gso/recent-returns" className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-extrabold text-blue-100 transition hover:bg-white/12">
+          <a href="/gso/recent-returns" className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-extrabold text-[#e0e4fa] transition hover:bg-white/12">
             Recent Returns
           </a>
         </nav>
@@ -374,23 +374,23 @@ export default function ReturnItems() {
               {mode === 'single' ? 'Scan the barcode on an individually tagged unit, like a laptop.' : 'Scan several units from one employee, inspect each one, then confirm them together.'}
             </p>
           </div>
-          <div role="group" aria-label="Return mode" className="inline-flex rounded-xl border-2 border-blue-200 bg-blue-50/60 p-1">
+          <div role="group" aria-label="Return mode" className="inline-flex rounded-xl border-2 border-[#c3c8f0] bg-[#eef0fd]/60 p-1">
             {([['single', 'Single unit'], ['many', 'Many units']] as const).map(([value, label]) => (
-              <button key={value} type="button" aria-pressed={mode === value} onClick={() => setMode(value)} className={`rounded-lg px-4 py-2 text-xs font-extrabold transition ${mode === value ? 'bg-blue-600 text-white shadow-sm' : 'text-blue-800 hover:bg-white'}`}>{label}</button>
+              <button key={value} type="button" aria-pressed={mode === value} onClick={() => setMode(value)} className={`rounded-lg px-4 py-2 text-xs font-extrabold transition ${mode === value ? 'bg-[#1e3a8a] text-white shadow-sm' : 'text-[#182f74] hover:bg-white'}`}>{label}</button>
             ))}
           </div>
         </div>
 
         <div hidden={mode !== 'single'}>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-blue-200 bg-blue-50/70 px-5 py-4">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-[#c3c8f0] bg-[#eef0fd]/70 px-5 py-4">
             <div>
-              <p className="flex items-center gap-2.5 text-sm font-extrabold text-blue-900" role="status" aria-live="polite">
+              <p className="flex items-center gap-2.5 text-sm font-extrabold text-[#152866]" role="status" aria-live="polite">
                 <span className={`h-3 w-3 rounded-full ${isLookingUpBarcode ? 'animate-pulse bg-amber-500' : hasScannerFocus ? 'bg-emerald-500' : 'bg-slate-400'}`} />
                 {isLookingUpBarcode ? 'Reading barcode...' : scannedTag ? 'Inspection in progress' : hasScannerFocus ? 'Scanner ready' : 'Scanner waiting for focus'}
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-700">Scan the label on one unit. The code appears in the box below and the item details pop up automatically. If the label is damaged, type the code and press Enter.</p>
             </div>
-            <button type="button" onClick={() => focusScannerInput()} disabled={isLookingUpBarcode || Boolean(scannedTag)} className="rounded-xl border-2 border-blue-200 bg-white px-4 py-2.5 text-xs font-extrabold text-blue-700 transition hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="button" onClick={() => focusScannerInput()} disabled={isLookingUpBarcode || Boolean(scannedTag)} className="rounded-xl border-2 border-[#c3c8f0] bg-white px-4 py-2.5 text-xs font-extrabold text-[#182f74] transition hover:bg-[#e0e4fa] disabled:cursor-not-allowed disabled:opacity-50">
               Focus scanner
             </button>
           </div>
@@ -412,9 +412,9 @@ export default function ReturnItems() {
               placeholder="Scan the barcode here…"
               aria-label="Scan an individually tracked item barcode"
               disabled={isLookingUpBarcode || Boolean(scannedTag) || isConfirmingReturn}
-              className="h-16 min-w-0 flex-1 rounded-xl border-2 border-dashed border-blue-300 bg-white px-5 font-mono text-lg font-bold uppercase tracking-wider text-slate-800 outline-none transition placeholder:font-sans placeholder:font-semibold placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-solid focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
+              className="h-16 min-w-0 flex-1 rounded-xl border-2 border-dashed border-[#a9b3e8] bg-white px-5 font-mono text-lg font-bold uppercase tracking-wider text-slate-800 outline-none transition placeholder:font-sans placeholder:font-semibold placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-solid focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa] disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
             />
-            <button type="submit" disabled={isLookingUpBarcode || Boolean(scannedTag) || isConfirmingReturn || !scannerCode.trim()} className="h-16 shrink-0 rounded-xl bg-blue-600 px-8 text-sm font-extrabold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="submit" disabled={isLookingUpBarcode || Boolean(scannedTag) || isConfirmingReturn || !scannerCode.trim()} className="h-16 shrink-0 rounded-xl bg-[#1e3a8a] px-8 text-sm font-extrabold text-white shadow-md shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50">
               {isLookingUpBarcode ? 'Reading…' : 'Find'}
             </button>
           </form>
@@ -455,16 +455,16 @@ export default function ReturnItems() {
             <form onSubmit={(event) => void handleReturnConfirmation(event)} className="flex min-h-0 flex-1 flex-col">
               <header className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200/80 px-5 py-4 sm:px-7">
                 <div className="min-w-0">
-                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-600">
+                  <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">
                     Item return · <span className="font-mono tracking-normal">{scannedTag.tagCode}</span>
                   </p>
                   <h2 id="return-confirm-title" className="mt-1 truncate text-lg font-black text-slate-950 sm:text-xl">{scannedTag.itemName}{scannedTag.itemDescription && scannedTag.itemDescription.trim().toLowerCase() !== scannedTag.itemName.trim().toLowerCase() ? <span className="font-semibold text-slate-600"> · {scannedTag.itemDescription}</span> : null}</h2>
-                  {currentAssignment && <span className="mt-2 inline-flex rounded-full bg-blue-50 px-2.5 py-1 text-[0.62rem] font-extrabold text-blue-700">Issued</span>}
+                  {currentAssignment && <span className="mt-2 inline-flex rounded-full bg-[#eef0fd] px-2.5 py-1 text-[0.62rem] font-extrabold text-[#182f74]">Issued</span>}
                   <p className="mt-0.5 text-xs text-slate-500">
                     From <span className="font-bold text-slate-700">{scannedTag.employeeName}</span> · processed by <span className="font-bold text-slate-700">{staffName || 'your account'}</span>
                   </p>
                 </div>
-                <button type="button" disabled={isConfirmingReturn} onClick={closeScannedTagDialog} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100">Close</button>
+                <button type="button" disabled={isConfirmingReturn} onClick={closeScannedTagDialog} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]">Close</button>
               </header>
 
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-slate-50/80">
@@ -518,7 +518,7 @@ export default function ReturnItems() {
 
                     <p className="rounded-xl border border-slate-100 bg-slate-50/60 px-3.5 py-3 text-[0.68rem] leading-relaxed text-slate-600">
                       <span className="font-extrabold text-slate-700">New holder?</span> Issue it from{' '}
-                      <a href="/gso/main-issuance" className="font-extrabold text-blue-700 underline underline-offset-2 hover:no-underline">Main Issuance</a>
+                      <a href="/gso/main-issuance" className="font-extrabold text-[#182f74] underline underline-offset-2 hover:no-underline">Main Issuance</a>
                       {' '}after this return.
                     </p>
                   </aside>
@@ -550,7 +550,7 @@ export default function ReturnItems() {
                                       onChange={() => setReturnCondition(condition)}
                                       className="peer sr-only"
                                     />
-                                    <span className="inline-flex rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:text-slate-800 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-blue-100">
+                                    <span className="inline-flex rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:border-slate-300 hover:text-slate-800 peer-checked:border-[#1e3a8a] peer-checked:bg-[#1e3a8a] peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-[#e0e4fa]">
                                       {condition === 'Needs Repair' && group.title === 'For repair' ? 'To check' : condition}
                                     </span>
                                   </label>
@@ -598,7 +598,7 @@ export default function ReturnItems() {
                         {!isRepairTag && (
                         <label className="block">
                           <span className="mb-1.5 block text-[0.65rem] font-extrabold uppercase tracking-wide text-slate-500">Reason for return</span>
-                          <select value={returnReason} onChange={(event) => setReturnReason(event.target.value)} required disabled={isConfirmingReturn} className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 placeholder:text-slate-500 outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100 disabled:bg-slate-50">
+                          <select value={returnReason} onChange={(event) => setReturnReason(event.target.value)} required disabled={isConfirmingReturn} className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 placeholder:text-slate-500 outline-none focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa] disabled:bg-slate-50">
                             <option value="" disabled>Select a reason</option>
                             {returnReasons.map((reason) => <option key={reason} value={reason}>{returnReasonLabels[reason]}</option>)}
                           </select>
@@ -606,11 +606,11 @@ export default function ReturnItems() {
                         )}
                         <label className={`block ${isRepairTag ? 'sm:col-span-2' : ''}`}>
                           <span className="mb-1.5 block text-[0.65rem] font-extrabold uppercase tracking-wide text-slate-500">Brought in by <span className="normal-case text-slate-400">(if not the borrower)</span></span>
-                          <input type="text" maxLength={200} value={returnedByName} onChange={(event) => setReturnedByName(event.target.value)} disabled={isConfirmingReturn} placeholder="Name of the person at the counter" className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 placeholder:text-slate-500 outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100 disabled:bg-slate-50" />
+                          <input type="text" maxLength={200} value={returnedByName} onChange={(event) => setReturnedByName(event.target.value)} disabled={isConfirmingReturn} placeholder="Name of the person at the counter" className="h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 placeholder:text-slate-500 outline-none focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#e0e4fa] disabled:bg-slate-50" />
                         </label>
                       </div>
                       {needsSerialCheck && (
-                        <label className="mt-3 block rounded-xl border border-blue-100 bg-blue-50/50 p-3">
+                        <label className="mt-3 block rounded-xl border border-[#e0e4fa] bg-[#eef0fd]/50 p-3">
                           <span className="block text-[0.65rem] font-extrabold uppercase tracking-wide text-slate-500">Serial number check</span>
                           <span className="mt-1 block text-xs leading-relaxed text-slate-600">
                             Type the last {serialTailLength} characters of the serial printed on the unit itself (its sticker or engraving), not on the barcode label.
@@ -626,17 +626,17 @@ export default function ReturnItems() {
                             spellCheck={false}
                             placeholder={'•'.repeat(serialTailLength)}
                             aria-label="Last characters of the unit's serial number"
-                            className="mt-2 h-10 w-32 rounded-xl border border-slate-200 bg-white px-3 text-center font-mono text-sm font-bold uppercase tracking-[0.3em] outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+                            className="mt-2 h-10 w-32 rounded-xl border border-slate-200 bg-white px-3 text-center font-mono text-sm font-bold uppercase tracking-[0.3em] outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]"
                           />
                         </label>
                       )}
                       <label className="mt-3 flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-xs font-semibold leading-relaxed text-slate-700">
-                        <input type="checkbox" checked={hasPhysicalCheck} onChange={(event) => setHasPhysicalCheck(event.target.checked)} required disabled={isConfirmingReturn} className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600" />
+                        <input type="checkbox" checked={hasPhysicalCheck} onChange={(event) => setHasPhysicalCheck(event.target.checked)} required disabled={isConfirmingReturn} className="mt-0.5 h-4 w-4 shrink-0 accent-[#1e3a8a]" />
                         <span>I have the item, and the barcode matches.</span>
                       </label>
                     </section>
 
-                    <section aria-labelledby="return-otp-title" className="rounded-2xl border-2 border-blue-200 bg-white p-4 sm:p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
+                    <section aria-labelledby="return-otp-title" className="rounded-2xl border-2 border-[#c3c8f0] bg-white p-4 sm:p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
                       <div className="flex items-center gap-2.5">
                         <StepBadge number={2} done={otpCode.length === 6} />
                         <h3 id="return-otp-title" className="text-sm font-black text-slate-900">Employee confirmation</h3>
@@ -663,15 +663,15 @@ export default function ReturnItems() {
                               disabled={isConfirmingReturn}
                               placeholder="••••••"
                               aria-label="Employee confirmation code"
-                              className="h-11 w-40 rounded-xl border border-slate-200 bg-white px-3 text-center font-mono text-base font-bold tracking-[0.35em] outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+                              className="h-11 w-40 rounded-xl border border-slate-200 bg-white px-3 text-center font-mono text-base font-bold tracking-[0.35em] outline-none focus:border-[#8b98de] focus:ring-4 focus:ring-[#e0e4fa]"
                             />
-                            <button type="button" onClick={() => void handleSendReturnOtp()} disabled={isSendingOtp || isConfirmingReturn} className="rounded-xl px-3 py-2 text-xs font-extrabold text-blue-700 transition hover:bg-blue-50 disabled:opacity-50">
+                            <button type="button" onClick={() => void handleSendReturnOtp()} disabled={isSendingOtp || isConfirmingReturn} className="rounded-xl px-3 py-2 text-xs font-extrabold text-[#182f74] transition hover:bg-[#eef0fd] disabled:opacity-50">
                               {isSendingOtp ? 'Sending…' : 'Resend code'}
                             </button>
                           </div>
                         </div>
                       ) : (
-                        <button type="button" onClick={() => void handleSendReturnOtp()} disabled={isSendingOtp || isConfirmingReturn} className="mt-3 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-blue-700 disabled:opacity-50">
+                        <button type="button" onClick={() => void handleSendReturnOtp()} disabled={isSendingOtp || isConfirmingReturn} className="mt-3 rounded-xl bg-[#1e3a8a] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#182f74] disabled:opacity-50">
                           {isSendingOtp ? 'Sending code…' : 'Send code to employee'}
                         </button>
                       )}
@@ -686,7 +686,7 @@ export default function ReturnItems() {
                 <p className="text-xs font-semibold text-slate-500" aria-live="polite">{missingForReturn || 'Ready to save.'}</p>
                 <div className="flex gap-2">
                   <button type="button" disabled={isConfirmingReturn} onClick={closeScannedTagDialog} className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50">Cancel</button>
-                  <button type="submit" disabled={isConfirmingReturn || Boolean(missingForReturn)} className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
+                  <button type="submit" disabled={isConfirmingReturn || Boolean(missingForReturn)} className="rounded-xl bg-[#1e3a8a] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50">
                     {isConfirmingReturn ? 'Saving return…' : 'Confirm return'}
                   </button>
                 </div>

@@ -66,9 +66,9 @@ export default function GsoHeadDashboard() {
       count: requestCounts.approval,
       href: '/gso-head/requests?tab=approval',
       icon: 'clock',
-      iconTone: 'border-blue-100 bg-blue-50 text-blue-700',
-      barTone: 'bg-blue-500',
-      badgeTone: 'bg-blue-50 text-blue-800',
+      iconTone: 'border-[#e0e4fa] bg-[#eef0fd] text-[#182f74]',
+      barTone: 'bg-[#24409a]',
+      badgeTone: 'bg-[#eef0fd] text-[#182f74]',
     },
     {
       label: 'Staff handoff queue',
@@ -76,9 +76,9 @@ export default function GsoHeadDashboard() {
       count: requestCounts.handoff,
       href: '/gso-head/requests?tab=staff',
       icon: 'check',
-      iconTone: 'border-blue-100 bg-blue-50 text-blue-700',
-      barTone: 'bg-blue-500',
-      badgeTone: 'bg-blue-50 text-blue-700',
+      iconTone: 'border-[#e0e4fa] bg-[#eef0fd] text-[#182f74]',
+      barTone: 'bg-[#24409a]',
+      badgeTone: 'bg-[#eef0fd] text-[#182f74]',
     },
     {
       label: 'With GSO Staff',
@@ -86,24 +86,23 @@ export default function GsoHeadDashboard() {
       count: requestCounts.staff,
       href: '/gso-head/requests?tab=staff',
       icon: 'check',
-      iconTone: 'border-blue-100 bg-blue-50 text-blue-700',
-      barTone: 'bg-blue-500',
-      badgeTone: 'bg-blue-50 text-blue-700',
+      iconTone: 'border-[#e0e4fa] bg-[#eef0fd] text-[#182f74]',
+      barTone: 'bg-[#24409a]',
+      badgeTone: 'bg-[#eef0fd] text-[#182f74]',
     },
   ]
   const workflowMaxCount = Math.max(...workflowStages.map((stage) => stage.count), 1)
 
   return (
     <GsoHeadPageFrame activePage="overview">
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-white/8 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-400" /> GSO Head Workspace
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> GSO Head Workspace
             </span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Purchase control center</h1>
-            <p className="mt-2 text-sm font-medium leading-relaxed text-blue-100">
+            <p className="mt-2 text-sm font-medium leading-relaxed text-[#e0e4fa]">
               Decide, follow up, and track purchases.
             </p>
           </div>
@@ -113,7 +112,7 @@ export default function GsoHeadDashboard() {
         <section className="mt-6" aria-label="Purchase request overview">
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-blue-600">Overview</p>
+              <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-[#1e3a8a]">Overview</p>
               <h2 className="mt-1 text-lg font-black tracking-tight text-slate-900">Purchase requests</h2>
             </div>
             <p className={'text-xs font-semibold ' + (queueError ? 'text-rose-700' : 'text-slate-500')} role={queueError ? 'alert' : undefined}>
@@ -131,8 +130,8 @@ export default function GsoHeadDashboard() {
                 detail: 'For your review',
                 href: '/gso-head/requests?tab=approval',
                 icon: 'clock' as HeadIconName,
-                iconTone: 'border-blue-100 bg-blue-50 text-blue-700',
-                badgeTone: 'bg-blue-50 text-blue-800',
+                iconTone: 'border-[#e0e4fa] bg-[#eef0fd] text-[#182f74]',
+                badgeTone: 'bg-[#eef0fd] text-[#182f74]',
               },
               {
                 label: 'Staff handoff queue',
@@ -140,8 +139,8 @@ export default function GsoHeadDashboard() {
                 detail: 'PDF ready',
                 href: '/gso-head/requests?tab=staff',
                 icon: 'check' as HeadIconName,
-                iconTone: 'border-blue-100 bg-blue-50 text-blue-700',
-                badgeTone: 'bg-blue-50 text-blue-700',
+                iconTone: 'border-[#e0e4fa] bg-[#eef0fd] text-[#182f74]',
+                badgeTone: 'bg-[#eef0fd] text-[#182f74]',
               },
               {
                 label: 'Staff processing',
@@ -149,8 +148,8 @@ export default function GsoHeadDashboard() {
                 detail: 'With staff',
                 href: '/gso-head/requests?tab=staff',
                 icon: 'check' as HeadIconName,
-                iconTone: 'border-blue-100 bg-blue-50 text-blue-700',
-                badgeTone: 'bg-blue-50 text-blue-700',
+                iconTone: 'border-[#e0e4fa] bg-[#eef0fd] text-[#182f74]',
+                badgeTone: 'bg-[#eef0fd] text-[#182f74]',
               },
               {
                 label: 'All requests',
@@ -158,23 +157,23 @@ export default function GsoHeadDashboard() {
                 detail: 'View all',
                 href: '/gso-head/requests',
                 icon: 'chart' as HeadIconName,
-                iconTone: 'border-blue-100 bg-blue-50 text-blue-700',
-                badgeTone: 'bg-blue-50 text-blue-700',
+                iconTone: 'border-[#e0e4fa] bg-[#eef0fd] text-[#182f74]',
+                badgeTone: 'bg-[#eef0fd] text-[#182f74]',
               },
             ].map((metric) => (
-              <a key={metric.label} href={metric.href} className="group rounded-2xl border-2 border-slate-300/80 bg-white p-3.5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md sm:p-5">
+              <a key={metric.label} href={metric.href} className="group rounded-2xl border-2 border-slate-300/80 bg-white p-3.5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:border-[#c3c8f0] hover:shadow-md sm:p-5">
                 <div className="flex items-start justify-between gap-2 sm:gap-4">
                   <div className="min-w-0">
                     <p className="text-[0.7rem] font-bold leading-tight text-slate-500 sm:text-xs">{metric.label}</p>
                     <p className="mt-1.5 text-2xl font-black tracking-tight text-slate-900 sm:mt-2 sm:text-3xl">{queueLoading ? '—' : metric.value.toLocaleString('en-PH')}</p>
                   </div>
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-blue-100 bg-white text-blue-700 shadow-sm sm:h-9 sm:w-9 sm:rounded-xl">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#e0e4fa] bg-white text-[#182f74] shadow-sm sm:h-9 sm:w-9 sm:rounded-xl">
                     <Icon name={metric.icon} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </span>
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-2 sm:mt-4">
                   <span className={'rounded-lg px-2 py-0.5 text-[0.65rem] font-extrabold ' + metric.badgeTone}>{queueLoading ? 'Loading' : metric.detail}</span>
-                  <span className="text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-700"><ArrowIcon /></span>
+                  <span className="text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#182f74]"><ArrowIcon /></span>
                 </div>
               </a>
             ))}
@@ -185,10 +184,10 @@ export default function GsoHeadDashboard() {
           <article className="hidden rounded-2xl border-2 border-slate-300/80 bg-white p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 md:block sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-blue-600">Workflow snapshot</p>
+                <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-[#1e3a8a]">Workflow snapshot</p>
                 <h2 className="mt-1 text-base font-black tracking-tight text-slate-900">Needs attention</h2>
               </div>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-blue-100 bg-white text-blue-700 shadow-sm"><Icon name="chart" className="h-4 w-4" /></span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#e0e4fa] bg-white text-[#182f74] shadow-sm"><Icon name="chart" className="h-4 w-4" /></span>
             </div>
 
             <div className="mt-6 space-y-3">
@@ -197,7 +196,7 @@ export default function GsoHeadDashboard() {
               ) : queueError ? (
                 <div role="alert" className="rounded-2xl border border-rose-100 bg-rose-50 p-4 text-sm font-semibold text-rose-700">Could not load requests.</div>
               ) : workflowStages.map((stage) => (
-                <a key={stage.label} href={stage.href} className="group block rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 transition hover:border-blue-200 hover:bg-blue-50/50">
+                <a key={stage.label} href={stage.href} className="group block rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 transition hover:border-[#c3c8f0] hover:bg-[#eef0fd]/50">
                   <div className="flex items-start gap-3">
                     <span className={'grid h-9 w-9 shrink-0 place-items-center rounded-xl border ' + stage.iconTone}><Icon name={stage.icon} /></span>
                     <span className="min-w-0 flex-1">
@@ -210,7 +209,7 @@ export default function GsoHeadDashboard() {
                         <span className={'block h-full rounded-full transition-all ' + stage.barTone} style={{ width: stage.count ? ((stage.count / workflowMaxCount) * 100) + '%' : '0%' }} />
                       </span>
                     </span>
-                    <span className="mt-2 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-700"><ArrowIcon /></span>
+                    <span className="mt-2 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#182f74]"><ArrowIcon /></span>
                   </div>
                 </a>
               ))}
@@ -218,33 +217,33 @@ export default function GsoHeadDashboard() {
           </article>
 
           <article className="rounded-2xl border-2 border-slate-300/80 bg-white p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-6">
-            <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-blue-600">Quick actions</p>
+            <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-[#1e3a8a]">Quick actions</p>
             <h2 className="mt-1 text-base font-black tracking-tight text-slate-900">Next tasks</h2>
 
             <div className="mt-5 space-y-3">
-              <a href="/gso-head/requests?tab=approval" className="group flex items-center gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 p-3.5 transition hover:border-blue-300 hover:bg-blue-50">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-blue-700 shadow-sm"><Icon name="clipboard" /></span>
+              <a href="/gso-head/requests?tab=approval" className="group flex items-center gap-3 rounded-2xl border border-[#e0e4fa] bg-[#eef0fd]/70 p-3.5 transition hover:border-[#a9b3e8] hover:bg-[#eef0fd]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-[#182f74] shadow-sm"><Icon name="clipboard" /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-extrabold text-slate-800">Review approvals</span>
                   <span className="mt-0.5 block text-xs text-slate-500">{queueLoading ? 'Loading…' : requestCounts.approval + ' waiting'}</span>
                 </span>
-                <span className="text-blue-700 transition group-hover:translate-x-0.5"><ArrowIcon /></span>
+                <span className="text-[#182f74] transition group-hover:translate-x-0.5"><ArrowIcon /></span>
               </a>
-              <a href="/gso-head/requests?tab=staff" className="group flex items-center gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 p-3.5 transition hover:border-blue-300 hover:bg-blue-50">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-blue-700 shadow-sm"><Icon name="check" /></span>
+              <a href="/gso-head/requests?tab=staff" className="group flex items-center gap-3 rounded-2xl border border-[#e0e4fa] bg-[#eef0fd]/70 p-3.5 transition hover:border-[#a9b3e8] hover:bg-[#eef0fd]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-[#182f74] shadow-sm"><Icon name="check" /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-extrabold text-slate-800">View staff handoff</span>
                   <span className="mt-0.5 block text-xs text-slate-500">{queueLoading ? 'Loading…' : requestCounts.handoff + ' signed PDF(s) ready'}</span>
                 </span>
-                <span className="text-blue-700 transition group-hover:translate-x-0.5"><ArrowIcon /></span>
+                <span className="text-[#182f74] transition group-hover:translate-x-0.5"><ArrowIcon /></span>
               </a>
-              <a href="/gso-head/items" className="group flex items-center gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 p-3.5 transition hover:border-blue-300 hover:bg-blue-50">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-blue-700 shadow-sm"><Icon name="archive" /></span>
+              <a href="/gso-head/items" className="group flex items-center gap-3 rounded-2xl border border-[#e0e4fa] bg-[#eef0fd]/70 p-3.5 transition hover:border-[#a9b3e8] hover:bg-[#eef0fd]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-[#182f74] shadow-sm"><Icon name="archive" /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-extrabold text-slate-800">Check master items</span>
                   <span className="mt-0.5 block text-xs text-slate-500">Catalog and stock.</span>
                 </span>
-                <span className="text-blue-700 transition group-hover:translate-x-0.5"><ArrowIcon /></span>
+                <span className="text-[#182f74] transition group-hover:translate-x-0.5"><ArrowIcon /></span>
               </a>
             </div>
           </article>

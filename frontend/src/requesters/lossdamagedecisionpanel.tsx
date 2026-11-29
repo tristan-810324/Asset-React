@@ -12,7 +12,7 @@ function viewOf(settlement: MyLossDamageSettlement | null): View {
     return {
       title: 'GSO is reviewing your report',
       badge: 'In review',
-      tone: 'border-blue-200 bg-blue-50 text-blue-800',
+      tone: 'border-[#c3c8f0] bg-[#eef0fd] text-[#182f74]',
       body: 'GSO will decide what happens to the item. The decision appears here and in your notifications.',
     }
   }
@@ -52,7 +52,7 @@ function viewOf(settlement: MyLossDamageSettlement | null): View {
   return {
     title: 'Decision recorded',
     badge: 'In progress',
-    tone: 'border-blue-200 bg-blue-50 text-blue-800',
+    tone: 'border-[#c3c8f0] bg-[#eef0fd] text-[#182f74]',
     body: 'GSO is completing the follow-up for this report.',
   }
 }
@@ -98,12 +98,12 @@ export default function LossDamageDecisionPanel({ requestId, requestStatus }: { 
   return <section aria-labelledby="loss-decision-heading" className={`mt-5 rounded-2xl border-2 p-4 shadow-md ring-1 sm:p-5 ${charged ? 'border-rose-300 bg-rose-50/70 shadow-rose-900/5 ring-rose-100' : 'border-slate-300/80 bg-white shadow-slate-300/35 ring-slate-900/5'}`}>
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div className="min-w-0">
-        <p className={`text-[0.62rem] font-extrabold uppercase tracking-[0.14em] ${charged ? 'text-rose-700' : 'text-blue-700'}`}>GSO decision</p>
+        <p className={`text-[0.62rem] font-extrabold uppercase tracking-[0.14em] ${charged ? 'text-rose-700' : 'text-[#1e3a8a]'}`}>GSO decision</p>
         <h2 id="loss-decision-heading" className={`mt-1 text-sm font-black ${charged ? 'text-rose-950' : 'text-slate-900'}`}>{view.title}</h2>
       </div>
       <div className="flex items-center gap-2">
         <span className={`rounded-full border px-2.5 py-1 text-[0.62rem] font-extrabold ${view.tone}`}>{view.badge}</span>
-        <button type="button" onClick={() => { setLoading(true); void refresh() }} disabled={loading} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[0.62rem] font-extrabold text-slate-600 transition hover:border-blue-300 hover:text-blue-800 disabled:opacity-50">{loading ? 'Checking…' : 'Refresh'}</button>
+        <button type="button" onClick={() => { setLoading(true); void refresh() }} disabled={loading} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[0.62rem] font-extrabold text-slate-600 transition hover:border-[#a9b3e8] hover:text-[#182f74] disabled:opacity-50">{loading ? 'Checking…' : 'Refresh'}</button>
       </div>
     </div>
 

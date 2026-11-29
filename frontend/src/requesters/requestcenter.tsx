@@ -25,12 +25,12 @@ const services: Array<{ type: RequestType; title: string; detail: string; icon: 
 ]
 
 const newRequestHref = (type: RequestType) => `/requester/requests/new?type=${type}`
-const cardClass = 'group flex min-h-0 flex-col rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-blue-100/75 via-blue-50/25 to-white p-4 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-950/15 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 lg:min-h-48 sm:p-5'
-const cardIconClass = 'grid h-10 w-10 place-items-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700 shadow-sm shadow-blue-900/5 sm:h-11 sm:w-11'
-const eyebrowClass = 'text-[0.62rem] font-extrabold uppercase tracking-[0.14em] text-blue-700'
+const cardClass = 'group flex min-h-0 flex-col rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-[#e4e8fb]/75 via-[#eef0fd]/25 to-white p-4 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:border-[#a9b3e8] hover:shadow-lg hover:shadow-[#152866]/15 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] lg:min-h-48 sm:p-5'
+const cardIconClass = 'grid h-10 w-10 place-items-center rounded-xl border border-[#e0e4fa] bg-[#eef0fd] text-[#1e3a8a] shadow-sm shadow-[#152866]/5 sm:h-11 sm:w-11'
+const eyebrowClass = 'text-[0.62rem] font-extrabold uppercase tracking-[0.14em] text-[#1e3a8a]'
 
 function StartLabel({ children = 'Start request' }: { children?: ReactNode }) {
-  return <span className="mt-3 inline-flex items-center gap-1.5 text-[0.68rem] font-extrabold text-blue-700 sm:mt-4 sm:text-xs">{children}<Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+  return <span className="mt-3 inline-flex items-center gap-1.5 text-[0.68rem] font-extrabold text-[#1e3a8a] sm:mt-4 sm:text-xs">{children}<Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" /></span>
 }
 
 type ConfirmTarget = { title: string; detail: string; href: string; icon: IconName }
@@ -88,7 +88,7 @@ function RequestConfirmDialog({ target, onClose }: { target: ConfirmTarget; onCl
         <p className="mt-2 text-xs font-bold text-slate-700">Next, answer the request form on the next page.</p>
         <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <button type="button" onClick={onClose} className="h-10 rounded-xl border-2 border-slate-300 bg-white px-4 text-xs font-extrabold text-slate-700 shadow-sm hover:bg-slate-50">Cancel</button>
-          <a href={target.href} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 text-xs font-extrabold text-white shadow-sm shadow-blue-900/20 transition hover:bg-blue-700">Continue to form<Icon name="arrow" className="h-4 w-4" /></a>
+          <a href={target.href} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#1e3a8a] px-4 text-xs font-extrabold text-white shadow-sm shadow-[#152866]/20 transition hover:bg-[#182f74]">Continue to form<Icon name="arrow" className="h-4 w-4" /></a>
         </div>
       </div>
     </div>
@@ -118,12 +118,12 @@ function RequestCenterContent() {
       : 'Complete your staff details in Profile and submit them for GSO verification. Requests stay locked until your account is verified.'
   return (
     <div>
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[0.62rem] font-extrabold uppercase tracking-[0.16em] text-blue-100"><span className="h-1.5 w-1.5 rounded-full bg-blue-200" /> School services</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#dbe2ff]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> School services</span>
           <h1 className="mt-3 text-xl font-black tracking-tight sm:mt-4 sm:text-3xl">Choose a request</h1>
-          <p className="mt-1.5 max-w-2xl text-xs font-medium leading-relaxed text-blue-100 sm:mt-2 sm:text-sm">{verified ? 'Your verified identity is attached automatically.' : lockedMessage} Track updates in My Requests.</p>
+          <p className="mt-1.5 max-w-2xl text-xs font-medium leading-relaxed text-[#dbe2ff] sm:mt-2 sm:text-sm">{verified ? 'Your verified identity is attached automatically.' : lockedMessage} Track updates in My Requests.</p>
         </div>
       </section>
 
@@ -131,7 +131,7 @@ function RequestCenterContent() {
         <p className={eyebrowClass}>Equipment & supplies</p>
         <h2 id="inventory-heading" className="mt-1 text-lg font-black tracking-tight text-slate-900">Inventory</h2>
         <div className="mt-4">
-          <article className="overflow-hidden rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-blue-50/60 via-white to-white shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
+          <article className="overflow-hidden rounded-2xl border-2 border-slate-300/80 bg-linear-to-br from-[#eef0fd]/60 via-white to-white shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5">
             <div className="flex items-start gap-3 border-b border-slate-200 bg-slate-50 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
               <span className={cardIconClass}><Icon name="clipboard" className="h-5 w-5" /></span>
               <div className="min-w-0">
@@ -139,11 +139,11 @@ function RequestCenterContent() {
                 <span className="mt-1 block text-[0.68rem] font-medium leading-relaxed text-slate-500">Tell GSO what your department needs.</span>
               </div>
             </div>
-            <div className="divide-y divide-blue-100 p-2 sm:p-3">
-              <a href="/requester/requests/new?type=ITEM_REQUEST" onClick={(event) => openConfirm(event, { title: 'Request an item', detail: 'Choose a catalog item or describe what you need.', href: '/requester/requests/new?type=ITEM_REQUEST', icon: 'package' })} className="group flex items-center gap-3 rounded-xl bg-linear-to-r from-blue-50/50 to-white p-3 transition hover:from-blue-50/70 hover:to-white focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-100">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-blue-100 bg-blue-50 text-blue-700"><Icon name="package" /></span>
+            <div className="divide-y divide-[#e0e4fa] p-2 sm:p-3">
+              <a href="/requester/requests/new?type=ITEM_REQUEST" onClick={(event) => openConfirm(event, { title: 'Request an item', detail: 'Choose a catalog item or describe what you need.', href: '/requester/requests/new?type=ITEM_REQUEST', icon: 'package' })} className="group flex items-center gap-3 rounded-xl bg-linear-to-r from-[#eef0fd]/50 to-white p-3 transition hover:from-[#eef0fd]/70 hover:to-white focus:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#e0e4fa] bg-[#eef0fd] text-[#1e3a8a]"><Icon name="package" /></span>
                 <span className="min-w-0 flex-1"><span className="block text-sm font-black leading-tight tracking-tight text-slate-900">Request an item</span><span className="mt-0.5 hidden text-[0.68rem] font-medium text-slate-500 lg:block">Choose a catalog item or describe what you need.</span></span>
-                <Icon name="arrow" className="h-4 w-4 shrink-0 text-blue-700 transition group-hover:translate-x-1" />
+                <Icon name="arrow" className="h-4 w-4 shrink-0 text-[#1e3a8a] transition group-hover:translate-x-1" />
               </a>
             </div>
           </article>
@@ -164,7 +164,7 @@ function RequestCenterContent() {
           ))}
         </div>
       </section>
-      <p className="mt-5 text-[0.68rem] leading-relaxed text-slate-500">GSO reviews every request. Track updates in <a href="/requester/my-requests" className="font-extrabold text-blue-700 hover:underline">My Requests</a>.</p>
+      <p className="mt-5 text-[0.68rem] leading-relaxed text-slate-500">GSO reviews every request. Track updates in <a href="/requester/my-requests" className="font-extrabold text-[#1e3a8a] hover:underline">My Requests</a>.</p>
       {showVerifyPrompt && <VerifyIdentityPrompt onClose={() => setShowVerifyPrompt(false)} />}
       {confirming && <RequestConfirmDialog target={confirming} onClose={() => setConfirming(null)} />}
     </div>

@@ -67,11 +67,11 @@ const peso = (value: number) => `₱${value.toLocaleString('en-PH', { minimumFra
 const STEPS = ['Submitted', 'Review', 'Decision', 'Follow-up', 'Closed']
 
 // Same look as Facility Requests: primary blue, quiet outlines, emerald for the final step.
-const primaryButton = 'rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50'
+const primaryButton = 'rounded-xl bg-[#1e3a8a] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50'
 const successButton = 'rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50'
-const quietButton = 'rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 disabled:cursor-not-allowed disabled:opacity-50'
-const inputClass = 'h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
-const textAreaClass = 'min-h-24 w-full resize-y rounded-xl border border-slate-300 bg-white p-3 text-xs font-medium text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
+const quietButton = 'rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-[#a9b3e8] hover:bg-[#eef0fd] hover:text-[#182f74] disabled:cursor-not-allowed disabled:opacity-50'
+const inputClass = 'h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-900 outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]'
+const textAreaClass = 'min-h-24 w-full resize-y rounded-xl border border-slate-300 bg-white p-3 text-xs font-medium text-slate-900 outline-none transition focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]'
 const sectionBorder = 'mt-4 border-t border-slate-200 pt-4'
 
 // A name typed all in lowercase is shown with capitals; any other spelling is kept as typed (for example "dela Cruz").
@@ -101,7 +101,7 @@ function chipFor(item: LossDamageCase) {
   if (item.settlement?.status === 'CHARGED') return { label: 'Charged', tone: 'bg-amber-50 text-amber-800' }
   if (item.settlement?.status === 'FOR_REPAIR') return { label: 'For repair', tone: 'bg-rose-50 text-rose-700' }
   if (item.settlement?.status === 'RESOLVED') return { label: 'Resolved', tone: 'bg-emerald-50 text-emerald-700' }
-  if (item.status === 'Submitted') return { label: 'New', tone: 'bg-blue-50 text-blue-700' }
+  if (item.status === 'Submitted') return { label: 'New', tone: 'bg-[#eef0fd] text-[#182f74]' }
   return { label: 'Needs decision', tone: 'bg-amber-50 text-amber-800' }
 }
 
@@ -188,12 +188,12 @@ export default function LossDamageCases() {
 
   return <GsoPageFrame activePage="Loss & Damage Cases" searchPlaceholder="Search reference, requester, location...">
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl bg-[#09244a] px-5 py-6 text-white shadow-xl shadow-blue-950/15 sm:px-7 sm:py-7">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(96,165,250,0.42),transparent_28%),radial-gradient(circle_at_72%_100%,rgba(14,165,233,0.2),transparent_36%)]" /><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+      <section className="relative overflow-hidden rounded-3xl bg-[#152866] px-5 py-6 text-white shadow-xl shadow-[#152866]/15 sm:px-7 sm:py-7"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border-18 border-white/4" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-[40%] h-64 w-64 rounded-full border-22 border-white/3" />
+        
         <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-200/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-blue-100"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Review, decision, and follow-up</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#c3c8f0]/20 bg-white/10 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#e0e4fa]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Review, decision, and follow-up</span>
           <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Loss &amp; Damage Cases</h1>
-          <p className="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-blue-100">Review each loss or damage report, choose no charge or repair, and record the completed follow-up.</p>
+          <p className="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-[#e0e4fa]">Review each loss or damage report, choose no charge or repair, and record the completed follow-up.</p>
         </div>
       </section>
 
@@ -209,15 +209,15 @@ export default function LossDamageCases() {
           <div className="p-4 sm:p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-xs font-extrabold uppercase tracking-wide text-blue-700">Cases</p>
+                <p className="text-xs font-extrabold uppercase tracking-wide text-[#182f74]">Cases</p>
                 <h2 className="mt-0.5 text-base font-black leading-tight text-slate-900">{QUEUES[queue].label}</h2>
               </div>
-              <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-[0.62rem] font-extrabold text-blue-700">{plural(visible.length, 'case')}</span>
+              <span className="shrink-0 rounded-full bg-[#eef0fd] px-2.5 py-1 text-[0.62rem] font-extrabold text-[#182f74]">{plural(visible.length, 'case')}</span>
             </div>
 
             <div className="mt-4 flex w-full gap-2">
-              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search reference, requester, location" aria-label="Search loss and damage cases" className="h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
-              <button type="button" onClick={() => { setLoading(true); void loadCases() }} disabled={loading} className="h-11 shrink-0 rounded-xl border border-slate-300 bg-white px-4 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 disabled:cursor-wait disabled:opacity-60">{loading ? 'Loading…' : 'Refresh'}</button>
+              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search reference, requester, location" aria-label="Search loss and damage cases" className="h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa]" />
+              <button type="button" onClick={() => { setLoading(true); void loadCases() }} disabled={loading} className="h-11 shrink-0 rounded-xl border border-slate-300 bg-white px-4 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-[#a9b3e8] hover:bg-[#eef0fd] hover:text-[#182f74] disabled:cursor-wait disabled:opacity-60">{loading ? 'Loading…' : 'Refresh'}</button>
             </div>
 
             <div className="inventory-list-scrollbar mt-3 max-h-[60vh] space-y-2 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-2">
@@ -227,7 +227,7 @@ export default function LossDamageCases() {
                     const chip = chipFor(item)
                     const isSelected = selected?.id === item.id
                     const date = formText(item.formData.incidentDate)
-                    return <button key={item.id} type="button" onClick={() => { setSelectedId(item.id); setNotice(null) }} aria-current={isSelected ? 'true' : undefined} className={`block w-full rounded-xl border p-3.5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 ${isSelected ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-100' : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40'}`}>
+                    return <button key={item.id} type="button" onClick={() => { setSelectedId(item.id); setNotice(null) }} aria-current={isSelected ? 'true' : undefined} className={`block w-full rounded-xl border p-3.5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] ${isSelected ? 'border-[#24409a] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : 'border-slate-200 bg-white hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}>
                       <span className="flex items-center justify-between gap-2"><span className="text-sm font-extrabold text-slate-900">{item.referenceNo}</span><span className={`shrink-0 rounded-full px-2.5 py-1 text-[0.62rem] font-extrabold ${chip.tone}`}>{chip.label}</span></span>
                       <span className="mt-2 flex flex-wrap items-center gap-2">
                         <span className={`rounded-md px-2 py-0.5 text-[0.62rem] font-black uppercase tracking-wide ${incidentOf(item) === 'Lost' ? 'bg-rose-100 text-rose-800 ring-1 ring-rose-200' : 'bg-orange-100 text-orange-800 ring-1 ring-orange-200'}`}>{incidentOf(item) === 'Lost' ? 'Lost item' : 'Damaged item'}</span>
@@ -243,7 +243,7 @@ export default function LossDamageCases() {
 
         <section className="flex min-w-0 flex-col rounded-2xl border-2 border-slate-300/80 bg-white p-4 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-5">
           <div className="border-b border-slate-200 pb-4">
-            <p className="text-xs font-extrabold uppercase tracking-wide text-blue-700">Case</p>
+            <p className="text-xs font-extrabold uppercase tracking-wide text-[#182f74]">Case</p>
             <h2 className="mt-0.5 text-base font-black leading-tight text-slate-900">Case details</h2>
           </div>
           {!selected
@@ -263,9 +263,9 @@ function QueueSelector({ active, counts, onChange }: { active: Queue; counts: Re
   return <div className="grid grid-cols-2 gap-2 md:grid-cols-4" role="group" aria-label="Case queues">
     {QUEUE_ORDER.map((key, index) => {
       const selected = key === active
-      return <button key={key} type="button" aria-pressed={selected} onClick={() => onChange(key)} className={`rounded-xl border-2 p-3 text-left shadow-md transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 ${selected ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-100' : 'border-slate-300/80 bg-white shadow-slate-300/35 ring-1 ring-slate-900/5 hover:border-blue-300 hover:bg-blue-50/40'}`}>
-        <span className={`block text-xs font-extrabold ${selected ? 'text-blue-800' : 'text-slate-900'}`}><span className={selected ? 'text-blue-600' : 'text-slate-400'}>{index + 1}.</span> {QUEUES[key].label}</span>
-        <span className={`mt-1 block text-[0.68rem] font-semibold ${selected ? 'text-blue-700' : 'text-slate-500'}`}>{plural(counts[key], 'case')}</span>
+      return <button key={key} type="button" aria-pressed={selected} onClick={() => onChange(key)} className={`rounded-xl border-2 p-3 text-left shadow-md transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] ${selected ? 'border-[#24409a] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : 'border-slate-300/80 bg-white shadow-slate-300/35 ring-1 ring-slate-900/5 hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}>
+        <span className={`block text-xs font-extrabold ${selected ? 'text-[#182f74]' : 'text-slate-900'}`}><span className={selected ? 'text-[#1e3a8a]' : 'text-slate-400'}>{index + 1}.</span> {QUEUES[key].label}</span>
+        <span className={`mt-1 block text-[0.68rem] font-semibold ${selected ? 'text-[#182f74]' : 'text-slate-500'}`}>{plural(counts[key], 'case')}</span>
       </button>
     })}
   </div>
@@ -359,7 +359,7 @@ function CaseSummary({ item }: { item: LossDamageCase }) {
   return <div>
     <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
       <div className="min-w-0">
-        <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.14em] text-blue-700">{item.referenceNo}</p>
+        <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.14em] text-[#182f74]">{item.referenceNo}</p>
         <h3 className="mt-1 text-lg font-black text-slate-900">{requesterOf(item)}</h3>
         <p className="mt-0.5 text-[0.65rem] text-slate-500">Submitted {formatDateTime(item.createdAt)}</p>
       </div>
@@ -484,19 +484,19 @@ function DecisionForm({ initial, busy, estimate, lost, unidentifiedItems, onSave
     <div role="radiogroup" aria-label="Resolution" className="grid gap-2 sm:grid-cols-2">
       {options.map((option) => {
         const picked = resolution === option.value
-        return <button key={option.value} type="button" role="radio" aria-checked={picked} disabled={busy} onClick={() => { setResolution(option.value); setReasonChoice('') }} className={`rounded-xl border-2 p-3 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:opacity-60 ${picked ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-100' : 'border-slate-200 bg-white hover:border-blue-300'}`}>
+        return <button key={option.value} type="button" role="radio" aria-checked={picked} disabled={busy} onClick={() => { setResolution(option.value); setReasonChoice('') }} className={`rounded-xl border-2 p-3 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:opacity-60 ${picked ? 'border-[#24409a] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : 'border-slate-200 bg-white hover:border-[#a9b3e8]'}`}>
           <span className="block text-xs font-extrabold text-slate-900">{option.title}</span>
           <span className="mt-1 block text-[0.65rem] leading-snug text-slate-600">{option.detail}</span>
         </button>
       })}
     </div>
 
-    {resolution === 'FOR_REPAIR' && <div className="space-y-2 rounded-xl border border-blue-200 bg-blue-50/60 p-3.5">
-      <p className="text-[0.58rem] font-extrabold uppercase tracking-wide text-blue-900">Who repairs it?</p>
+    {resolution === 'FOR_REPAIR' && <div className="space-y-2 rounded-xl border border-[#c3c8f0] bg-[#eef0fd]/60 p-3.5">
+      <p className="text-[0.58rem] font-extrabold uppercase tracking-wide text-[#152866]">Who repairs it?</p>
       <div role="radiogroup" aria-label="Repair owner" className="grid gap-2 sm:grid-cols-2">
         {REPAIR_OWNERS.map((owner) => {
           const picked = repairOwner === owner.value
-          return <button key={owner.value} type="button" role="radio" aria-checked={picked} disabled={busy} onClick={() => { setRepairOwner(owner.value); setReasonChoice('') }} className={`rounded-xl border-2 bg-white p-3 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 disabled:opacity-60 ${picked ? 'border-blue-500 ring-2 ring-blue-100' : 'border-slate-200 hover:border-blue-300'}`}>
+          return <button key={owner.value} type="button" role="radio" aria-checked={picked} disabled={busy} onClick={() => { setRepairOwner(owner.value); setReasonChoice('') }} className={`rounded-xl border-2 bg-white p-3 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa] disabled:opacity-60 ${picked ? 'border-[#24409a] ring-2 ring-[#e0e4fa]' : 'border-slate-200 hover:border-[#a9b3e8]'}`}>
             <span className="block text-xs font-extrabold text-slate-900">{owner.title}</span>
             <span className="mt-1 block text-[0.65rem] leading-snug text-slate-600">{owner.detail}</span>
           </button>
@@ -527,12 +527,12 @@ function DecisionForm({ initial, busy, estimate, lost, unidentifiedItems, onSave
         return <fieldset key={issuanceId} className="rounded-lg border border-amber-200 bg-white p-3">
           <legend className="px-1 text-[0.68rem] font-extrabold text-slate-800">{formText(row.description) || 'Reported item'} · choose {plural(Number(row.quantity) || 0, 'unit')}</legend>
           <div className="grid gap-1.5 sm:grid-cols-2">
-            {candidates.map((tagCode) => <label key={tagCode} className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-2 text-xs font-bold transition ${selected.includes(tagCode) ? 'border-blue-300 bg-blue-50 text-blue-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
+            {candidates.map((tagCode) => <label key={tagCode} className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-2 text-xs font-bold transition ${selected.includes(tagCode) ? 'border-[#a9b3e8] bg-[#eef0fd] text-[#152866]' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
               <input type="checkbox" checked={selected.includes(tagCode)} disabled={busy || (!selected.includes(tagCode) && selected.length >= Number(row.quantity))} onChange={() => setResolvedTags((current) => {
                 const currentTags = current[issuanceId] ?? chosenTagsOf(row)
                 const next = currentTags.includes(tagCode) ? currentTags.filter((value) => value !== tagCode) : [...currentTags, tagCode]
                 return { ...current, [issuanceId]: next }
-              })} className="h-4 w-4 shrink-0 accent-blue-600" />
+              })} className="h-4 w-4 shrink-0 accent-[#1e3a8a]" />
               <span>{tagCode}</span>
             </label>)}
           </div>
@@ -594,8 +594,8 @@ function Fact({ label, value }: { label: string; value: string }) {
 
 // The same choice card as the other GSO pop-ups and pages, with a checkbox.
 function CheckCard({ checked, onChange, title, detail }: { checked: boolean; onChange: (checked: boolean) => void; title: string; detail?: string }) {
-  return <label className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 p-3 transition ${checked ? 'border-blue-400 bg-blue-50/70 ring-2 ring-blue-100' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
-    <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="h-4 w-4 shrink-0 accent-blue-600" />
+  return <label className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 p-3 transition ${checked ? 'border-[#8b98de] bg-[#eef0fd]/70 ring-2 ring-[#e0e4fa]' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
+    <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="h-4 w-4 shrink-0 accent-[#1e3a8a]" />
     <span>
       <span className="block text-xs font-extrabold text-slate-900">{title}</span>
       {detail && <span className="mt-0.5 block text-[0.68rem] leading-relaxed text-slate-600">{detail}</span>}
@@ -611,7 +611,7 @@ function FlowTrail({ steps, current }: { steps: string[]; current: number }) {
       const active = index === current
       return <li key={step} aria-current={active ? 'step' : undefined} className="flex min-w-0 flex-1 items-start last:flex-none">
         <div className="flex shrink-0 flex-col items-center gap-1">
-          <span className={`grid h-6 w-6 place-items-center rounded-full border-2 text-[0.6rem] font-black ${done ? 'border-emerald-500 bg-emerald-500 text-white' : active ? 'border-blue-600 bg-white text-blue-700 ring-4 ring-blue-100' : 'border-slate-300 bg-white text-slate-400'}`}>{done ? '✓' : index + 1}</span>
+          <span className={`grid h-6 w-6 place-items-center rounded-full border-2 text-[0.6rem] font-black ${done ? 'border-emerald-500 bg-emerald-500 text-white' : active ? 'border-[#1e3a8a] bg-white text-[#182f74] ring-4 ring-[#e0e4fa]' : 'border-slate-300 bg-white text-slate-400'}`}>{done ? '✓' : index + 1}</span>
           <span className={`whitespace-nowrap text-[0.6rem] font-extrabold ${done || active ? 'text-slate-800' : 'text-slate-400'}`}>{step}</span>
         </div>
         {index < steps.length - 1 && <span aria-hidden="true" className={`mx-1.5 mt-3 h-0.5 min-w-4 flex-1 rounded-full ${done ? 'bg-emerald-500' : 'bg-slate-200'}`} />}

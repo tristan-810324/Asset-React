@@ -75,7 +75,7 @@ export default function IssuanceApproval() {
     <main className="grid min-h-screen place-items-center bg-slate-100 px-4 py-10 font-['Plus_Jakarta_Sans'] text-slate-900">
       <section className="w-full max-w-xl rounded-3xl border border-slate-200 bg-white p-6 shadow-xl sm:p-9">
         <div className="mb-7 border-b border-slate-100 pb-5">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-blue-700">ASSET · GSO</p>
+          <p className="text-xs font-black uppercase tracking-[0.16em] text-[#182f74]">ASSET · GSO</p>
           <h1 className="mt-2 text-xl font-black">{requestType === 'return' ? 'Equipment Return Confirmation' : 'Equipment Issuance Approval'}</h1>
           <p className="mt-1 text-sm text-slate-500">{requestType === 'return' ? 'Review the return request sent to your employee email address.' : 'Review the request sent to your employee email address.'}</p>
         </div>
@@ -120,7 +120,7 @@ export default function IssuanceApproval() {
               </div>
               <div>
                 <span className="text-[0.65rem] font-extrabold uppercase tracking-wide text-slate-400">Request status</span>
-                <p className="mt-1 text-sm font-bold text-blue-700">{resultStatus || (requestExpired ? 'Expired' : issuance.status === 'Pending' ? requestType === 'return' ? 'Return Pending Approval' : 'Pending Approval' : issuance.status)}</p>
+                <p className="mt-1 text-sm font-bold text-[#182f74]">{resultStatus || (requestExpired ? 'Expired' : issuance.status === 'Pending' ? requestType === 'return' ? 'Return Pending Approval' : 'Pending Approval' : issuance.status)}</p>
               </div>
             </div>
 
@@ -129,7 +129,7 @@ export default function IssuanceApproval() {
             )}
 
             {isFinal ? (
-              <div className="mt-5 rounded-xl bg-blue-50 px-4 py-4 text-sm font-semibold text-blue-800">
+              <div className="mt-5 rounded-xl bg-[#eef0fd] px-4 py-4 text-sm font-semibold text-[#182f74]">
                 {requestExpired
                   ? requestType === 'return'
                     ? 'This return request has expired. The item remains assigned to you.'
@@ -170,7 +170,7 @@ export default function IssuanceApproval() {
                     type="button"
                     disabled={isSubmitting}
                     onClick={() => void handleDecision()}
-                    className={`rounded-xl px-5 py-2.5 text-sm font-extrabold text-white shadow-md disabled:cursor-wait disabled:opacity-70 ${decision === 'approve' ? 'bg-blue-600 shadow-blue-600/20 hover:bg-blue-700' : 'bg-rose-600 shadow-rose-600/20 hover:bg-rose-700'}`}
+                    className={`rounded-xl px-5 py-2.5 text-sm font-extrabold text-white shadow-md disabled:cursor-wait disabled:opacity-70 ${decision === 'approve' ? 'bg-[#1e3a8a] shadow-[#1e3a8a]/20 hover:bg-[#182f74]' : 'bg-rose-600 shadow-rose-600/20 hover:bg-rose-700'}`}
                   >
                     {isSubmitting ? 'Submitting…' : `Confirm ${requestType === 'return' ? (decision === 'approve' ? 'Return' : 'Rejection') : (decision === 'approve' ? 'Approval' : 'Rejection')}`}
                   </button>
