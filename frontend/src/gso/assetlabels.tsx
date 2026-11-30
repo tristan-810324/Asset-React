@@ -6,7 +6,8 @@ import { getEmployeeIssuanceBatch, listApprovedIssuanceBatches, listUnitLabels, 
 import { RequisitionIssuanceShortcuts } from './requisitionIssuanceShortcuts'
 
 type PrintableBarcodeLabel = Pick<UnitLabel, 'tagCode' | 'itemCode' | 'itemName' | 'itemDescription' | 'unitNumber'> & Pick<UnitLabel, 'holderName' | 'holderCode'>
-type LabelFilter = 'toPrint' | 'printed' | 'all' | 'returned'
+type LabelFilter = 'toPrint' | 'all' | 'sheetOnly'
+type DateRange = 'all' | 'today' | '7d' | '30d'
 
 type UnitLabelGroup = {
   id: string
@@ -20,15 +21,32 @@ type UnitLabelGroup = {
 
 const labelFilters: Array<{ value: LabelFilter; label: string }> = [
   { value: 'toPrint', label: 'To print' },
-  { value: 'printed', label: 'Printed' },
   { value: 'all', label: 'All issued' },
-  { value: 'returned', label: 'Returned history' },
+  { value: 'sheetOnly', label: 'Sheet only' },
+]
+
+const dateRanges: Array<{ value: DateRange; label: string }> = [
+  { value: 'all', label: 'All dates' },
+  { value: 'today', label: 'Today' },
+  { value: '7d', label: 'Last 7 days' },
+  { value: '30d', label: 'Last 30 days' },
 ]
 
 const reprintReasons = ['Damaged or unreadable', 'Torn or peeling', 'Label lost or missing', 'Printer error', 'Other']
 
 function formatLabelDate(value: string) {
   return new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeZone: 'Asia/Manila' }).format(new Date(value))
+}
+
+function isInDateRange(value: string | null, range: DateRange) {
+  if (range === 'all') return true
+  const time = Date.parse(value || '')
+  if (!time) return false
+  if (range === 'today') {
+    const dayOf = (date: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(date)
+    return dayOf(new Date(time)) === dayOf(new Date())
+  }
+  return Date.now() - time <= (range === '7d' ? 7 : 30) * 86400000
 }
 
 // Consumable stock has no barcodes, so its issuance only gets the recipient sheet.
@@ -129,6 +147,7 @@ export default function AssetLabels() {
   const [consumableBatches, setConsumableBatches] = useState<EmployeeIssuanceBatchDetails[]>([])
   const [labelSearch, setLabelSearch] = useState('')
   const [labelStatusFilter, setLabelStatusFilter] = useState<LabelFilter>('all')
+  const [labelDateRange, setLabelDateRange] = useState<DateRange>('all')
   const [isLabelsExpanded, setIsLabelsExpanded] = useState(true)
   const [isLoading, setIsLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
@@ -186,16 +205,11 @@ export default function AssetLabels() {
   }, [labelsToPrint, shouldOpenPrintDialog])
 
   const activeUnitLabels = unitLabels.filter((label) => !label.isReturned)
-  const returnedUnitLabels = unitLabels.filter((label) => label.isReturned)
   const toPrintCount = activeUnitLabels.filter((label) => label.needsPrinting).length
   const labelSearchText = labelSearch.trim().toLowerCase()
   const visibleUnitLabels = unitLabels.filter((label) => {
     // Returned labels stay in All Issued (marked Do not reprint), so the record is still visible there.
-    const matchesFilter = labelStatusFilter === 'returned'
-      ? label.isReturned
-      : labelStatusFilter === 'all'
-        ? true
-        : !label.isReturned && (labelStatusFilter === 'toPrint' ? label.needsPrinting : !label.needsPrinting)
+    const matchesFilter = labelStatusFilter === 'all' || (labelStatusFilter === 'toPrint' && !label.isReturned && label.needsPrinting)
     const matchesSearch = !labelSearchText || [
       label.itemName,
       label.itemCode,
@@ -208,7 +222,7 @@ export default function AssetLabels() {
       label.returnReason,
       label.returnedByName,
     ].some((value) => value?.toLowerCase().includes(labelSearchText))
-    return matchesFilter && matchesSearch
+    return matchesFilter && matchesSearch && isInDateRange(label.issuedAt, labelDateRange)
   })
 
   const visibleGroups = useMemo(() => {
@@ -240,13 +254,20 @@ export default function AssetLabels() {
     })).sort((first, second) => (Date.parse(second.issuedAt || '') || 0) - (Date.parse(first.issuedAt || '') || 0))
   }, [visibleUnitLabels])
 
-  // Consumable batches have no barcode labels, so they only appear under All issued, with their recipient sheet.
-  const visibleConsumableBatches = useMemo(() => labelStatusFilter !== 'all' ? [] : consumableBatches.filter((batch) => !labelSearchText || [
+  // Consumable batches have no barcode labels, so they only appear under All issued or Sheet only, with their recipient sheet.
+  const sheetOnlyVisible = labelStatusFilter === 'all' || labelStatusFilter === 'sheetOnly'
+  const visibleConsumableBatches = useMemo(() => !sheetOnlyVisible ? [] : consumableBatches.filter((batch) => isInDateRange(batch.decidedAt, labelDateRange) && (!labelSearchText || [
     batch.id,
     batch.employeeName,
     batch.employeeCode,
     ...batch.items.flatMap((item) => [item.itemName, item.itemCode, item.recipientEmployeeName, item.recipientEmployeeCode]),
-  ].some((value) => value.toLowerCase().includes(labelSearchText))), [consumableBatches, labelStatusFilter, labelSearchText])
+  ].some((value) => value.toLowerCase().includes(labelSearchText)))), [consumableBatches, sheetOnlyVisible, labelSearchText, labelDateRange])
+
+  // One timeline, newest first, so a new issuance (with or without barcodes) always lands at the top.
+  const timeline = useMemo(() => [
+    ...visibleGroups.map((group) => ({ kind: 'labels' as const, group, time: Date.parse(group.issuedAt || '') || 0 })),
+    ...visibleConsumableBatches.map((batch) => ({ kind: 'sheet' as const, batch, time: Date.parse(batch.decidedAt || '') || 0 })),
+  ].sort((first, second) => second.time - first.time), [visibleGroups, visibleConsumableBatches])
 
   function previewBarcodeLabels(labels: PrintableBarcodeLabel[]) {
     if (labelsToPrint.length) return
@@ -343,8 +364,8 @@ export default function AssetLabels() {
     }
   }
 
-  const emptyMessage = labelStatusFilter === 'returned' && !returnedUnitLabels.length
-    ? 'No returned labels yet.'
+  const emptyMessage = labelStatusFilter === 'sheetOnly' && !consumableBatches.length
+    ? 'No issuances without barcode labels yet.'
     : !activeUnitLabels.length && !consumableBatches.length
       ? 'No issued asset labels yet.'
       : labelStatusFilter === 'toPrint' && !labelSearchText
@@ -419,14 +440,58 @@ export default function AssetLabels() {
                 <input type="search" value={labelSearch} onChange={(event) => setLabelSearch(event.target.value)} placeholder="Search item, barcode, or employee" aria-label="Search asset labels" className="h-10 w-full min-w-0 rounded-xl border-2 border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-900 shadow-sm outline-none placeholder:text-slate-500 focus:border-[#24409a] focus:ring-4 focus:ring-[#e0e4fa] sm:w-80" />
                 <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter asset labels">
                   {labelFilters.map((filter) => <button key={filter.value} type="button" aria-pressed={labelStatusFilter === filter.value} onClick={() => setLabelStatusFilter(filter.value)} className={`rounded-full px-3.5 py-2 text-xs font-bold transition ${labelStatusFilter === filter.value ? 'bg-[#1e3a8a] text-white shadow-sm shadow-[#1e3a8a]/20' : 'border border-[#c3c8f0] bg-white text-[#182f74] hover:bg-[#e0e4fa]'}`}>
-                    {filter.label}{filter.value === 'toPrint' && toPrintCount > 0 ? ` · ${toPrintCount}` : filter.value === 'returned' && returnedUnitLabels.length > 0 ? ` · ${returnedUnitLabels.length}` : ''}
+                    {filter.label}{filter.value === 'toPrint' && toPrintCount > 0 ? ` · ${toPrintCount}` : filter.value === 'sheetOnly' && consumableBatches.length > 0 ? ` · ${consumableBatches.length}` : ''}
                   </button>)}
                 </div>
+                <select aria-label="Filter by date" value={labelDateRange} onChange={(event) => setLabelDateRange(event.target.value as DateRange)} className="h-9 rounded-full border border-[#c3c8f0] bg-white px-3 text-xs font-bold text-[#182f74] outline-none focus:ring-4 focus:ring-[#e0e4fa]">
+                  {dateRanges.map((range) => <option key={range.value} value={range.value}>{range.label}</option>)}
+                </select>
               </div>
               <div className="max-h-[58vh] overflow-y-auto bg-slate-50 p-3 sm:p-4">
                 {isLoading && <p role="status" className="rounded-xl bg-white px-4 py-8 text-center text-xs font-semibold text-slate-400">Loading asset labels…</p>}
-                {!isLoading && !loadError && (visibleGroups.length > 0 || visibleConsumableBatches.length > 0) && <div className="space-y-3">
-                  {visibleGroups.map((group, index) => {
+                {!isLoading && !loadError && timeline.length > 0 && <div className="space-y-3">
+                  {timeline.map((entry, index) => {
+                    if (entry.kind === 'sheet') {
+                      const batch = entry.batch
+                      const sheetSource = { id: `batch-${batch.id}`, batchId: batch.id, purchaseRequisitionReference: null }
+                      return <article key={sheetSource.id} className={`overflow-hidden rounded-2xl border-2 border-slate-300/80 ${index % 2 === 0 ? 'bg-[#eef0fd]/70' : 'bg-white'} shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5`}>
+                        <div className="p-4 sm:p-5">
+                          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3">
+                            <div className="min-w-0">
+                              <p className="text-xs font-extrabold uppercase tracking-wide text-[#182f74]">Issuance complete</p>
+                              <h3 className="mt-1 truncate text-base font-black text-slate-900">Issued to {batch.employeeName}</h3>
+                              <p className="mt-1 text-sm font-medium text-slate-700">{batch.employeeCode} <span className="px-1 text-slate-400">·</span> Issuance #{batch.id}{batch.decidedAt ? ` · ${formatLabelDate(batch.decidedAt)}` : ''}</p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">{batch.items.length} {batch.items.length === 1 ? 'item' : 'items'}</span>
+                              <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Consumable</span>
+                            </div>
+                          </div>
+
+                          <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white">
+                            <div className="divide-y divide-slate-100">
+                              {batch.items.map((item) => <div key={item.issuanceId} className="px-3 py-2.5">
+                                <p className="text-sm font-semibold text-slate-800">{item.itemName} · {item.quantity} {item.unitOfMeasure}</p>
+                                <p className="mt-0.5 text-sm text-slate-700">For <span className="font-bold">{item.recipientEmployeeName}</span> · {item.recipientEmployeeCode}</p>
+                              </div>)}
+                            </div>
+                          </div>
+                          <p className="mt-3 border-t border-slate-200 pt-3 text-xs font-semibold text-slate-600">Stock deducted. No barcode labels for consumable items, so only the recipient sheet is printed.</p>
+
+                          <div className="mt-4">
+                            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-600">Print steps</p>
+                            <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
+                              <div className="flex min-w-0 items-start gap-2.5">
+                                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#182f74] text-xs font-black text-white">1</span>
+                                <div><h4 className="text-sm font-extrabold text-slate-900">Full issuance sheet</h4><p className="mt-0.5 text-sm text-slate-700">All items and assigned users</p></div>
+                              </div>
+                              <button type="button" disabled={recipientSheetLoadingId === sheetSource.id} onClick={() => void printRecipientSheet(sheetSource)} className="rounded-lg bg-[#1e3a8a] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50">{recipientSheetLoadingId === sheetSource.id ? 'Preparing…' : 'Print full sheet'}</button>
+                            </section>
+                          </div>
+                        </div>
+                      </article>
+                    }
+                    const group = entry.group
                     const printableLabels = group.labels.filter((label) => label.needsPrinting && !label.isReturned)
                     const printedLabels = group.labels.filter((label) => !label.needsPrinting && !label.isReturned)
                     const returnedLabels = group.labels.filter((label) => label.isReturned)
@@ -503,47 +568,8 @@ export default function AssetLabels() {
                       </div>
                     </article>
                   })}
-                  {visibleConsumableBatches.map((batch, index) => {
-                    const sheetSource = { id: `batch-${batch.id}`, batchId: batch.id, purchaseRequisitionReference: null }
-                    return <article key={sheetSource.id} className={`overflow-hidden rounded-2xl border-2 border-slate-300/80 ${(visibleGroups.length + index) % 2 === 0 ? 'bg-[#eef0fd]/70' : 'bg-white'} shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5`}>
-                      <div className="p-4 sm:p-5">
-                        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3">
-                          <div className="min-w-0">
-                            <p className="text-xs font-extrabold uppercase tracking-wide text-[#182f74]">Issuance complete</p>
-                            <h3 className="mt-1 truncate text-base font-black text-slate-900">Issued to {batch.employeeName}</h3>
-                            <p className="mt-1 text-sm font-medium text-slate-700">{batch.employeeCode} <span className="px-1 text-slate-400">·</span> Issuance #{batch.id}{batch.decidedAt ? ` · ${formatLabelDate(batch.decidedAt)}` : ''}</p>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">{batch.items.length} {batch.items.length === 1 ? 'item' : 'items'}</span>
-                            <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Consumable</span>
-                          </div>
-                        </div>
-
-                        <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white">
-                          <div className="divide-y divide-slate-100">
-                            {batch.items.map((item) => <div key={item.issuanceId} className="px-3 py-2.5">
-                              <p className="text-sm font-semibold text-slate-800">{item.itemName} · {item.quantity} {item.unitOfMeasure}</p>
-                              <p className="mt-0.5 text-sm text-slate-700">For <span className="font-bold">{item.recipientEmployeeName}</span> · {item.recipientEmployeeCode}</p>
-                            </div>)}
-                          </div>
-                        </div>
-                        <p className="mt-3 border-t border-slate-200 pt-3 text-xs font-semibold text-slate-600">Stock deducted. No barcode labels for consumable items, so only the recipient sheet is printed.</p>
-
-                        <div className="mt-4">
-                          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-600">Print steps</p>
-                          <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
-                            <div className="flex min-w-0 items-start gap-2.5">
-                              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#182f74] text-xs font-black text-white">1</span>
-                              <div><h4 className="text-sm font-extrabold text-slate-900">Full issuance sheet</h4><p className="mt-0.5 text-sm text-slate-700">All items and assigned users</p></div>
-                            </div>
-                            <button type="button" disabled={recipientSheetLoadingId === sheetSource.id} onClick={() => void printRecipientSheet(sheetSource)} className="rounded-lg bg-[#1e3a8a] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50">{recipientSheetLoadingId === sheetSource.id ? 'Preparing…' : 'Print full sheet'}</button>
-                          </section>
-                        </div>
-                      </div>
-                    </article>
-                  })}
                 </div>}
-                {!isLoading && !loadError && visibleGroups.length === 0 && visibleConsumableBatches.length === 0 && <p className="rounded-xl bg-white px-4 py-8 text-center text-xs font-semibold text-slate-400">{emptyMessage}</p>}
+                {!isLoading && !loadError && timeline.length === 0 && <p className="rounded-xl bg-white px-4 py-8 text-center text-xs font-semibold text-slate-400">{emptyMessage}</p>}
               </div>
             </div>}
           </section>
