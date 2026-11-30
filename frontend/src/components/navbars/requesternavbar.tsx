@@ -40,14 +40,14 @@ export function RequesterSidebar({ currentPage, mobileMenuOpen, onClose }: { cur
   return <>
     <aside className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col overflow-y-auto bg-[#152866] px-5 py-6 text-slate-300 shadow-2xl shadow-slate-900/20 transition-transform duration-300 lg:translate-x-0 ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`} aria-label="Requester navigation">
       <div className="flex items-center justify-between px-2">
-        <a href="/requester" className="flex items-center gap-3" aria-label="ASSET Requester Portal home">
-  <span className="grid h-12 w-12 place-items-center overflow-hidden"><img src="/dyci_img/dyci-logo.webp" alt="Dr. Yanga's Colleges logo" className="h-full w-full object-contain" /></span>
+        <a href="/requester" className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-2.5 transition hover:bg-white/10" aria-label="ASSET Requester Portal home">
+  <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-white p-1 shadow-md shadow-black/20"><img src="/dyci_img/dyci-logo.webp" alt="Dr. Yanga's Colleges logo" className="h-full w-full object-contain" /></span>
   <span><span className="block text-sm font-black tracking-tight text-white">ASSET</span><span className="block text-[0.62rem] font-bold uppercase tracking-[0.17em] text-[#c3cdf7]">Requester Portal</span></span>
 </a>
         <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-lg text-slate-300 transition hover:bg-white/10 hover:text-white lg:hidden" aria-label="Close navigation menu"><Icon name="close" /></button>
       </div>
 
-      <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#f9cc50]">Requester</div>
+      <div className="mt-3.5 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#f9cc50]">Requester</div>
       <nav className="mt-3 space-y-1" aria-label="Primary navigation">
         {navigation.map((item) => {
           const active = currentPage === item.name || (item.name === 'My Requests' && currentPath.startsWith('/requester/requests/') && currentPath !== '/requester/requests/new')

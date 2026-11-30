@@ -85,8 +85,8 @@ export default function AdminNavbar({ activePath, mobileMenuOpen, onMobileMenuCl
         aria-label="IT Admin navigation"
       >
         <div className="flex items-center justify-between px-2">
-          <a href="/admin" className="flex items-center gap-3" aria-label="ASSET admin overview">
-  <span className="grid h-12 w-12 place-items-center overflow-hidden">
+          <a href="/admin" className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-2.5 transition hover:bg-white/10" aria-label="ASSET admin overview">
+  <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-white p-1 shadow-md shadow-black/20">
     <img src="/dyci_img/dyci-logo.webp" alt="Dr. Yanga's Colleges logo" className="h-full w-full object-contain" />
   </span>
   <span>
@@ -104,7 +104,7 @@ export default function AdminNavbar({ activePath, mobileMenuOpen, onMobileMenuCl
           </button>
         </div>
 
-        <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#f9cc50]">IT Admin</div>
+        <div className="mt-3.5 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#f9cc50]">IT Admin</div>
         <nav className="mt-3 space-y-1" aria-label="Admin modules">
           {navigation.map((item) => {
             const isActive = activePath === item.href

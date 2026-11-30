@@ -205,8 +205,8 @@ export default function GsoNavbar({ currentPage, mobileMenuOpen, onClose }: GsoN
         aria-label="GSO navigation"
       >
         <div className="flex items-center justify-between px-2">
-          <a href="/" className="flex items-center gap-3" aria-label="ASSET home">
-  <span className="grid h-12 w-12 place-items-center overflow-hidden">
+          <a href="/" className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-2.5 transition hover:bg-white/10" aria-label="ASSET home">
+  <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-white p-1 shadow-md shadow-black/20">
     <img src="/dyci_img/dyci-logo.webp" alt="Dr. Yanga's Colleges logo" className="h-full w-full object-contain" />
   </span>
   <span>
@@ -224,7 +224,7 @@ export default function GsoNavbar({ currentPage, mobileMenuOpen, onClose }: GsoN
           </button>
         </div>
 
-        <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#f9cc50]">GSO Staff</div>
+        <div className="mt-3.5 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#f9cc50]">GSO Staff</div>
         <nav className="mt-3 space-y-1" aria-label="Primary navigation">
           {navigation.map((item) => {
             const isActive = item.kind === 'group'

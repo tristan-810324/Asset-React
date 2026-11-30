@@ -42,7 +42,7 @@ export function IdentityProfileCard({ user, identity, identityLoading, identityE
       {!identityLoading && identity && <>
         {identity.status === 'Pending' && <div className="mx-5 mt-5 rounded-xl border border-[#c3c8f0] bg-[#eef0fd] p-4 sm:mx-6"><p className="text-sm font-extrabold text-[#152866]">{verifier} is validating your details.</p><p className="mt-1 text-xs leading-relaxed text-[#182f74]">You can send requests once you are verified.</p>{identity.reviewNote && <p className="mt-3 text-xs font-semibold text-slate-700">{verifier} note: {identity.reviewNote}</p>}</div>}
         {identity.status === 'Needs Correction' && <div role="alert" className="mx-5 mt-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 sm:mx-6">{identity.reviewNote || 'Check and fix your details, then submit again.'}</div>}
-        {identity.status === 'Rejected' && <div role="alert" className="mx-5 mt-5 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-800 sm:mx-6"><p className="font-extrabold text-rose-900">Your account was not approved.</p><p className="mt-1">{identity.reviewNote || 'You can fix your details and submit again.'}</p></div>}
+        {identity.status === 'Rejected' && <div role="alert" className="mx-5 mb-5 mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs leading-snug text-rose-800 sm:mx-6 sm:mb-6"><p className="font-extrabold text-rose-900">Your account was not approved.</p><p className="mt-0.5">{identity.reviewNote || 'You can fix your details and submit again.'}</p></div>}
         {!showForm && <dl className="grid gap-3 p-5 sm:grid-cols-2 sm:p-6">
           {[
             ['Full name', identityName],

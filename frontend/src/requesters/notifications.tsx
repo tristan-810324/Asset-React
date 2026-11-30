@@ -254,7 +254,7 @@ export default function RequesterNotifications() {
                 type="button"
                 aria-pressed={filter === option.value}
                 onClick={() => setFilter(option.value)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-extrabold transition ${filter === option.value ? 'bg-[#155eef] text-white shadow-sm' : 'text-slate-500 hover:bg-white hover:text-[#1e3a8a]'}`}
+                className={`rounded-lg px-3 py-1.5 text-xs font-extrabold transition ${filter === option.value ? 'bg-[#1e3a8a] text-white shadow-sm' : 'text-slate-500 hover:bg-white hover:text-[#1e3a8a]'}`}
               >
                 {option.label}
               </button>

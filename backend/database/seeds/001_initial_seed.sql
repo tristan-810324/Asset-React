@@ -64,7 +64,7 @@ VALUES
     ('DYCI GSO Head', 'gsohead@dyci.edu.ph', 'GSO Head', '$2b$12$KJ17o6wIXzjT5c8aQzBQaeJcgiBMzeu8DwM6tDlH4AJzghgsrZqC.', NOW()),
     ('DYCI GSO Staff', 'gso@dyci.edu.ph', '', '$2b$12$KJ17o6wIXzjT5c8aQzBQaeJcgiBMzeu8DwM6tDlH4AJzghgsrZqC.', NOW()),
     ('DYCI Requester', 'borrow@dyci.edu.ph', '', '$2b$12$KJ17o6wIXzjT5c8aQzBQaeJcgiBMzeu8DwM6tDlH4AJzghgsrZqC.', NOW())
-ON CONFLICT DO NOTHING; 
+ON CONFLICT DO NOTHING;
 
 -- Refresh the seeded credentials on reruns so existing local accounts also use Admin123.
 UPDATE users
