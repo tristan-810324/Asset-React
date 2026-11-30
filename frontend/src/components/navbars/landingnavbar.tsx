@@ -85,9 +85,9 @@ export function LandingNavbar({
       }
     >
       {isHero && (
-        <div className="hidden bg-[#1e3a8a] text-[0.7rem] font-semibold text-white/85 sm:block">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-8 lg:px-12">
-            <span>DYCI equipment tracking</span>
+        <div className="hidden bg-[#1e3a8a] text-[0.7rem] font-semibold leading-none text-white/85 sm:block">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1 sm:px-8 lg:px-12">
+            <span aria-hidden="true">&nbsp;</span>
           </div>
         </div>
       )}
