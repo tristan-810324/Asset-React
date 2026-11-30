@@ -31,7 +31,7 @@ type StepStatus = 'current' | 'upcoming' | 'done'
 
 const TABS: Record<Tab, { label: string; hint: string; empty: string; unit: string }> = {
   review: { label: 'To check', hint: 'New requests. Check each item, then confirm its route.', empty: 'No new requests to check.', unit: 'request' },
-  waiting: { label: 'Waiting', hint: 'With the GSO Head or the requester, or approved for purchase while you buy the items and wait for the delivery.', empty: 'Nothing is waiting.', unit: 'request' },
+  waiting: { label: 'Waiting for Approval', hint: 'With the GSO Head or the requester, or approved for purchase while you buy the items and wait for the delivery.', empty: 'Nothing is waiting.', unit: 'request' },
 }
 const TAB_ORDER = Object.keys(TABS) as Tab[]
 

@@ -78,7 +78,7 @@ export default function GsoHeadNavbar({ activePage, mobileOpen = false, onClose 
         </button>
       </div>
 
-      <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#c3c8f0]/60">GSO Head</div>
+      <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#f9cc50]">GSO Head</div>
       <nav className="mt-3 space-y-1" aria-label="GSO Head pages">
         {navigationLinks.map((link) => {
           const isActive = activePage === link.page

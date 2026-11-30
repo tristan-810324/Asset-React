@@ -60,7 +60,7 @@ export default function ITSSNavbar({ currentPage, title, subtitle, children }: {
               <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
             </button>
           </div>
-          <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#c3c8f0]/60">IT Staff</div>
+          <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#f9cc50]">IT Staff</div>
           <nav className="mt-3 space-y-1" aria-label="IT Staff modules">
             {navigation.map((item) => {
               const active = currentPage === item.name

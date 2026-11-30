@@ -47,7 +47,7 @@ export function RequesterSidebar({ currentPage, mobileMenuOpen, onClose }: { cur
         <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-lg text-slate-300 transition hover:bg-white/10 hover:text-white lg:hidden" aria-label="Close navigation menu"><Icon name="close" /></button>
       </div>
 
-      <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#c3cdf7]/60">Requester</div>
+      <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#f9cc50]">Requester</div>
       <nav className="mt-3 space-y-1" aria-label="Primary navigation">
         {navigation.map((item) => {
           const active = currentPage === item.name || (item.name === 'My Requests' && currentPath.startsWith('/requester/requests/') && currentPath !== '/requester/requests/new')

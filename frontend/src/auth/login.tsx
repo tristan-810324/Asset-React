@@ -122,7 +122,7 @@ export default function Login({ onSubmitting, onSignedIn }: { onSubmitting: (bus
                   Sign in
                 </h2>
                 <p className="mt-0.5 text-[0.7rem] font-medium text-slate-600 sm:text-xs">
-                  Sign in with your DYCI email and password.
+                  Sign in with your email and password.
                 </p>
               </div>
 
@@ -138,14 +138,14 @@ export default function Login({ onSubmitting, onSignedIn }: { onSubmitting: (bus
                     htmlFor="email"
                     className="mb-1 block text-[0.65rem] font-extrabold uppercase tracking-wide text-slate-700 sm:text-[0.68rem] lg:text-[0.7rem]"
                   >
-                    DYCI email address
+                    Email address
                   </label>
                   <input
                     id="email"
                     name="email"
                     type="email"
                     autoComplete="email"
-                    placeholder="yourname@dyci.edu.ph"
+                    placeholder="Enter your email"
                     required
                     className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-900 shadow-sm shadow-slate-900/5 outline-none transition duration-200 placeholder:text-slate-500 hover:border-[#c3c8f0] focus:border-[#1e3a8a]/60 focus:bg-white focus:ring-4 focus:ring-[#1e3a8a]/10 sm:h-11 sm:px-4 sm:text-sm lg:h-12"
                   />

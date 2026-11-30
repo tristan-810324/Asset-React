@@ -100,7 +100,7 @@ export default function Register() {
                   Create your account
                 </h2>
                 <p className="mt-0.5 text-[0.7rem] font-medium text-slate-600 sm:text-xs">
-                  Use your DYCI email. We will send a code to confirm it is yours.
+                  Use your email. We will send a code to confirm it is yours.
                 </p>
               </div>
 
@@ -114,7 +114,7 @@ export default function Register() {
                     name="email"
                     type="email"
                     autoComplete="email"
-                    placeholder="yourname@dyci.edu.ph"
+                    placeholder="Enter your email"
                     required
                     className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-medium text-slate-900 shadow-sm shadow-slate-900/5 outline-none transition duration-200 placeholder:text-slate-500 hover:border-[#c3c8f0] focus:border-[#1e3a8a]/60 focus:bg-white focus:ring-4 focus:ring-[#1e3a8a]/10 sm:h-11 sm:px-4 sm:text-sm lg:h-12"
                   />

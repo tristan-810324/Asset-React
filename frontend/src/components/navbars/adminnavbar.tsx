@@ -104,7 +104,7 @@ export default function AdminNavbar({ activePath, mobileMenuOpen, onMobileMenuCl
           </button>
         </div>
 
-        <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#c3c8f0]/60">IT Admin</div>
+        <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#f9cc50]">IT Admin</div>
         <nav className="mt-3 space-y-1" aria-label="Admin modules">
           {navigation.map((item) => {
             const isActive = activePath === item.href

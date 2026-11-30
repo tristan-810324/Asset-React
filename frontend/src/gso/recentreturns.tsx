@@ -32,6 +32,14 @@ export default function RecentReturns() {
   const [rows, setRows] = useState<RecentReturn[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [selected, setSelected] = useState<RecentReturn | null>(null)
+
+  useEffect(() => {
+    if (!selected) return
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setSelected(null) }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [selected])
 
   useEffect(() => {
     let active = true
@@ -116,7 +124,13 @@ export default function RecentReturns() {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.id} className="border-t border-slate-100 transition hover:bg-[#eef0fd]/50">
+                  <tr
+                    key={row.id}
+                    tabIndex={0}
+                    onClick={() => setSelected(row)}
+                    onKeyDown={(event) => { if (event.key === 'Enter') setSelected(row) }}
+                    className="cursor-pointer border-t border-slate-100 transition hover:bg-[#eef0fd]/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#e0e4fa]"
+                  >
                     <td className="px-5 py-4 sm:px-6">
                       <span className="block text-xs font-extrabold text-slate-900">{row.itemName}</span>
                       <span className="mt-1 block text-[0.62rem] font-bold text-slate-400">{row.itemCode}</span>
@@ -141,6 +155,55 @@ export default function RecentReturns() {
           </div>
         )}
       </section>
+
+      {selected && (
+        <div className="fixed inset-0 z-80 flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm sm:p-5" onClick={() => setSelected(null)}>
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="return-detail-title"
+            onClick={(event) => event.stopPropagation()}
+            className="flex max-h-[90vh] min-h-0 w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-950/30"
+          >
+            <header className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-5 py-4 sm:px-8 sm:py-5">
+              <div className="min-w-0">
+                <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a]">Asset custody &amp; tracking</p>
+                <h2 id="return-detail-title" className="mt-1 text-xl font-black text-slate-950 sm:text-2xl">Return details</h2>
+                <p className="mt-2 truncate text-base font-bold text-slate-800">{selected.itemName} · {selected.itemCode}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                className="shrink-0 rounded-xl border-2 border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e0e4fa]"
+              >
+                Close
+              </button>
+            </header>
+
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-slate-100/80 px-4 py-5 sm:px-8 sm:py-6">
+              <div className="rounded-2xl border-2 border-slate-300/80 bg-white p-5 shadow-md shadow-slate-300/35 ring-1 ring-slate-900/5 sm:p-6">
+                <dl className="grid gap-4 sm:grid-cols-2">
+                  <DetailField label="Unit code" value={selected.tagCode || '—'} />
+                  <DetailField label="Quantity" value={String(selected.quantity)} />
+                  <DetailField label="Employee" value={`${selected.employeeName} · ${selected.employeeCode}`} />
+                  <DetailField label="Returned" value={formatDateTime(selected.returnedAt)} />
+                  <DetailField label="Condition" value={selected.condition} />
+                  <DetailField label="Status" value={selected.status} />
+                </dl>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
     </GsoPageFrame>
+  )
+}
+
+function DetailField({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+      <dt className="text-[0.6rem] font-extrabold uppercase tracking-[0.14em] text-slate-500">{label}</dt>
+      <dd className="mt-1 text-sm font-extrabold text-slate-900">{value}</dd>
+    </div>
   )
 }

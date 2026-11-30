@@ -224,7 +224,7 @@ export default function GsoNavbar({ currentPage, mobileMenuOpen, onClose }: GsoN
           </button>
         </div>
 
-        <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#c3c8f0]/60">GSO Staff</div>
+        <div className="mt-7 px-3 text-[0.62rem] font-extrabold uppercase tracking-[0.17em] text-[#f9cc50]">GSO Staff</div>
         <nav className="mt-3 space-y-1" aria-label="Primary navigation">
           {navigation.map((item) => {
             const isActive = item.kind === 'group'
