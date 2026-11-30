@@ -953,8 +953,8 @@ export default function EmployeeMasterData() {
                     <span
                       className={`mx-auto grid h-16 w-16 place-items-center rounded-full border-2 text-xl font-semibold shadow-sm ${
                         index % 2 === 0
-                          ? 'border-[#d6b333] bg-[#17377f] text-white'
-                          : 'border-[#17377f] bg-[#d6b333] text-[#17377f]'
+                          ? 'border-[#f9cc50] bg-[#1e3a8a] text-white'
+                          : 'border-[#1e3a8a] bg-[#f9cc50] text-[#1e3a8a]'
                       }`}
                     >
                       {emp.initials}
@@ -965,7 +965,7 @@ export default function EmployeeMasterData() {
                     <span className="mt-0.5 block truncate text-[0.6rem] font-medium text-slate-400" title={emp.id}>
                       Employee · {emp.id}
                     </span>
-                    <span className="mx-auto mt-3 flex min-h-7 max-w-full items-center justify-center rounded-full bg-[#17377f] px-3 text-[0.58rem] font-semibold text-white" title={emp.position}>
+                    <span className="mx-auto mt-3 flex min-h-7 max-w-full items-center justify-center rounded-full bg-[#1e3a8a] px-3 text-[0.58rem] font-semibold text-white" title={emp.position}>
                       <span className="truncate">{emp.position || 'Employee'}</span>
                     </span>
                     <span className="mt-2 block line-clamp-2 px-1 text-[0.62rem] font-semibold leading-snug text-slate-500" title={emp.department}>

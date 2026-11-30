@@ -14,7 +14,7 @@ type TableColumn = { label: string; text: (row: HistoryRow) => string; render: (
 
 // The Service Operations module lists the ITSS jobs, the same list as the Support Queue. The other two read the audit entries.
 const MODULES: { key: ModuleKey; label: string; entityTypes: string[] }[] = [
-  { key: 'users', label: 'User management', entityTypes: ['user'] },
+  { key: 'users', label: 'Employees', entityTypes: ['user'] },
   { key: 'support', label: 'Service Operations', entityTypes: [] },
   { key: 'repair', label: 'Repair & Maintenance', entityTypes: ['item'] },
 ]
