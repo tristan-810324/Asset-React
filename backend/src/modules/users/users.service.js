@@ -63,24 +63,29 @@ async function createSystemUser(input, actor) {
     newValues: { email: created.email, roleKey: account.roleKey, position: account.position },
     changedByUserId: actor.id,
   });
+  return created;
+}
 
-  // Same employee entry a GSO approval writes, so the account shows in History > Employees (IT Admin and GSO Staff).
+// An IT-created account joins History > Employees when it first signs in after its email is verified, not when it is
+// created. Runs on every sign-in; the repository query finds nothing once the entry exists.
+async function recordFirstSignIn(userId) {
+  const pending = await usersRepository.getUnrecordedCreatedAccount(userId);
+  if (!pending) return;
   await auditRepository.writeLog(null, {
     entityType: 'employee',
-    entityKey: String(created.id),
-    entityName: created.name,
+    entityKey: String(userId),
+    entityName: pending.accountName,
     action: 'approved',
-    reason: `Account created by IT Admin and approved right away. Role: ${roleLabels[account.roleKey] || account.roleKey}.`,
+    reason: `Account created by IT Admin. Email verified and first sign-in completed. Role: ${roleLabels[pending.roleKey] || pending.roleKey}.`,
     newValues: {
       requesterVerification: true,
       status: 'Verified',
       note: null,
-      reviewerName: actor.name || null,
-      reviewerEmail: actor.email || null,
+      reviewerName: pending.createdByName || null,
+      reviewerEmail: pending.createdByEmail || null,
     },
-    changedByUserId: actor.id,
+    changedByUserId: pending.createdById,
   });
-  return created;
 }
 
 function validateUserId(value) {
@@ -234,6 +239,7 @@ module.exports = {
   listSystemUsers,
   listAccountPositions,
   createSystemUser,
+  recordFirstSignIn,
   setSystemUserActive,
   getSystemUserDetails,
   updateSystemUser,

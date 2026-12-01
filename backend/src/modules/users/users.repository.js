@@ -160,4 +160,30 @@ async function deleteSystemUser(userId) {
   }
 }
 
-module.exports = { listSystemUsers, listAccountPositions, createSystemUser, setSystemUserActive, getSystemUserForEdit, updateSystemUser, deleteSystemUser };
+// The IT-created account's "created" entry, unless its History > Employees entry is already written.
+async function getUnrecordedCreatedAccount(userId) {
+  const result = await pool.query(
+    `SELECT created.entity_name AS "accountName",
+            created.new_values ->> 'roleKey' AS "roleKey",
+            created.changed_by_user_id AS "createdById",
+            creator.name AS "createdByName",
+            creator.email AS "createdByEmail"
+       FROM inventory_change_logs AS created
+       LEFT JOIN users AS creator ON creator.id = created.changed_by_user_id
+      WHERE created.entity_type = 'user'
+        AND created.action = 'created'
+        AND created.entity_key = $1
+        AND NOT EXISTS (
+          SELECT 1 FROM inventory_change_logs AS recorded
+           WHERE recorded.entity_type = 'employee'
+             AND recorded.entity_key = $1
+             AND recorded.new_values ->> 'requesterVerification' = 'true'
+        )
+      ORDER BY created.id DESC
+      LIMIT 1`,
+    [String(userId)],
+  );
+  return result.rows[0] || null;
+}
+
+module.exports = { listSystemUsers, listAccountPositions, createSystemUser, setSystemUserActive, getSystemUserForEdit, updateSystemUser, deleteSystemUser, getUnrecordedCreatedAccount };

@@ -4,6 +4,7 @@ const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
 const env = require('../../config/env');
 const authRepository = require('./auth.repository');
+const usersService = require('../users/users.service');
 const { normalizeEmail, validatePassword, validateChallengeId } = require('./auth.validation');
 const { otpEmailHtml } = require('./auth.email');
 
@@ -85,6 +86,8 @@ async function createLoginSession(user, roles, ipAddress) {
     ipAddress,
     eventType: 'login_succeeded',
   });
+  // An IT-created account appears in History > Employees from its first successful sign-in.
+  await usersService.recordFirstSignIn(user.id);
 
   const token = jwt.sign(
     { ver: user.token_version, roles },
