@@ -1465,6 +1465,15 @@ async function reportedIssuedRows(client, userId, rows) {
     const issue = found.rows[0];
     if (!issue || issue.status !== 'Issued') throw httpError(409, 'One of the items is not issued to you. Refresh the list and pick again.');
     if (issue.issue_behavior === 'consumable') throw httpError(409, `${issue.name} is used up, so it cannot be reported as lost or damaged.`);
+    // Quantity already in reports that are not Closed. Those units are under review and cannot be reported again.
+    const reportedOpen = Number((await client.query(
+      `SELECT COALESCE(SUM((line ->> 'quantity')::NUMERIC), 0) AS quantity
+         FROM service_requests AS report
+         CROSS JOIN LATERAL jsonb_array_elements(report.form_data -> 'items') AS line
+        WHERE report.request_type = 'LOSS_DAMAGE_REPORT' AND report.status <> 'Closed'
+          AND line ->> 'issuanceId' = $1`,
+      [String(issue.id)],
+    )).rows[0].quantity);
     let assetCode = issue.item_code;
     let candidateUnits = [];
     if (row.identityUnknown) {
@@ -1474,6 +1483,12 @@ async function reportedIssuedRows(client, userId, rows) {
       const tags = await client.query(
         `SELECT tag_code FROM asset_unit_tags
           WHERE issuance_id = $1 AND custody_status = 'Issued' AND lifecycle_status = 'Active'
+            AND NOT EXISTS (
+              SELECT 1 FROM service_requests AS report
+                CROSS JOIN LATERAL jsonb_array_elements(report.form_data -> 'items') AS line
+               WHERE report.request_type = 'LOSS_DAMAGE_REPORT' AND report.status <> 'Closed'
+                 AND line ->> 'assetCode' = asset_unit_tags.tag_code
+            )
           ORDER BY tag_code`,
         [issue.id],
       );
@@ -1490,10 +1505,26 @@ async function reportedIssuedRows(client, userId, rows) {
         [issue.id, row.tagCode],
       );
       if (unit.rowCount !== 1) throw httpError(409, 'That unit is not issued to you. Refresh the list and pick again.');
+      const inReport = await client.query(
+        `SELECT report.reference_no
+           FROM service_requests AS report
+           CROSS JOIN LATERAL jsonb_array_elements(report.form_data -> 'items') AS line
+          WHERE report.request_type = 'LOSS_DAMAGE_REPORT' AND report.status <> 'Closed'
+            AND line ->> 'assetCode' = $1
+          LIMIT 1`,
+        [row.tagCode],
+      );
+      if (inReport.rows[0]) {
+        throw httpError(409, `${row.tagCode} is already in report ${inReport.rows[0].reference_no}, which is under review. It can be reported again only after GSO closes that report.`);
+      }
       assetCode = unit.rows[0].tag_code;
     } else {
-      const outstanding = Number(issue.quantity) - Number(issue.returned_quantity);
-      if (Number(row.quantity) > outstanding) throw httpError(409, `You only have ${outstanding} ${issue.unit_of_measure} of ${issue.name} with you.`);
+      const outstanding = Number(issue.quantity) - Number(issue.returned_quantity) - reportedOpen;
+      if (Number(row.quantity) > outstanding) {
+        throw httpError(409, reportedOpen > 0
+          ? `${Math.max(outstanding, 0)} ${issue.unit_of_measure} of ${issue.name} left to report. The rest is already in a report under review.`
+          : `You only have ${outstanding} ${issue.unit_of_measure} of ${issue.name} with you.`);
+      }
       if (!row.identityUnknown && issue.tracking_mode !== 'quantity') {
         throw httpError(400, `Choose an asset tag for each ${issue.name} unit, or mark the lost unit as unidentified.`);
       }

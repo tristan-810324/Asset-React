@@ -427,10 +427,12 @@ function RequestItemContent() {
       const place = item.recipientLocation || ''
       const person = item.recipientEmployeeName ? `${item.recipientEmployeeName} · ${item.recipientEmployeeCode}` : item.recipientEmployeeCode || ''
       const units = (item.tags ?? []).filter((tag) => tag.custodyStatus !== 'Available')
+      // A unit already named in an open report stays listed as "Under review" but cannot be picked, and is not counted.
       if (item.trackingMode === 'individual' && units.length > 0) {
-        return units.map((tag) => ({ key: `${item.issuanceId}:${tag.tagCode}`, issuanceId: item.issuanceId, tagCode: tag.tagCode, name: item.itemName, code: tag.tagCode, itemCode: item.itemCode, unit: item.unitOfMeasure, outstanding: 1, place, person, itemNumber: Number(tag.unitNumber) || 0 }))
+        return units.map((tag) => ({ key: `${item.issuanceId}:${tag.tagCode}`, issuanceId: item.issuanceId, tagCode: tag.tagCode, name: item.itemName, code: tag.tagCode, itemCode: item.itemCode, unit: item.unitOfMeasure, outstanding: tag.underReviewReference ? 0 : 1, underReview: tag.underReviewReference || '', reported: 0, place, person, itemNumber: Number(tag.unitNumber) || 0 }))
       }
-      return [{ key: item.issuanceId, issuanceId: item.issuanceId, tagCode: '', name: item.itemName, code: item.itemCode, itemCode: item.itemCode, unit: item.unitOfMeasure, outstanding, place, person, itemNumber: 0 }]
+      const reported = Math.min(Number(item.underReviewQuantity || 0), outstanding)
+      return [{ key: item.issuanceId, issuanceId: item.issuanceId, tagCode: '', name: item.itemName, code: item.itemCode, itemCode: item.itemCode, unit: item.unitOfMeasure, outstanding: outstanding - reported, underReview: '', reported, place, person, itemNumber: 0 }]
     })), [issuedBatches])
   // Why no units are listed in the Loss / Damage Report. Consumables are used up and cannot be reported; returned units are no longer with the requester.
   const issuedNotice = useMemo(() => {
@@ -708,7 +710,7 @@ function RequestItemContent() {
     }
     const chosen = new Set(mine.map((row) => row.key))
     const added = group.units
-      .filter((held) => !chosen.has(held.key))
+      .filter((held) => !chosen.has(held.key) && !held.underReview)
       .slice(0, Math.max(0, count - mine.length))
       .map((held) => heldRow(held, group.key, 1))
     return { ...current, items: [...others, ...mine.slice(0, count), ...added] }
@@ -716,9 +718,10 @@ function RequestItemContent() {
   // Select all picks every tag of the group, not the unidentified count.
   const selectAllUnits = (group: HeldGroup) => setForm((current) => {
     const rows = Array.isArray(current.items) ? current.items as FormRow[] : []
-    return { ...current, items: [...rows.filter((row) => row.groupKey !== group.key), ...group.units.map((held) => heldRow(held, group.key, 1))] }
+    return { ...current, items: [...rows.filter((row) => row.groupKey !== group.key), ...group.units.filter((held) => !held.underReview).map((held) => heldRow(held, group.key, 1))] }
   })
   const toggleUnit = (group: HeldGroup, held: (typeof heldItems)[number]) => setForm((current) => {
+    if (held.underReview) return current
     const rows = Array.isArray(current.items) ? current.items as FormRow[] : []
     return rows.some((row) => row.key === held.key)
       ? { ...current, items: rows.filter((row) => row.key !== held.key) }
@@ -1386,7 +1389,7 @@ function RequestItemContent() {
           </section>}
 
           {type === 'LOSS_DAMAGE_REPORT' && <section className={formCardClass}>
-            <h2 className="text-lg font-black tracking-tight">Losses and damages report</h2>
+            <h2 className="text-lg font-black tracking-tight">Loss an item report</h2>
             <p className="mt-1 text-xs text-slate-500">This submits an incident for review. It does not automatically assign fault or a charge.</p>
             <div className="mt-5 space-y-4">
               <FormGroup title="Incident">
@@ -1394,7 +1397,7 @@ function RequestItemContent() {
                   <Field label="Incident type"><select className={inputClass} value={form.incidentType} onChange={(event) => {
                     const nextType = event.target.value
                     setField('incidentType', nextType)
-                  }}><option value="LOST">Lost</option><option value="DAMAGED">Damaged</option></select></Field>
+                  }}><option value="LOST">Lost</option></select></Field>
                   <Field label="Date of incident"><input className={inputClass} type="date" max={today()} value={form.incidentDate} onChange={(event) => setField('incidentDate', event.target.value)} required /></Field>
                   <Field label="Key area / location"><input className={inputClass} value={form.keyArea} onChange={(event) => setField('keyArea', event.target.value)} required /></Field>
                   <Field label="Reported / responsible person"><input className={inputClass} value={form.responsiblePerson} onChange={(event) => setField('responsiblePerson', event.target.value)} required /></Field>
@@ -1416,6 +1419,8 @@ function RequestItemContent() {
                       <div className="grid gap-3 sm:grid-cols-2">{groups.map((group) => {
                       const count = countIn(group.key)
                       const lost = form.incidentType === 'LOST'
+                      // Units (or stock pieces) already in an open report: shown, but not reportable again.
+                      const reviewingNow = group.units.reduce((sum, held) => sum + (held.underReview ? 1 : held.reported), 0)
                       // Asset tags are optional: a group with picked tags is counted by those tags; otherwise GSO identifies the units.
                       const knownMode = !group.stock && selectedIn(group.key).some((row) => Boolean(row.tagCode))
                       return <div key={group.key} className={`rounded-xl border-2 bg-white p-3 transition ${count > 0 ? 'border-[#8b98de] ring-2 ring-[#e0e4fa]' : 'border-slate-200'}`}>
@@ -1423,6 +1428,7 @@ function RequestItemContent() {
                           <div className="min-w-0">
                             <p className="truncate text-sm font-extrabold text-slate-900">{group.name}</p>
                             <p className="text-xs text-slate-500">{group.total} {group.unit} issued to you{lossGroupBy === 'room' ? ` · ${group.person || 'no assignee recorded'}` : ` · ${group.place || 'location not recorded'}`}</p>
+                            {reviewingNow > 0 && <p className="mt-1 text-xs font-extrabold text-amber-700">{reviewingNow} {group.unit} already under review · cannot be reported again</p>}
                           </div>
                           {knownMode
                             ? <span className="shrink-0 text-xs font-bold text-slate-600">{count} selected</span>
@@ -1459,11 +1465,13 @@ function RequestItemContent() {
                         <div className="grid gap-2 sm:grid-cols-2">
                           {[...openTagGroup.units].sort((a, b) => a.itemNumber - b.itemNumber || a.code.localeCompare(b.code)).map((held) => {
                             const checked = selectedIn(openTagGroup.key).some((row) => row.key === held.key)
-                            return <label key={held.key} className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 p-3 transition ${checked ? 'border-[#8b98de] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : 'border-slate-200 bg-white hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}>
-                              <input type="checkbox" checked={checked} onChange={() => toggleUnit(openTagGroup, held)} className="h-4 w-4 shrink-0 accent-[#1e3a8a]" />
+                            const reviewing = Boolean(held.underReview)
+                            return <label key={held.key} className={`flex items-center gap-3 rounded-xl border-2 p-3 transition ${reviewing ? 'cursor-not-allowed border-amber-200 bg-amber-50/70' : checked ? 'cursor-pointer border-[#8b98de] bg-[#eef0fd] ring-2 ring-[#e0e4fa]' : 'cursor-pointer border-slate-200 bg-white hover:border-[#a9b3e8] hover:bg-[#eef0fd]/40'}`}>
+                              <input type="checkbox" checked={checked} disabled={reviewing} onChange={() => toggleUnit(openTagGroup, held)} className="h-4 w-4 shrink-0 accent-[#1e3a8a]" />
                               <span className="min-w-0">
-                        <span className="block break-all font-mono text-xs font-bold text-slate-900">{held.itemCode}</span>
-                      </span>
+                                <span className="block break-all font-mono text-xs font-bold text-slate-900">{held.itemCode}</span>
+                                {reviewing && <span className="block text-[0.65rem] font-extrabold text-amber-700">Under review · {held.underReview}</span>}
+                              </span>
                             </label>
                           })}
                         </div>

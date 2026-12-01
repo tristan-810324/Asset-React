@@ -295,8 +295,10 @@ export type RequesterIssuanceApproval = {
     returnCondition?: string | null
     unitOfMeasure: string
     notes: string
-    // custodyStatus is Available once a unit is back with GSO.
-    tags?: Array<{ tagCode: string; unitNumber: number; custodyStatus?: string }>
+    // Quantity already in Loss / Damage Reports that are not Closed. It comes back as a numeric string.
+    underReviewQuantity?: number | string
+    // custodyStatus is Available once a unit is back with GSO. underReviewReference is the open report that names the unit.
+    tags?: Array<{ tagCode: string; unitNumber: number; custodyStatus?: string; underReviewReference?: string | null }>
   }>
 }
 
@@ -356,7 +358,7 @@ export const REQUEST_TYPE_LABELS: Record<RequestType, string> = {
   FACILITY_USE: 'Facilities and equipment request',
   JOB_REQUEST: 'Job / Service Request',
   PURCHASE_REQUISITION: 'Purchase Requisition',
-  LOSS_DAMAGE_REPORT: 'Loss / Damage Report',
+  LOSS_DAMAGE_REPORT: 'Loss an Item Report',
   ISSUANCE_REQUEST: 'Item Issuance Request',
 }
 

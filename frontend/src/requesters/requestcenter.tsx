@@ -21,7 +21,7 @@ function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: str
 
 const services: Array<{ type: RequestType; title: string; detail: string; icon: IconName; action?: string }> = [
   { type: 'JOB_REQUEST', title: 'Job / Service Request', detail: 'Describe the work, location, and target date.', icon: 'wrench' },
-  { type: 'LOSS_DAMAGE_REPORT', title: 'Loss / Damage Report', detail: 'Report lost or damaged school property.', icon: 'warning' },
+  { type: 'LOSS_DAMAGE_REPORT', title: 'Loss an Item Report', detail: 'Report an item issued to you that was lost.', icon: 'warning' },
 ]
 
 const newRequestHref = (type: RequestType) => `/requester/requests/new?type=${type}`

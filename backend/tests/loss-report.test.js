@@ -118,8 +118,19 @@ test('the report stores the name and code from the issuance record, not from the
   ]);
   const stored = (await one('SELECT form_data FROM service_requests WHERE id = $1', [request.id])).form_data.items;
   assert.deepEqual(stored, [
-    { quantity: 1, description: 'Laptop', assetCode: TAG_OUT_1, remarks: 'Screen cracked', issuanceId: '1', unitOfMeasure: 'piece' },
-    { quantity: 1, description: 'Laptop', assetCode: TAG_OUT_2, remarks: '', issuanceId: '1', unitOfMeasure: 'piece' },
-    { quantity: 3, description: 'Monoblock', assetCode: 'CHR-1', remarks: 'Two chairs broke', issuanceId: '2', unitOfMeasure: 'set' },
+    { quantity: 1, description: 'Laptop', assetCode: TAG_OUT_1, remarks: 'Screen cracked', issuanceId: '1', unitOfMeasure: 'piece', identityUnknown: false },
+    { quantity: 1, description: 'Laptop', assetCode: TAG_OUT_2, remarks: '', issuanceId: '1', unitOfMeasure: 'piece', identityUnknown: false },
+    { quantity: 3, description: 'Monoblock', assetCode: 'CHR-1', remarks: 'Two chairs broke', issuanceId: '2', unitOfMeasure: 'set', identityUnknown: false },
   ]);
+});
+
+test('an item in a report that is not closed yet cannot be reported again', async () => {
+  // TAG_OUT_1 and TAG_OUT_2 are in the open report from the test above.
+  await rejects(report([{ issuanceId: '1', tagCode: TAG_OUT_1, quantity: 1 }]), /already in report REQ-.*under review/, 409);
+  // Issuance 2 has 4 out, and 3 are already in an open report, so only 1 is left to report.
+  await rejects(report([{ issuanceId: '2', quantity: 2 }]), /1 set of Monoblock left to report/, 409);
+  await report([{ issuanceId: '2', quantity: 1 }]);
+  // Once GSO closes the report that holds the unit, the unit can be reported again.
+  await pool.query(`UPDATE service_requests SET status = 'Closed' WHERE request_type = 'LOSS_DAMAGE_REPORT' AND form_data->'items' @> '[{"assetCode": "${TAG_OUT_1}"}]'::jsonb`);
+  await report([{ issuanceId: '1', tagCode: TAG_OUT_1, quantity: 1 }]);
 });

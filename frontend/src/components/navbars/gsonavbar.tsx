@@ -18,7 +18,7 @@ export type GsoNavigationItem =
   | 'Audit Logs'
   | 'Return Issuance'
   | 'Return Items'
-  | 'Loss & Damage Cases'
+  | 'Loss Item Cases'
   | 'Proof of Settlements'
   | 'Repair & Maintenance'
   | 'Notifications'
@@ -179,7 +179,7 @@ const navigation: NavigationEntry[] = [
     activePages: ['Return Items'],
   },
   { kind: 'link', name: 'Service Operations', icon: 'wrench', href: '/gso/service-workboard' },
-  { kind: 'link', name: 'Loss & Damage Cases', icon: 'alert', href: '/gso/loss-damage-cases' },
+  { kind: 'link', name: 'Loss Item Cases', icon: 'alert', href: '/gso/loss-damage-cases' },
   { kind: 'link', name: 'Proof of Settlements', icon: 'clipboard-check', href: '/gso/payments' },
   { kind: 'link', name: 'Repair & Maintenance', icon: 'settings', href: '/gso/to-be-repaired' },
   { kind: 'link', name: 'History', icon: 'history', href: '/gso/history' },

@@ -1006,12 +1006,29 @@ async function listMyIssuanceActivity(userId) {
                 ),
                 'unitOfMeasure', issue.unit_of_measure,
                 'notes', issue.notes,
+                -- Quantity already in Loss / Damage Reports that are not Closed (under review, so it cannot be reported again).
+                'underReviewQuantity', (
+                  SELECT COALESCE(SUM((line ->> 'quantity')::NUMERIC), 0)
+                    FROM service_requests AS report
+                    CROSS JOIN LATERAL jsonb_array_elements(report.form_data -> 'items') AS line
+                   WHERE report.request_type = 'LOSS_DAMAGE_REPORT' AND report.status <> 'Closed'
+                     AND line ->> 'issuanceId' = issue.id::TEXT
+                ),
                 'tags', COALESCE((
                   SELECT json_agg(json_build_object(
                     'tagCode', unit_tag.tag_code,
                     'unitNumber', COALESCE(unit_tag.batch_item_number, unit_tag.unit_number),
                     -- Available means the unit is back with GSO; the Loss / Damage Report lists only units still out.
-                    'custodyStatus', unit_tag.custody_status
+                    'custodyStatus', unit_tag.custody_status,
+                    -- The reference of the open report that already names this unit, if any.
+                    'underReviewReference', (
+                      SELECT report.reference_no
+                        FROM service_requests AS report
+                        CROSS JOIN LATERAL jsonb_array_elements(report.form_data -> 'items') AS line
+                       WHERE report.request_type = 'LOSS_DAMAGE_REPORT' AND report.status <> 'Closed'
+                         AND line ->> 'assetCode' = unit_tag.tag_code
+                       LIMIT 1
+                    )
                   ) ORDER BY COALESCE(unit_tag.batch_item_number, unit_tag.unit_number))
                     FROM asset_unit_tags AS unit_tag
                    WHERE unit_tag.issuance_id = issue.id
