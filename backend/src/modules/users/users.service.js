@@ -63,6 +63,23 @@ async function createSystemUser(input, actor) {
     newValues: { email: created.email, roleKey: account.roleKey, position: account.position },
     changedByUserId: actor.id,
   });
+
+  // Same employee entry a GSO approval writes, so the account shows in History > Employees (IT Admin and GSO Staff).
+  await auditRepository.writeLog(null, {
+    entityType: 'employee',
+    entityKey: String(created.id),
+    entityName: created.name,
+    action: 'approved',
+    reason: `Account created by IT Admin and approved right away. Role: ${roleLabels[account.roleKey] || account.roleKey}.`,
+    newValues: {
+      requesterVerification: true,
+      status: 'Verified',
+      note: null,
+      reviewerName: actor.name || null,
+      reviewerEmail: actor.email || null,
+    },
+    changedByUserId: actor.id,
+  });
   return created;
 }
 

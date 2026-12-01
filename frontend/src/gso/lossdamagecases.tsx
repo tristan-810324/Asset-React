@@ -35,7 +35,7 @@ type ItemRow = {
 // Cases progress from submission through review and a decision, then repair when needed.
 const QUEUES: Record<Queue, { label: string; hint: string; empty: string }> = {
   new: { label: 'New Reports', hint: 'Start the review to read the whole report before you decide.', empty: 'No new reports.' },
-  review: { label: 'Under Review', hint: 'Choose one resolution for the report.', empty: 'No reports waiting for a decision.' },
+  review: { label: 'Reviews and Decisions', hint: 'Choose one resolution for the report.', empty: 'No reports waiting for a decision.' },
   repair: { label: 'Follow-up', hint: 'Charged or repair cases: finish the physical follow-up, then close the case.', empty: 'No cases waiting for follow-up.' },
   closed: { label: 'Closed', hint: 'Finished cases, with no charge or completed follow-up.', empty: 'No closed cases yet.' },
 }
@@ -64,7 +64,7 @@ const REASON_OPTIONS: Record<string, string[]> = {
 }
 const RESOLUTION_TITLE: Record<LossDamageResolution, string> = { NO_CHARGE: 'Waived', CHARGED: 'Charged', FOR_REPAIR: 'For repair', RESOLVED: 'Resolved' }
 const peso = (value: number) => `₱${value.toLocaleString('en-PH', { minimumFractionDigits: 2 })}`
-const STEPS = ['Submitted', 'Review', 'Decision', 'Follow-up', 'Closed']
+const STEPS = ['Submitted', 'Review and decision', 'Follow-up', 'Closed']
 
 // Same look as Facility Requests: primary blue, quiet outlines, emerald for the final step.
 const primaryButton = 'rounded-xl bg-[#1e3a8a] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-[#1e3a8a]/20 transition hover:bg-[#182f74] disabled:cursor-not-allowed disabled:opacity-50'
@@ -105,11 +105,11 @@ function chipFor(item: LossDamageCase) {
   return { label: 'Needs decision', tone: 'bg-amber-50 text-amber-800' }
 }
 
-// The step the case is on: 0 submitted, 2 waiting for the decision, 3 follow-up, 5 closed.
+// The step the case is on: 1 review and decision, 2 follow-up, 4 closed. Submitted is always done once the case is listed.
 function currentStepOf(item: LossDamageCase) {
   if (isClosed(item)) return STEPS.length
-  if (item.settlement?.status === 'FOR_REPAIR' || item.settlement?.status === 'CHARGED' || item.settlement?.status === 'RESOLVED') return 3
-  return item.status === 'Submitted' ? 0 : 2
+  if (item.settlement?.status === 'FOR_REPAIR' || item.settlement?.status === 'CHARGED' || item.settlement?.status === 'RESOLVED') return 2
+  return 1
 }
 
 function decisionNotice(resolution: EditableLossDamageResolution, result: LossDamageCaseResult): Notice {
